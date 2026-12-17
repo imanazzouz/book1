@@ -468,5 +468,139 @@ print(f'ÉNIGME 01 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
+# ================= PAGE 7 : ÉNIGME 02 — LES BADGES ÉCHANGÉS (recto) =================
+xr = 15.0
+ytop = 12.0
+ytop = para(['DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 2.3
+ytop = para(['ÉNIGME 02'], 'SS3-SB', 11, 13, 0.14, xr, ytop)
+ytop += 1.1
+ytop = para(['LES BADGES ÉCHANGÉS'], 'SS3-B', 20, 24, 0.015, xr, ytop)
+ytop += 2.3
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xr*MM, Y(ytop+0.125), (xr+150.8)*MM, Y(ytop+0.125))
+ytop += 0.25 + 4.0
+
+ytop = para(wrap("Dans un tiroir du bureau d’accueil, quatre badges ont été rangés dans les mauvaises pochettes. Aucun ne porte de nom.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 2.0
+ytop = para(wrap("Une fiche d’attribution est glissée sous le plateau. Elle contient les indications nécessaires pour retrouver le propriétaire officiel de chaque badge.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 2.4
+
+def tracked_cx(text, font, size, base_mm, track, cx_mm):
+    vis = pdfmetrics.stringWidth(text, font, size) + track*(len(text)-1)
+    t = c.beginText(cx_mm*MM - vis/2, Y(base_mm))
+    t.setFont(font, size)
+    t.setCharSpace(track)
+    t.textOut(text)
+    c.drawText(t)
+
+# --- DOCUMENT A : quatre badges identiques en grille 2 × 2 ---
+doc_top = ytop
+in_x = xr + 2.25          # bordure 0,25 + marge 2 mm
+in_w = 146.3
+cy = doc_top + 0.25 + 2.0
+cy = para(['DOCUMENT A — BADGES RETROUVÉS'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
+cy += 1.2
+c.setStrokeGray(0.4)
+c.setLineWidth(0.2*MM)
+c.line(in_x*MM, Y(cy+0.1), (in_x+in_w)*MM, Y(cy+0.1))
+cy += 0.2 + 1.2
+
+BADGE_W, BADGE_H = 58.0, 12.0
+BADGE_HGAP, BADGE_VGAP = 10.0, 2.0
+cluster_w = 2*BADGE_W + BADGE_HGAP
+bx0 = in_x + (in_w - cluster_w)/2
+badges = [('5831', 0, 0), ('2965', 1, 0), ('8624', 0, 1), ('4172', 1, 1)]
+for num, col, row in badges:
+    bx = bx0 + col*(BADGE_W + BADGE_HGAP)
+    by = cy + row*(BADGE_H + BADGE_VGAP)
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.25*MM)
+    c.rect(bx*MM, Y(by+BADGE_H), BADGE_W*MM, BADGE_H*MM, stroke=1, fill=0)
+    cx = bx + BADGE_W/2
+    tracked_cx('ARCHIVES', 'SS3-SB', 10, by+1.0+(10*ASC+(10.5-10*CONTENT)/2)*MMp, 0.14*10, cx)
+    tracked_cx(num, 'SS3-SB', 16, by+1.0+10.5*MMp+0.3+(16*ASC+(16.5-16*CONTENT)/2)*MMp, 0.015*16, cx)
+cy += 2*BADGE_H + BADGE_VGAP
+doc_bottom = cy + 2.0 + 0.25
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.rect(xr*MM, Y(doc_bottom), 150.8*MM, (doc_bottom-doc_top)*MM, stroke=1, fill=0)
+ytop = doc_bottom
+
+# --- DOCUMENT B : fiche d'attribution ---
+ytop += 2.4
+doc_top = ytop
+cy = doc_top + 0.25 + 2.0
+cy = para(['DOCUMENT B — FICHE D’ATTRIBUTION'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
+cy += 1.2
+c.setStrokeGray(0.4)
+c.setLineWidth(0.2*MM)
+c.line(in_x*MM, Y(cy+0.1), (in_x+in_w)*MM, Y(cy+0.1))
+cy += 0.2 + 1.2
+cy = para(wrap("Ces quatre badges sont attribués à Nora, Sami, Camille et Émile. Chaque personne possède un seul badge, et chaque badge appartient à une seule personne.",
+               12, in_w), 'SS3', 12, 16, 0.0, in_x, cy)
+cy += 1.2
+for k, b in enumerate(["• Le numéro du badge de Nora commence par 4.",
+                       "• Le numéro du badge de Sami se termine par 24.",
+                       "• Le numéro du badge d’Émile est inférieur à 3000."]):
+    if k:
+        cy += 1.2
+    lines = wrap2(b, 12, in_w, in_w-4.0)
+    for i, ln in enumerate(lines):
+        line1(ln, 'SS3', 12, 16, 0.0, in_x + (0 if i == 0 else 4.0), cy + i*16*MMp)
+    cy += len(lines)*16*MMp
+doc_bottom = cy + 2.0 + 0.25
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.rect(xr*MM, Y(doc_bottom), 150.8*MM, (doc_bottom-doc_top)*MM, stroke=1, fill=0)
+ytop = doc_bottom
+
+# --- mission : question + tableau de réponse ---
+ytop += 2.4
+ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 1.2
+ytop = para(wrap("À qui chaque badge est-il attribué ?", 12), 'SS3-SB', 12, 16, 0.0, xr, ytop)
+ytop += 0.6
+ytop = para(wrap("Complétez le tableau en utilisant chaque numéro une seule fois.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 1.0
+
+TAB_LH = 14.0
+tab_pad = 1.0
+row_h = TAB_LH*MMp + 2*tab_pad
+col1 = 32.0
+tab_x, tab_w = xr, 150.8
+tab_top = ytop
+rows7 = [('Employé', 'Numéro du badge', True), ('Nora', '_'*20, False), ('Sami', '_'*20, False),
+         ('Camille', '_'*20, False), ('Émile', '_'*20, False)]
+for i, (c1, c2, head) in enumerate(rows7):
+    rt = tab_top + i*row_h
+    fonte = 'SS3-SB' if head else 'SS3'
+    line1(c1, fonte, 12, TAB_LH, 0.0, tab_x+2.0, rt+tab_pad)
+    if head:
+        line1(c2, fonte, 12, TAB_LH, 0.0, tab_x+col1+2.0, rt+tab_pad)
+    else:
+        line1(c2, 'SS3', 12, TAB_LH, TRAIT, tab_x+col1+2.0, rt+tab_pad)
+c.setStrokeGray(0.4)
+c.setLineWidth(0.2*MM)
+c.rect(tab_x*MM, Y(tab_top+5*row_h), tab_w*MM, 5*row_h*MM, stroke=1, fill=0)
+c.setLineWidth(0.25*MM)
+c.line(tab_x*MM, Y(tab_top+row_h), (tab_x+tab_w)*MM, Y(tab_top+row_h))
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+c.line((tab_x+col1)*MM, Y(tab_top), (tab_x+col1)*MM, Y(tab_top+5*row_h))
+for k in range(2, 5):
+    c.line(tab_x*MM, Y(tab_top+k*row_h), (tab_x+tab_w)*MM, Y(tab_top+k*row_h))
+ytop = tab_top + 5*row_h
+
+# --- conservation ---
+ytop += 2.2
+ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 1.0
+ytop = para(wrap("Recopiez les quatre associations dans votre carnet d’enquête, à la ligne « Énigme 02 ». Elles vous serviront pour lire le journal des accès dans l’énigme suivante.", 12, unbreakable=["« Énigme 02 »"]), 'SS3', 12, 16, 0.0, xr, ytop)
+print(f'ÉNIGME 02 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
 c.save()
 print('PDF écrit :', OUT, pathlib.Path(OUT).stat().st_size, 'octets')
