@@ -340,6 +340,69 @@ body {
 .champ {
   margin: 1.5mm 0 0;
 }
+
+/* --- PROLOGUE — L'ENVELOPPE GRISE (page de droite) --- */
+.surtitre {
+  margin: 0 0 1.5mm;
+  font-size: 11pt;
+  font-weight: 600;
+  line-height: 13pt;
+  letter-spacing: 0.14em;
+}
+.titre-recit {
+  margin: 0 0 3.5mm;
+  font-size: 24pt;
+  font-weight: 700;
+  line-height: 28pt;
+  letter-spacing: 0.015em;
+}
+.para-recit {
+  margin: 0 0 2.4mm;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 16pt;
+}
+.fin-recit {
+  margin-bottom: 0;
+}
+.lettre {
+  margin: 0 0 2.4mm 4mm;
+  padding: 1.2mm 0 1.2mm 4.25mm;
+  border-left: 0.25mm solid #666666;
+}
+.lettre p {
+  margin: 0 0 2mm;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 16pt;
+}
+.lettre p:last-child {
+  margin-bottom: 0;
+}
+.avant-entrer {
+  margin: 4mm 0 0;
+  padding: 3mm;
+  border: 0.25mm solid #666666;
+  break-inside: avoid;
+}
+.avant-entrer-titre {
+  margin: 0 0 1.5mm;
+  font-size: 11pt;
+  font-weight: 600;
+  line-height: 13pt;
+  letter-spacing: 0.12em;
+}
+.regle {
+  margin: 0 0 2mm;
+  padding-left: 4mm;
+  text-indent: -4mm;
+  font-size: 11.5pt;
+  font-weight: 400;
+  line-height: 15pt;
+}
+.regle:last-child {
+  margin-bottom: 0;
+}
 </style>
 </head>
 <body>
@@ -503,6 +566,36 @@ body {
       <p class="fiche-ligne trait">________________________________________________</p>
     </div>
   </div>
+</div>
+
+<!-- ===== Page de droite : PROLOGUE — L'ENVELOPPE GRISE (recto) ===== -->
+<div class="page page--recto">
+  <div class="page-header">
+    <p class="surtitre">PROLOGUE</p>
+    <h1 class="titre-recit">L’ENVELOPPE GRISE</h1>
+    <hr class="filet-page">
+  </div>
+  <p class="para-recit">À 21 h 17, une enveloppe grise glisse sous votre porte.</p>
+  <p class="para-recit">Elle ne porte ni timbre ni nom d’expéditeur. À l’intérieur, vous trouvez une photographie des Archives municipales et une lettre.</p>
+  <div class="lettre">
+    <p>« Quelqu’un modifie les registres de la ville. Votre dossier figure parmi les prochains à être effacés.</p>
+    <p>À minuit, la destruction des originaux commencera. Les copies ne suffiront plus à prouver ce qui a été changé.</p>
+    <p>Rendez-vous à l’entrée de service des Archives, à 22 heures. La porte sera ouverte. Commencez par le registre de l’accueil.</p>
+    <p>Ne vous contentez pas de croire les documents. Comparez-les. »</p>
+  </div>
+  <p class="para-recit">Vous relisez la lettre. Un détail vous trouble : votre nom et votre adresse figurent en tête de la page.</p>
+  <p class="para-recit">À 22 heures, vous arrivez devant les Archives. Le bâtiment est silencieux. Comme annoncé, la porte de service s’ouvre lorsque vous la poussez.</p>
+  <p class="para-recit">Dans le hall, une lampe éclaire le bureau d’accueil. Un registre est resté ouvert à côté d’une chemise portant la mention <span class="nobreak">« Dossier 01 »</span>.</p>
+  <p class="para-recit">Vous posez l’enveloppe sur le bureau.</p>
+  <p class="para-recit fin-recit">L’enquête commence ici.</p>
+  <aside class="avant-entrer">
+    <p class="avant-entrer-titre">AVANT D’ENTRER</p>
+    <p class="regle">• Toutes les informations nécessaires pour résoudre les énigmes se trouvent dans le livre. Aucune recherche sur Internet n’est nécessaire.</p>
+    <p class="regle">• Conservez vos réponses et vos découvertes dans votre carnet d’enquête : certaines seront utiles plus tard.</p>
+    <p class="regle">• Les indices sont facultatifs. Les solutions complètes se trouvent dans un PDF séparé, accessible selon les indications données à la fin du livre.</p>
+    <p class="regle">• Aucun découpage ni aucune déchirure ne sont nécessaires.</p>
+    <p class="regle">• L’échéance de minuit appartient à l’histoire : vous pouvez jouer à votre rythme.</p>
+  </aside>
 </div>
 </body>
 </html>
