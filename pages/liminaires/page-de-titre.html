@@ -291,6 +291,55 @@ body {
 .nobreak {
   white-space: nowrap;
 }
+
+/* --- VOTRE CARNET D'ENQUÊTE (page de gauche) --- */
+.page-carnet .bloc + .bloc {
+  margin-top: 2.6mm;
+}
+.intertitre-caps {
+  margin: 0 0 0.8mm;
+  font-size: 12pt;
+  font-weight: 600;
+  line-height: 15pt;
+  letter-spacing: 0.08em;
+}
+.bloc-texte + .bloc-texte {
+  margin-top: 1mm;
+}
+.mention-fiche {
+  margin: 2.5mm 0 2mm;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 16pt;
+}
+.fiche-titre {
+  margin: 0 0 1.2mm;
+  font-size: 12pt;
+  font-weight: 600;
+  line-height: 15pt;
+  letter-spacing: 0.12em;
+}
+.fiche {
+  margin: 0;
+  padding: 2mm 3mm;
+  border: 0.25mm solid #666666;
+  break-inside: avoid;
+}
+.fiche-ligne {
+  margin: 0;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 16pt;
+}
+.fiche-ligne + .fiche-ligne {
+  margin-top: 2mm;
+}
+.trait {
+  letter-spacing: -0.024em; /* soude les barres du trait d'écriture */
+}
+.champ {
+  margin: 1.5mm 0 0;
+}
 </style>
 </head>
 <body>
@@ -405,6 +454,55 @@ body {
     <p class="encadre-titre">POUR VÉRIFIER VOS RÉPONSES</p>
     <p class="encadre-texte">Les solutions détaillées se trouvent dans un livret PDF séparé. La page <span class="nobreak">« Accéder au livret de solutions »</span>, à la fin du livre, indiquera comment l’ouvrir. Un appareil connecté sera nécessaire pour consulter ce PDF, mais pas pour résoudre les énigmes.</p>
   </aside>
+</div>
+
+<!-- ===== Page de gauche : VOTRE CARNET D'ENQUÊTE (verso)
+     Emplacement définitif : immédiatement après « Utiliser les indices » ===== -->
+<div class="page page--verso page-carnet">
+  <div class="page-header">
+    <h1 class="page-title">VOTRE CARNET D’ENQUÊTE</h1>
+    <hr class="filet-page">
+  </div>
+  <p class="intro">Au fil des dossiers, vous allez recueillir des noms, des horaires, des codes et des informations parfois contradictoires. Gardez une trace de vos découvertes : certaines vous serviront dans les énigmes suivantes et dans l’enquête finale.</p>
+  <div class="bloc">
+    <h2 class="intertitre-caps">01 — NOTEZ LA SOURCE</h2>
+    <p class="bloc-texte">Indiquez le numéro de l’énigme et le titre ou le repère du document utilisé. Vous pourrez ainsi retrouver l’information sans parcourir tout le livre.</p>
+  </div>
+  <div class="bloc">
+    <h2 class="intertitre-caps">02 — CONSERVEZ LES INFORMATIONS EXACTES</h2>
+    <p class="bloc-texte">Recopiez les noms, les dates, les horaires et les codes avec soin. Si votre réponse est un code, conservez l’ordre des caractères et les éventuels zéros au début.</p>
+  </div>
+  <div class="bloc">
+    <h2 class="intertitre-caps">03 — DISTINGUEZ LES FAITS DES HYPOTHÈSES</h2>
+    <p class="bloc-texte">Un fait est une information directement observable ou établie par votre raisonnement. Une hypothèse est une explication qui reste à vérifier.</p>
+    <p class="bloc-texte">Notez ce que les documents permettent de conclure, sans leur faire dire davantage.</p>
+  </div>
+  <div class="bloc">
+    <h2 class="intertitre-caps">04 — METTEZ VOS NOTES À JOUR</h2>
+    <p class="bloc-texte">Si un nouveau document confirme ou contredit une idée, ajoutez-le à vos notes. Ne confondez pas une première impression avec une conclusion définitive.</p>
+  </div>
+  <p class="mention-fiche">Vous pouvez utiliser la fiche ci-dessous, les pages <span class="nobreak">« Notes d’enquête »</span> ou une feuille séparée.</p>
+  <p class="fiche-titre">FICHE DE NOTES</p>
+  <div class="fiche">
+    <p class="fiche-ligne">Énigme n° : <span class="trait">__________</span></p>
+    <p class="fiche-ligne">Document ou repère : <span class="trait">__________________________</span></p>
+    <div class="champ">
+      <p class="fiche-ligne">Réponse obtenue, si nécessaire :</p>
+      <p class="fiche-ligne trait">________________________________________________</p>
+    </div>
+    <div class="champ">
+      <p class="fiche-ligne">Fait établi :</p>
+      <p class="fiche-ligne trait">________________________________________________</p>
+    </div>
+    <div class="champ">
+      <p class="fiche-ligne">Hypothèse à vérifier :</p>
+      <p class="fiche-ligne trait">________________________________________________</p>
+    </div>
+    <div class="champ">
+      <p class="fiche-ligne">Lien avec une autre découverte :</p>
+      <p class="fiche-ligne trait">________________________________________________</p>
+    </div>
+  </div>
 </div>
 </body>
 </html>
