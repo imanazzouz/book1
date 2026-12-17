@@ -732,5 +732,79 @@ print(f'ÉNIGME 03 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
+# ================= PAGE 9 : ÉNIGME 04 — LE MESSAGE DE PERMANENCE (recto) =================
+xr = 15.0
+ytop = 12.0
+ytop = para(['DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 2.3
+ytop = para(['ÉNIGME 04'], 'SS3-SB', 11, 13, 0.14, xr, ytop)
+ytop += 1.1
+ytop = para(['LE MESSAGE DE PERMANENCE'], 'SS3-B', 20, 24, 0.015, xr, ytop)
+ytop += 2.3
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xr*MM, Y(ytop+0.125), (xr+150.8)*MM, Y(ytop+0.125))
+ytop += 0.25 + 3.8
+
+ytop = para(wrap("Sous le journal des accès, vous découvrez une note destinée au personnel de permanence. Une indication manuscrite explique comment retrouver le nom du document à consulter ensuite.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 2.5
+
+# --- INDICATION d'extraction, en dehors du cadre de la note ---
+ytop = para(['INDICATION'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 1.2
+ytop = para(wrap("Prenez la première lettre de chacune des quatre consignes ci-dessous. Lisez ces lettres de haut en bas, sans les réorganiser.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 2.5
+
+# --- DOCUMENT A : note de permanence — quatre consignes ---
+in_x = xr + 2.25
+in_w = 146.3
+doc_top = ytop
+cy = doc_top + 0.25 + 2.0
+cy = para(['DOCUMENT A — NOTE DE PERMANENCE'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
+cy += 1.2
+c.setStrokeGray(0.4)
+c.setLineWidth(0.2*MM)
+c.line(in_x*MM, Y(cy+0.1), (in_x+in_w)*MM, Y(cy+0.1))
+cy += 0.2 + 2.0
+for k, p in enumerate(["Préparez les dossiers demandés avant chaque relève.",
+                       "Laissez les registres sur le bureau d’accueil.",
+                       "Assurez-vous que les documents restent dans leur chemise.",
+                       "Notez toute anomalie dans le cahier de permanence."]):
+    if k:
+        cy += 3.5
+    cy = para(wrap(p, 12, in_w), 'SS3', 12, 16, 0.0, in_x, cy)
+doc_bottom = cy + 2.0 + 0.25
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.rect(xr*MM, Y(doc_bottom), 150.8*MM, (doc_bottom-doc_top)*MM, stroke=1, fill=0)
+ytop = doc_bottom
+
+# --- mission : question + quatre cases ---
+ytop += 3.0
+ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 1.2
+ytop = para(wrap("Quel mot de quatre lettres obtenez-vous ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xr, ytop)
+ytop += 1.0
+ytop = para(wrap("Il désigne le type de document à consulter ensuite.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 2.0
+ytop = para(['Mot obtenu :'], 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 2.5
+CASE = 9.0
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+for i in range(4):
+    cx0 = xr + i*(CASE + 6.0)
+    c.rect(cx0*MM, Y(ytop+CASE), CASE*MM, CASE*MM, stroke=1, fill=0)
+ytop += CASE
+
+# --- conservation ---
+ytop += 3.0
+ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 1.2
+ytop = para(wrap("Recopiez ce mot dans votre carnet d’enquête, à la ligne « Énigme 04 ».", 12, unbreakable=["« Énigme 04 »"]), 'SS3', 12, 16, 0.0, xr, ytop)
+print(f'ÉNIGME 04 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
 c.save()
 print('PDF écrit :', OUT, pathlib.Path(OUT).stat().st_size, 'octets')
