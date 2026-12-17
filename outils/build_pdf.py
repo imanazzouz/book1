@@ -950,5 +950,130 @@ print(f'ÉNIGME 05 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
+# ================= PAGE 11 : ÉNIGME 06 — LA PORTE SANS NOM (recto) =================
+xr = 15.0
+ytop = 12.0
+ytop = para(['DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 2.3
+ytop = para(['ÉNIGME 06'], 'SS3-SB', 11, 13, 0.14, xr, ytop)
+ytop += 1.1
+ytop = para(['LA PORTE SANS NOM'], 'SS3-B', 20, 24, 0.015, xr, ytop)
+ytop += 2.3
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xr*MM, Y(ytop+0.125), (xr+150.8)*MM, Y(ytop+0.125))
+ytop += 0.25 + 3.0
+
+ytop = para(wrap("Vous atteignez le sas intérieur. Quatre portes vous font face, sans nom de service. Seuls les repères I, II, III et IV permettent de les distinguer.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 1.4
+ytop = para(wrap("Une fiche fixée au mur explique comment choisir la bonne porte à partir des informations recueillies à l’accueil.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 1.5
+
+# --- DOCUMENT A : fiche d’orientation (instructions + tableau des portes) ---
+in_x = xr + 2.25
+in_w = 146.3
+doc_top = ytop
+cy = doc_top + 0.25 + 2.0
+cy = para(['DOCUMENT A — FICHE D’ORIENTATION'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
+cy += 1.0
+c.setStrokeGray(0.4)
+c.setLineWidth(0.2*MM)
+c.line(in_x*MM, Y(cy+0.1), (in_x+in_w)*MM, Y(cy+0.1))
+cy += 0.2 + 1.0
+for k, ln in enumerate(['Retenez la seule ligne qui correspond à ces trois éléments :',
+                        '• La référence de chemise complétée dans l’énigme 01.',
+                        '• La dernière pièce traversée avant le sas intérieur dans l’énigme 05.',
+                        '• Le badge utilisé pour entrer après la fermeture dans l’énigme 03.',
+                        'Les trois éléments doivent correspondre sur une même ligne.']):
+    if k:
+        cy += 0.75
+    cy = para([ln], 'SS3', 12, 16, 0.0, in_x, cy)
+cy += 0.8
+
+# tableau : 4 colonnes, 1 ligne d’en-tête + 4 lignes de données
+tab_x, tab_w = in_x, in_w
+row_h = 7.2
+pad = (row_h - 16*MMp)/2
+cols = [20.0, 30.0, 48.0, 48.3]
+c1, c2, c3, c4 = [tab_x] + [tab_x + sum(cols[:i]) for i in (1, 2, 3)]
+trows = [(('Porte', 'SS3-SB'), ('Référence', 'SS3-SB'), ('Pièce précédente', 'SS3-SB'), ('Badge mentionné', 'SS3-SB')),
+         (('I', 'SS3'), ('A-180', 'SS3'), ('Reprographie', 'SS3'), ('5831', 'SS3')),
+         (('II', 'SS3'), ('A-184', 'SS3'), ('Galerie', 'SS3'), ('5831', 'SS3')),
+         (('III', 'SS3'), ('A-184', 'SS3'), ('Reprographie', 'SS3'), ('8624', 'SS3')),
+         (('IV', 'SS3'), ('A-184', 'SS3'), ('Reprographie', 'SS3'), ('5831', 'SS3'))]
+tab_top = cy
+for i, row in enumerate(trows):
+    rt = tab_top + i*row_h
+    for j, (txt, fnt) in enumerate(row):
+        line1(txt, fnt, 12, 16, 0.0, (c1, c2, c3, c4)[j] + 2.0, rt + pad)
+c.setStrokeGray(0.4)
+c.setLineWidth(0.2*MM)
+c.rect(tab_x*MM, Y(tab_top+5*row_h), tab_w*MM, 5*row_h*MM, stroke=1, fill=0)
+c.setLineWidth(0.25*MM)
+c.line(tab_x*MM, Y(tab_top+row_h), (tab_x+tab_w)*MM, Y(tab_top+row_h))
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+for xk in (c2, c3, c4):
+    c.line(xk*MM, Y(tab_top), xk*MM, Y(tab_top+5*row_h))
+for k in range(2, 5):
+    c.line(tab_x*MM, Y(tab_top+k*row_h), (tab_x+tab_w)*MM, Y(tab_top+k*row_h))
+cy = tab_top + 5*row_h
+doc_bottom = cy + 2.0 + 0.25
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.rect(xr*MM, Y(doc_bottom), 150.8*MM, (doc_bottom-doc_top)*MM, stroke=1, fill=0)
+ytop = doc_bottom
+
+# --- champs de réponse ---
+def champ6(parts, ytop):
+    off = (12*ASC + (16 - 12*CONTENT)/2) * MMp
+    base = Y(ytop + off)
+    x0 = xr
+    for txt, tr in parts:
+        t = c.beginText(x0*MM, base)
+        t.setFont('SS3', 12)
+        t.setCharSpace(tr*12)
+        t.textOut(txt)
+        c.drawText(t)
+        x0 += (width_pt(txt, 12) + tr*12*(len(txt)-1)) * MMp
+
+# --- mission : question + porte choisie ---
+ytop += 1.5
+ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 0.6
+ytop = para(wrap("Quelle porte correspond aux trois informations ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xr, ytop)
+ytop += 0.6
+champ6([('Porte choisie : ', 0.0), ('_'*30, TRAIT)], ytop)
+ytop += 16*MMp
+
+# --- relevé de l’incident ---
+ytop += 1.5
+ytop = para(['RELEVÉ DE L’INCIDENT'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 0.6
+ytop = para(['Avant de poursuivre, rassemblez les éléments établis dans les énigmes 02 et 03.'], 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 0.8
+champ6([('Badge utilisé après la fermeture : ', 0.0), ('_'*15, TRAIT)], ytop)
+ytop += 16*MMp + 1.1
+champ6([('Badge officiellement attribué à : ', 0.0), ('_'*15, TRAIT)], ytop)
+ytop += 16*MMp + 1.1
+champ6([('Heure réelle de l’entrée : ', 0.0), ('_'*6, TRAIT), (' h ', 0.0), ('_'*6, TRAIT)], ytop)
+ytop += 16*MMp + 0.9
+ytop = para(['Ce que le journal permet d’affirmer :'], 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 0.25
+ytop = para(['Un badge a été utilisé pour entrer après la fermeture.'], 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 0.8
+ytop = para(['Ce qu’il ne permet pas encore d’affirmer :'], 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 0.25
+ytop = para(['L’identité de la personne qui portait ce badge.'], 'SS3', 12, 16, 0.0, xr, ytop)
+
+# --- transition ---
+ytop += 1.5
+ytop = para(['POUR POURSUIVRE'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 0.6
+ytop = para(wrap("Conservez le repère de la porte et votre relevé dans le carnet d’enquête. Vous pouvez maintenant poursuivre votre recherche dans la salle des identités.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+print(f'ÉNIGME 06 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
 c.save()
 print('PDF écrit :', OUT, pathlib.Path(OUT).stat().st_size, 'octets')
