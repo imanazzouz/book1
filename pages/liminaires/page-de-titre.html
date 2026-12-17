@@ -161,6 +161,136 @@ body {
     box-shadow: 0 0 6mm rgba(0, 0, 0, 0.18);
   }
 }
+
+/* ============ Pages suivantes du livre (suite) ============
+   SOMMAIRE (page de gauche) : marge extérieure gauche 12 mm,
+   intérieure droite 15 mm, supérieure 12 mm, inférieure 15 mm.
+   COMMENT JOUER (page de droite) : marge intérieure gauche 15 mm,
+   extérieure droite 12 mm, supérieure 12 mm, inférieure 15 mm.
+   Chaque section occupe exactement une page 7 × 10 po. */
+.page--verso {
+  box-sizing: border-box;
+  break-inside: avoid;
+  padding: 12mm 15mm 15mm 12mm;
+  text-align: left;
+}
+.page--recto {
+  box-sizing: border-box;
+  break-inside: avoid;
+  padding: 12mm 12mm 15mm 15mm;
+  text-align: left;
+}
+
+/* --- Titre de page et filet --- */
+.page-title {
+  margin: 0 0 3.5mm;
+  font-size: 26pt;
+  font-weight: 700;
+  line-height: 30pt;
+  letter-spacing: 0.015em;
+}
+.filet-page {
+  height: 0;
+  margin: 0 0 5.5mm;
+  border: 0;
+  border-top: 0.25mm solid #666666;
+}
+
+/* --- SOMMAIRE --- */
+.sommaire .groupe {
+  margin: 9mm 0 2mm;
+  font-size: 12pt;
+  font-weight: 600;
+  line-height: 15pt;
+  letter-spacing: 0.12em;
+}
+.sommaire .groupe:first-child {
+  margin-top: 0;
+}
+.entrees {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.entrees li {
+  font-size: 11.5pt;
+  font-weight: 400;
+  line-height: 15pt;
+}
+.sommaire .plage {
+  font-size: 10.5pt;
+  font-weight: 400;
+  line-height: 13.5pt;
+  letter-spacing: 0.02em;
+}
+.dossier {
+  margin: 0;
+}
+.dossier + .dossier {
+  margin-top: 3.2mm;
+}
+.dossier-id {
+  margin: 0;
+  font-size: 10pt;
+  font-weight: 600;
+  line-height: 13pt;
+  letter-spacing: 0.14em;
+}
+.dossier-titre {
+  margin: 0;
+  font-size: 11.5pt;
+  font-weight: 600;
+  line-height: 15pt;
+}
+
+/* --- COMMENT JOUER --- */
+.intro {
+  margin: 0 0 3.5mm;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 16pt;
+}
+.bloc {
+  margin: 0;
+}
+.bloc + .bloc {
+  margin-top: 3.2mm;
+}
+.bloc-titre {
+  margin: 0 0 1mm;
+  font-size: 12pt;
+  font-weight: 600;
+  line-height: 15pt;
+  letter-spacing: 0.01em;
+}
+.bloc-texte {
+  margin: 0;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 16pt;
+}
+.encadre {
+  margin: 3.5mm 0 0;
+  padding: 2.5mm 3mm;
+  border: 0.25mm solid #666666;
+  break-inside: avoid;
+}
+.encadre-titre {
+  margin: 0 0 1.2mm;
+  font-size: 11pt;
+  font-weight: 600;
+  line-height: 13pt;
+  letter-spacing: 0.12em;
+}
+.encadre-texte {
+  margin: 0;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 16pt;
+}
+.nobreak {
+  white-space: nowrap;
+}
 </style>
 </head>
 <body>
@@ -179,6 +309,102 @@ body {
       <span class="s-line">À jouer en solo ou en duo</span>
     </p>
   </div>
+</div>
+
+<!-- ===== Page de gauche : SOMMAIRE (verso) ===== -->
+<div class="page page--verso">
+  <div class="page-header">
+    <h1 class="page-title">SOMMAIRE</h1>
+    <hr class="filet-page">
+  </div>
+  <section class="sommaire">
+    <h2 class="groupe">AVANT L’ENQUÊTE</h2>
+    <ul class="entrees">
+      <li>Comment jouer</li>
+      <li>Lire les documents</li>
+      <li>Utiliser les indices</li>
+      <li>Votre carnet d’enquête</li>
+      <li>Prologue — L’enveloppe grise</li>
+    </ul>
+
+    <h2 class="groupe">LES DOSSIERS</h2>
+    <div class="dossier">
+      <p class="dossier-id">DOSSIER 01</p>
+      <p class="dossier-titre">L’accueil des oubliés</p>
+      <p class="plage">Énigmes 01 à 06</p>
+    </div>
+    <div class="dossier">
+      <p class="dossier-id">DOSSIER 02</p>
+      <p class="dossier-titre">La salle des identités</p>
+      <p class="plage">Énigmes 07 à 12</p>
+    </div>
+    <div class="dossier">
+      <p class="dossier-id">DOSSIER 03</p>
+      <p class="dossier-titre">Le courrier intercepté</p>
+      <p class="plage">Énigmes 13 à 19</p>
+    </div>
+    <div class="dossier">
+      <p class="dossier-id">DOSSIER 04</p>
+      <p class="dossier-titre">L’atelier des faux</p>
+      <p class="plage">Énigmes 20 à 26</p>
+    </div>
+    <div class="dossier">
+      <p class="dossier-id">DOSSIER 05</p>
+      <p class="dossier-titre">Les témoins de minuit</p>
+      <p class="plage">Énigmes 27 à 33</p>
+    </div>
+    <div class="dossier">
+      <p class="dossier-id">DOSSIER 06</p>
+      <p class="dossier-titre">La chambre des originaux</p>
+      <p class="plage">Énigmes 34 à 39</p>
+    </div>
+
+    <h2 class="groupe">POUR CONCLURE L’ENQUÊTE</h2>
+    <ul class="entrees">
+      <li>Enquête finale — Qui a effacé les heures ?</li>
+      <li class="plage">Énigme 40</li>
+      <li>Indices progressifs</li>
+      <li>Notes d’enquête</li>
+      <li>Accéder au livret de solutions</li>
+    </ul>
+  </section>
+</div>
+
+<!-- ===== Page de droite : COMMENT JOUER (recto) ===== -->
+<div class="page page--recto">
+  <div class="page-header">
+    <h1 class="page-title">COMMENT JOUER</h1>
+    <hr class="filet-page">
+  </div>
+  <p class="intro">Une enveloppe vous a conduit aux Archives. Pour découvrir ce qui s’y cache, vous devrez observer les documents, croiser les informations et construire votre propre raisonnement.</p>
+  <div class="bloc">
+    <h2 class="bloc-titre">01 — Préparez votre matériel</h2>
+    <p class="bloc-texte">Un crayon et du papier suffisent. Aucun découpage ni aucune recherche sur Internet ne sont nécessaires pour résoudre les énigmes.</p>
+  </div>
+  <div class="bloc">
+    <h2 class="bloc-titre">02 — Avancez dans l’ordre</h2>
+    <p class="bloc-texte">Le livre contient 40 énigmes. Les six dossiers regroupent les énigmes 01 à 39 ; l’enquête finale constitue l’énigme 40. Suivez leur ordre : certaines découvertes seront utiles plus tard.</p>
+  </div>
+  <div class="bloc">
+    <h2 class="bloc-titre">03 — Examinez les documents</h2>
+    <p class="bloc-texte">Lisez la consigne, puis observez les lettres, registres, plans et témoignages. Toutes les informations nécessaires se trouvent dans le livre. Certaines devront être rapprochées d’un document précédent.</p>
+  </div>
+  <div class="bloc">
+    <h2 class="bloc-titre">04 — Gardez une trace</h2>
+    <p class="bloc-texte">Notez vos réponses et les éléments importants dans votre carnet d’enquête. Distinguez ce qu’un document prouve de ce qu’il vous laisse seulement supposer.</p>
+  </div>
+  <div class="bloc">
+    <h2 class="bloc-titre">05 — Enquêtez à votre rythme</h2>
+    <p class="bloc-texte">Jouez seul ou à deux. Aucun chronomètre n’est imposé : l’urgence appartient à l’histoire. À deux, confrontez vos hypothèses et justifiez vos conclusions.</p>
+  </div>
+  <div class="bloc">
+    <h2 class="bloc-titre">06 — Demandez un indice si nécessaire</h2>
+    <p class="bloc-texte">Les indices sont regroupés à la fin du livre et classés par numéro d’énigme. Consultez-les un par un, puis revenez à votre recherche. Vous pouvez faire une pause et reprendre plus tard.</p>
+  </div>
+  <aside class="encadre">
+    <p class="encadre-titre">POUR VÉRIFIER VOS RÉPONSES</p>
+    <p class="encadre-texte">Les solutions détaillées se trouvent dans un livret PDF séparé. La page <span class="nobreak">« Accéder au livret de solutions »</span>, à la fin du livre, indiquera comment l’ouvrir. Un appareil connecté sera nécessaire pour consulter ce PDF, mais pas pour résoudre les énigmes.</p>
+  </aside>
 </div>
 </body>
 </html>
