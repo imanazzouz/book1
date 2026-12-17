@@ -355,137 +355,20 @@ c.setLineWidth(0.25*MM)
 c.rect(xr*MM, Y(box_bottom), 150.8*MM, (box_bottom-box_top)*MM, stroke=1, fill=0)
 c.showPage()
 
-# ================= PAGE 6 : ÉNIGME 01 — LE REGISTRE INCOMPLET (verso) =================
-xv = 12.0
-ytop = 12.0
-ytop = para(['DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
-ytop += 3.0
-ytop = para(['ÉNIGME 01'], 'SS3-SB', 11, 13, 0.14, xv, ytop)
-ytop += 1.5
-ytop = para(['LE REGISTRE INCOMPLET'], 'SS3-B', 20, 24, 0.015, xv, ytop)
-ytop += 3.5
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-c.line(xv*MM, Y(ytop+0.125), (xv+150.8)*MM, Y(ytop+0.125))
-ytop += 0.25 + 5.5
+# ============ RÉÉCRITURE DU DOSSIER 01 : ÉNIGMES 01 À 06 (pages 6 à 11) ============
 
-ytop = para(wrap("Le registre indiqué dans la lettre est ouvert sur le bureau d’accueil. Il répertorie les chemises préparées pour le classement.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
-ytop += 2.4
-ytop = para(wrap("Une case est restée vide. Juste au-dessus du tableau, une note explique comment les numéros sont attribués.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
-ytop += 4.0
-
-# --- DOCUMENT A : encadré (filet 0,25 mm #666, marge interne 3 mm) ---
-doc_x, doc_w = xv, 150.8
-in_x = doc_x + 3.25          # intérieur : bordure + marge
-in_w = 144.3
-doc_top = ytop
-cy = doc_top + 0.25 + 3.0
-cy = para(['DOCUMENT A — REGISTRE DE CLASSEMENT'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
-cy += 2.5
-c.setStrokeGray(0.4)
-c.setLineWidth(0.2*MM)
-c.line(in_x*MM, Y(cy+0.1), (in_x+in_w)*MM, Y(cy+0.1))
-cy += 0.2 + 2.5
-cy = para(['RÈGLE D’ATTRIBUTION'], 'SS3-SB', 10, 13, 0.14, in_x, cy)
-cy += 1.2
-cy = para(wrap("Pour une même série, chaque nouvelle chemise reçoit le numéro de la précédente augmenté de 4. Le préfixe « A- » reste inchangé.",
-               12, in_w, unbreakable=["« A- »"]), 'SS3', 12, 16, 0.0, in_x, cy)
-cy += 3.0
-
-# --- tableau du registre : 2 colonnes, 5 lignes de données ---
-tab_x, tab_w = in_x, in_w
-col1 = 56.0
-row_h = 16*MMp + 2*1.8
-tab_top = cy
-rows = [('01', 'A-172'), ('02', 'A-176'), ('03', 'A-180'), ('04', 'A-___'), ('05', 'A-188')]
-for i, (col_ordre, col_num) in enumerate([('Ordre d’enregistrement', 'Numéro de la chemise')] + rows):
-    rt = tab_top + i*row_h
-    fonte = 'SS3-SB' if i == 0 else 'SS3'
-    cte = 0.0
-    line1(col_ordre, fonte, 12, 16, cte, tab_x+2.0, rt+1.8)
-    if col_num == 'A-___':
-        off = (12*ASC + (16 - 12*CONTENT)/2) * MMp
-        base = Y(rt+1.8+off)
-        t = c.beginText((tab_x+col1+2.0)*MM, base)
+def champr(parts, ytop, x):
+    """Ligne de champ : suite de (texte, track_em) dessinés côte à côte."""
+    off = (12*ASC + (16 - 12*CONTENT)/2) * MMp
+    base = Y(ytop + off)
+    x0 = x
+    for txt, tr in parts:
+        t = c.beginText(x0*MM, base)
         t.setFont('SS3', 12)
-        t.setCharSpace(0)
-        t.textOut('A-')
+        t.setCharSpace(tr*12)
+        t.textOut(txt)
         c.drawText(t)
-        x2 = tab_x+col1+2.0 + width_pt('A-', 12)*MMp
-        t2 = c.beginText(x2*MM, base)
-        t2.setFont('SS3', 12)
-        t2.setCharSpace(TRAIT*12)
-        t2.textOut('___')
-        c.drawText(t2)
-    else:
-        line1(col_num, fonte, 12, 16, cte, tab_x+col1+2.0, rt+1.8)
-# filets du tableau
-c.setStrokeGray(0.4)
-c.setLineWidth(0.2*MM)
-c.rect(tab_x*MM, Y(tab_top+6*row_h), tab_w*MM, 6*row_h*MM, stroke=1, fill=0)
-c.setLineWidth(0.25*MM)
-c.line(tab_x*MM, Y(tab_top+row_h), (tab_x+tab_w)*MM, Y(tab_top+row_h))   # souligné en-tête
-c.setStrokeGray(0.6)
-c.setLineWidth(0.15*MM)
-c.line((tab_x+col1)*MM, Y(tab_top), (tab_x+col1)*MM, Y(tab_top+6*row_h))  # séparateur colonnes
-for k in range(2, 6):
-    c.line(tab_x*MM, Y(tab_top+k*row_h), (tab_x+tab_w)*MM, Y(tab_top+k*row_h))
-cy = tab_top + 6*row_h
-doc_bottom = cy + 3.0 + 0.25
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-c.rect(doc_x*MM, Y(doc_bottom), doc_w*MM, (doc_bottom-doc_top)*MM, stroke=1, fill=0)
-ytop = doc_bottom
-
-# --- mission, zone de réponse, conservation ---
-ytop += 4.0
-ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
-ytop += 1.5
-ytop = para(wrap("Quel numéro complète la quatrième ligne ?", 12), 'SS3-SB', 12, 16, 0.0, xv, ytop)
-ytop += 1.0
-ytop = para(wrap("Écrivez la référence complète, avec le préfixe « A- ».", 12, unbreakable=["« A- »"]), 'SS3', 12, 16, 0.0, xv, ytop)
-ytop += 2.5
-off = (12*ASC + (16 - 12*CONTENT)/2) * MMp
-base = Y(ytop + off)
-t = c.beginText(xv*MM, base)
-t.setFont('SS3', 12)
-t.setCharSpace(0)
-t.textOut('Référence de la chemise : ')
-c.drawText(t)
-x2 = xv + width_pt('Référence de la chemise : ', 12)*MMp
-t2 = c.beginText(x2*MM, base)
-t2.setFont('SS3', 12)
-t2.setCharSpace(TRAIT*12)
-t2.textOut('_'*22)
-c.drawText(t2)
-ytop += 16*MMp
-
-ytop += 3.5
-ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
-ytop += 1.2
-ytop = para(wrap("Recopiez cette référence dans votre carnet d’enquête, à la ligne « Énigme 01 ».", 12, unbreakable=["« Énigme 01 »"]), 'SS3', 12, 16, 0.0, xv, ytop)
-print(f'ÉNIGME 01 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
-assert ytop <= 238.5, ytop
-c.showPage()
-
-# ================= PAGE 7 : ÉNIGME 02 — LES BADGES ÉCHANGÉS (recto) =================
-xr = 15.0
-ytop = 12.0
-ytop = para(['DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
-ytop += 2.3
-ytop = para(['ÉNIGME 02'], 'SS3-SB', 11, 13, 0.14, xr, ytop)
-ytop += 1.1
-ytop = para(['LES BADGES ÉCHANGÉS'], 'SS3-B', 20, 24, 0.015, xr, ytop)
-ytop += 2.3
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-c.line(xr*MM, Y(ytop+0.125), (xr+150.8)*MM, Y(ytop+0.125))
-ytop += 0.25 + 4.0
-
-ytop = para(wrap("Dans un tiroir du bureau d’accueil, quatre badges ont été rangés dans les mauvaises pochettes. Aucun ne porte de nom.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
-ytop += 2.0
-ytop = para(wrap("Une fiche d’attribution est glissée sous le plateau. Elle contient les indications nécessaires pour retrouver le propriétaire officiel de chaque badge.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
-ytop += 2.4
+        x0 += (width_pt(txt, 12) + tr*12*(len(txt)-1)) * MMp
 
 def tracked_cx(text, font, size, base_mm, track, cx_mm):
     vis = pdfmetrics.stringWidth(text, font, size) + track*(len(text)-1)
@@ -494,349 +377,6 @@ def tracked_cx(text, font, size, base_mm, track, cx_mm):
     t.setCharSpace(track)
     t.textOut(text)
     c.drawText(t)
-
-# --- DOCUMENT A : quatre badges identiques en grille 2 × 2 ---
-doc_top = ytop
-in_x = xr + 2.25          # bordure 0,25 + marge 2 mm
-in_w = 146.3
-cy = doc_top + 0.25 + 2.0
-cy = para(['DOCUMENT A — BADGES RETROUVÉS'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
-cy += 1.2
-c.setStrokeGray(0.4)
-c.setLineWidth(0.2*MM)
-c.line(in_x*MM, Y(cy+0.1), (in_x+in_w)*MM, Y(cy+0.1))
-cy += 0.2 + 1.2
-
-BADGE_W, BADGE_H = 58.0, 12.0
-BADGE_HGAP, BADGE_VGAP = 10.0, 2.0
-cluster_w = 2*BADGE_W + BADGE_HGAP
-bx0 = in_x + (in_w - cluster_w)/2
-badges = [('5831', 0, 0), ('2965', 1, 0), ('8624', 0, 1), ('4172', 1, 1)]
-for num, col, row in badges:
-    bx = bx0 + col*(BADGE_W + BADGE_HGAP)
-    by = cy + row*(BADGE_H + BADGE_VGAP)
-    c.setStrokeGray(0.4)
-    c.setLineWidth(0.25*MM)
-    c.rect(bx*MM, Y(by+BADGE_H), BADGE_W*MM, BADGE_H*MM, stroke=1, fill=0)
-    cx = bx + BADGE_W/2
-    tracked_cx('ARCHIVES', 'SS3-SB', 10, by+1.0+(10*ASC+(10.5-10*CONTENT)/2)*MMp, 0.14*10, cx)
-    tracked_cx(num, 'SS3-SB', 16, by+1.0+10.5*MMp+0.3+(16*ASC+(16.5-16*CONTENT)/2)*MMp, 0.015*16, cx)
-cy += 2*BADGE_H + BADGE_VGAP
-doc_bottom = cy + 2.0 + 0.25
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-c.rect(xr*MM, Y(doc_bottom), 150.8*MM, (doc_bottom-doc_top)*MM, stroke=1, fill=0)
-ytop = doc_bottom
-
-# --- DOCUMENT B : fiche d'attribution ---
-ytop += 2.4
-doc_top = ytop
-cy = doc_top + 0.25 + 2.0
-cy = para(['DOCUMENT B — FICHE D’ATTRIBUTION'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
-cy += 1.2
-c.setStrokeGray(0.4)
-c.setLineWidth(0.2*MM)
-c.line(in_x*MM, Y(cy+0.1), (in_x+in_w)*MM, Y(cy+0.1))
-cy += 0.2 + 1.2
-cy = para(wrap("Ces quatre badges sont attribués à Nora, Sami, Camille et Émile. Chaque personne possède un seul badge, et chaque badge appartient à une seule personne.",
-               12, in_w), 'SS3', 12, 16, 0.0, in_x, cy)
-cy += 1.2
-for k, b in enumerate(["• Le numéro du badge de Nora commence par 4.",
-                       "• Le numéro du badge de Sami se termine par 24.",
-                       "• Le numéro du badge d’Émile est inférieur à 3000."]):
-    if k:
-        cy += 1.2
-    lines = wrap2(b, 12, in_w, in_w-4.0)
-    for i, ln in enumerate(lines):
-        line1(ln, 'SS3', 12, 16, 0.0, in_x + (0 if i == 0 else 4.0), cy + i*16*MMp)
-    cy += len(lines)*16*MMp
-doc_bottom = cy + 2.0 + 0.25
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-c.rect(xr*MM, Y(doc_bottom), 150.8*MM, (doc_bottom-doc_top)*MM, stroke=1, fill=0)
-ytop = doc_bottom
-
-# --- mission : question + tableau de réponse ---
-ytop += 2.4
-ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
-ytop += 1.2
-ytop = para(wrap("À qui chaque badge est-il attribué ?", 12), 'SS3-SB', 12, 16, 0.0, xr, ytop)
-ytop += 0.6
-ytop = para(wrap("Complétez le tableau en utilisant chaque numéro une seule fois.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
-ytop += 1.0
-
-TAB_LH = 14.0
-tab_pad = 1.0
-row_h = TAB_LH*MMp + 2*tab_pad
-col1 = 32.0
-tab_x, tab_w = xr, 150.8
-tab_top = ytop
-rows7 = [('Employé', 'Numéro du badge', True), ('Nora', '_'*20, False), ('Sami', '_'*20, False),
-         ('Camille', '_'*20, False), ('Émile', '_'*20, False)]
-for i, (c1, c2, head) in enumerate(rows7):
-    rt = tab_top + i*row_h
-    fonte = 'SS3-SB' if head else 'SS3'
-    line1(c1, fonte, 12, TAB_LH, 0.0, tab_x+2.0, rt+tab_pad)
-    if head:
-        line1(c2, fonte, 12, TAB_LH, 0.0, tab_x+col1+2.0, rt+tab_pad)
-    else:
-        line1(c2, 'SS3', 12, TAB_LH, TRAIT, tab_x+col1+2.0, rt+tab_pad)
-c.setStrokeGray(0.4)
-c.setLineWidth(0.2*MM)
-c.rect(tab_x*MM, Y(tab_top+5*row_h), tab_w*MM, 5*row_h*MM, stroke=1, fill=0)
-c.setLineWidth(0.25*MM)
-c.line(tab_x*MM, Y(tab_top+row_h), (tab_x+tab_w)*MM, Y(tab_top+row_h))
-c.setStrokeGray(0.6)
-c.setLineWidth(0.15*MM)
-c.line((tab_x+col1)*MM, Y(tab_top), (tab_x+col1)*MM, Y(tab_top+5*row_h))
-for k in range(2, 5):
-    c.line(tab_x*MM, Y(tab_top+k*row_h), (tab_x+tab_w)*MM, Y(tab_top+k*row_h))
-ytop = tab_top + 5*row_h
-
-# --- conservation ---
-ytop += 2.2
-ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
-ytop += 1.0
-ytop = para(wrap("Recopiez les quatre associations dans votre carnet d’enquête, à la ligne « Énigme 02 ». Elles vous serviront pour lire le journal des accès dans l’énigme suivante.", 12, unbreakable=["« Énigme 02 »"]), 'SS3', 12, 16, 0.0, xr, ytop)
-print(f'ÉNIGME 02 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
-assert ytop <= 238.5, ytop
-c.showPage()
-
-# ================= PAGE 8 : ÉNIGME 03 — LE PASSAGE DE TROP (verso) =================
-xv = 12.0
-ytop = 12.0
-ytop = para(['DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
-ytop += 2.3
-ytop = para(['ÉNIGME 03'], 'SS3-SB', 11, 13, 0.14, xv, ytop)
-ytop += 1.1
-ytop = para(['LE PASSAGE DE TROP'], 'SS3-B', 20, 24, 0.015, xv, ytop)
-ytop += 2.3
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-c.line(xv*MM, Y(ytop+0.125), (xv+150.8)*MM, Y(ytop+0.125))
-ytop += 0.25 + 3.8
-
-ytop = para(wrap("À côté du plateau à badges, une imprimante a laissé sortir le journal des accès. Plusieurs passages y figurent autour de l’heure de fermeture.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
-ytop += 1.8
-ytop = para(wrap("Avant de comparer les horaires, vous remarquez une note du service technique.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
-ytop += 2.2
-
-# --- DOCUMENT A : note technique ---
-in_x = xv + 2.05          # bordure 0,25 + marge 1,8 mm
-in_w = 146.7
-doc_top = ytop
-cy = doc_top + 0.25 + 1.8
-cy = para(['DOCUMENT A — NOTE TECHNIQUE'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
-cy += 1.2
-c.setStrokeGray(0.4)
-c.setLineWidth(0.2*MM)
-c.line(in_x*MM, Y(cy+0.1), (in_x+in_w)*MM, Y(cy+0.1))
-cy += 0.2 + 1.0
-for k, p in enumerate(["Les Archives ferment à 22 h 00. Aucun passage n’est autorisé après cette heure.",
-                       "L’horloge du lecteur de badges avance de huit minutes. Ce décalage est resté constant pendant toute la période présentée dans le journal.",
-                       "Toutes les heures du journal proviennent de ce lecteur. Pour retrouver l’heure réelle d’un passage, retirez huit minutes à l’heure enregistrée."]):
-    if k:
-        cy += 1.0
-    cy = para(wrap(p, 12, in_w), 'SS3', 12, 16, 0.0, in_x, cy)
-doc_bottom = cy + 1.8 + 0.25
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-c.rect(xv*MM, Y(doc_bottom), 150.8*MM, (doc_bottom-doc_top)*MM, stroke=1, fill=0)
-ytop = doc_bottom
-
-# --- DOCUMENT B : journal des accès ---
-ytop += 2.2
-doc_top = ytop
-cy = doc_top + 0.25 + 1.8
-cy = para(['DOCUMENT B — JOURNAL DES ACCÈS'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
-cy += 1.2
-c.setStrokeGray(0.4)
-c.setLineWidth(0.2*MM)
-c.line(in_x*MM, Y(cy+0.1), (in_x+in_w)*MM, Y(cy+0.1))
-cy += 0.2 + 1.0
-cy = para(wrap("Tous les événements ci-dessous ont eu lieu le même soir.", 12, in_w), 'SS3', 12, 16, 0.0, in_x, cy)
-cy += 1.0
-
-TAB_LH = 14.0
-tab_pad = 0.9
-row_h = TAB_LH*MMp + 2*tab_pad
-colA, colB = 38.0, 20.0
-tab_x, tab_w = in_x, in_w
-tab_top = cy
-rows8 = [('Heure enregistrée', 'Badge', 'Événement', True),
-         ('21 h 50', '8624', 'Sortie', False),
-         ('21 h 59', '4172', 'Sortie', False),
-         ('22 h 05', '2965', 'Sortie', False),
-         ('22 h 14', '5831', 'Entrée', False)]
-for i, (r1, r2, r3, head) in enumerate(rows8):
-    rt = tab_top + i*row_h
-    fonte = 'SS3-SB' if head else 'SS3'
-    line1(r1, fonte, 12, TAB_LH, 0.0, tab_x+2.0, rt+tab_pad)
-    line1(r2, fonte, 12, TAB_LH, 0.0, tab_x+colA+2.0, rt+tab_pad)
-    line1(r3, fonte, 12, TAB_LH, 0.0, tab_x+colA+colB+2.0, rt+tab_pad)
-c.setStrokeGray(0.4)
-c.setLineWidth(0.2*MM)
-c.rect(tab_x*MM, Y(tab_top+5*row_h), tab_w*MM, 5*row_h*MM, stroke=1, fill=0)
-c.setLineWidth(0.25*MM)
-c.line(tab_x*MM, Y(tab_top+row_h), (tab_x+tab_w)*MM, Y(tab_top+row_h))
-c.setStrokeGray(0.6)
-c.setLineWidth(0.15*MM)
-c.line((tab_x+colA)*MM, Y(tab_top), (tab_x+colA)*MM, Y(tab_top+5*row_h))
-c.line((tab_x+colA+colB)*MM, Y(tab_top), (tab_x+colA+colB)*MM, Y(tab_top+5*row_h))
-for k in range(2, 5):
-    c.line(tab_x*MM, Y(tab_top+k*row_h), (tab_x+tab_w)*MM, Y(tab_top+k*row_h))
-cy = tab_top + 5*row_h
-doc_bottom = cy + 1.8 + 0.25
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-c.rect(xv*MM, Y(doc_bottom), 150.8*MM, (doc_bottom-doc_top)*MM, stroke=1, fill=0)
-ytop = doc_bottom
-
-# --- mission : question + trois champs de réponse ---
-ytop += 2.2
-ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
-ytop += 1.0
-ytop = para(wrap("Après correction des horaires, quel badge a été utilisé pour entrer après la fermeture ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xv, ytop)
-ytop += 0.6
-ytop = para(wrap("Indiquez son propriétaire officiel à l’aide des associations trouvées dans l’énigme 02, puis notez l’heure réelle de cette entrée.", 12, unbreakable=["« Énigme 02 »"]), 'SS3', 12, 16, 0.0, xv, ytop)
-ytop += 1.2
-
-def champ(parts, ytop):
-    """Ligne de champ : suite de (texte, track_em) dessinés côte à côte."""
-    off = (12*ASC + (16 - 12*CONTENT)/2) * MMp
-    base = Y(ytop + off)
-    x = xv
-    for txt, tr in parts:
-        t = c.beginText(x*MM, base)
-        t.setFont('SS3', 12)
-        t.setCharSpace(tr*12)
-        t.textOut(txt)
-        c.drawText(t)
-        x += (width_pt(txt, 12) + tr*12*(len(txt)-1)) * MMp
-
-champ([('Numéro du badge : ', 0.0), ('_'*26, TRAIT)], ytop)
-ytop += 16*MMp + 1.8
-champ([('Badge attribué à : ', 0.0), ('_'*26, TRAIT)], ytop)
-ytop += 16*MMp + 1.8
-champ([('Heure réelle de l’entrée : ', 0.0), ('_'*6, TRAIT), (' h ', 0.0), ('_'*6, TRAIT)], ytop)
-ytop += 16*MMp
-
-# --- conservation ---
-ytop += 2.0
-ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
-ytop += 0.8
-ytop = para(wrap("Notez ces trois éléments dans votre carnet d’enquête, à la ligne « Énigme 03 ».", 12, unbreakable=["« Énigme 03 »"]), 'SS3', 12, 16, 0.0, xv, ytop)
-ytop += 1.0
-ytop = para(wrap("Ce journal prouve l’utilisation d’un badge, mais ne permet pas, à lui seul, de savoir qui le portait.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
-print(f'ÉNIGME 03 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
-assert ytop <= 238.5, ytop
-c.showPage()
-
-# ================= PAGE 9 : ÉNIGME 04 — LE MESSAGE DE PERMANENCE (recto) =================
-xr = 15.0
-ytop = 12.0
-ytop = para(['DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
-ytop += 2.3
-ytop = para(['ÉNIGME 04'], 'SS3-SB', 11, 13, 0.14, xr, ytop)
-ytop += 1.1
-ytop = para(['LE MESSAGE DE PERMANENCE'], 'SS3-B', 20, 24, 0.015, xr, ytop)
-ytop += 2.3
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-c.line(xr*MM, Y(ytop+0.125), (xr+150.8)*MM, Y(ytop+0.125))
-ytop += 0.25 + 3.8
-
-ytop = para(wrap("Sous le journal des accès, vous découvrez une note destinée au personnel de permanence. Une indication manuscrite explique comment retrouver le nom du document à consulter ensuite.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
-ytop += 2.5
-
-# --- INDICATION d'extraction, en dehors du cadre de la note ---
-ytop = para(['INDICATION'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
-ytop += 1.2
-ytop = para(wrap("Prenez la première lettre de chacune des quatre consignes ci-dessous. Lisez ces lettres de haut en bas, sans les réorganiser.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
-ytop += 2.5
-
-# --- DOCUMENT A : note de permanence — quatre consignes ---
-in_x = xr + 2.25
-in_w = 146.3
-doc_top = ytop
-cy = doc_top + 0.25 + 2.0
-cy = para(['DOCUMENT A — NOTE DE PERMANENCE'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
-cy += 1.2
-c.setStrokeGray(0.4)
-c.setLineWidth(0.2*MM)
-c.line(in_x*MM, Y(cy+0.1), (in_x+in_w)*MM, Y(cy+0.1))
-cy += 0.2 + 2.0
-for k, p in enumerate(["Préparez les dossiers demandés avant chaque relève.",
-                       "Laissez les registres sur le bureau d’accueil.",
-                       "Assurez-vous que les documents restent dans leur chemise.",
-                       "Notez toute anomalie dans le cahier de permanence."]):
-    if k:
-        cy += 3.5
-    cy = para(wrap(p, 12, in_w), 'SS3', 12, 16, 0.0, in_x, cy)
-doc_bottom = cy + 2.0 + 0.25
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-c.rect(xr*MM, Y(doc_bottom), 150.8*MM, (doc_bottom-doc_top)*MM, stroke=1, fill=0)
-ytop = doc_bottom
-
-# --- mission : question + quatre cases ---
-ytop += 3.0
-ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
-ytop += 1.2
-ytop = para(wrap("Quel mot de quatre lettres obtenez-vous ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xr, ytop)
-ytop += 1.0
-ytop = para(wrap("Il désigne le type de document à consulter ensuite.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
-ytop += 2.0
-ytop = para(['Mot obtenu :'], 'SS3', 12, 16, 0.0, xr, ytop)
-ytop += 2.5
-CASE = 9.0
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-for i in range(4):
-    cx0 = xr + i*(CASE + 6.0)
-    c.rect(cx0*MM, Y(ytop+CASE), CASE*MM, CASE*MM, stroke=1, fill=0)
-ytop += CASE
-
-# --- conservation ---
-ytop += 3.0
-ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
-ytop += 1.2
-ytop = para(wrap("Recopiez ce mot dans votre carnet d’enquête, à la ligne « Énigme 04 ».", 12, unbreakable=["« Énigme 04 »"]), 'SS3', 12, 16, 0.0, xr, ytop)
-print(f'ÉNIGME 04 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
-assert ytop <= 238.5, ytop
-c.showPage()
-
-# ================= PAGE 10 : ÉNIGME 05 — LE PLAN INTERDIT (verso) =================
-xv = 12.0
-ytop = 12.0
-ytop = para(['DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
-ytop += 2.3
-ytop = para(['ÉNIGME 05'], 'SS3-SB', 11, 13, 0.14, xv, ytop)
-ytop += 1.1
-ytop = para(['LE PLAN INTERDIT'], 'SS3-B', 20, 24, 0.015, xv, ytop)
-ytop += 2.3
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-c.line(xv*MM, Y(ytop+0.125), (xv+150.8)*MM, Y(ytop+0.125))
-ytop += 0.25 + 3.5
-
-ytop = para(wrap("Dans le présentoir de l’accueil, vous trouvez le document indiqué par la note de permanence.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
-ytop += 1.6
-ytop = para(wrap("Plusieurs passages sont fermés pour maintenance. Vous devez rejoindre le sas intérieur en utilisant uniquement les passages ouverts.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
-ytop += 2.0
-
-# --- DOCUMENT A : plan de circulation (schéma vectoriel) ---
-in_x = xv + 2.05
-in_w = 146.7
-doc_top = ytop
-cy = doc_top + 0.25 + 1.8
-cy = para(['DOCUMENT A — PLAN DE CIRCULATION'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
-cy += 1.0
-c.setStrokeGray(0.4)
-c.setLineWidth(0.2*MM)
-c.line(in_x*MM, Y(cy+0.1), (in_x+in_w)*MM, Y(cy+0.1))
-cy += 0.2 + 1.0
-svg_top = cy
 
 def stext(text, font, size, track, x_mm, baseline_mm):
     t = c.beginText(x_mm*MM, Y(baseline_mm))
@@ -849,163 +389,193 @@ def stext_cx(text, font, size, track, cx_mm, baseline_mm):
     vis = pdfmetrics.stringWidth(text, font, size) + track*size*(len(text)-1)
     stext(text, font, size, track, cx_mm - (vis*MMp)/2, baseline_mm)
 
-XC = [29.34, 73.35, 117.36]
-YC = [6.25, 23.25, 40.25]
-BW, BH = 35.0, 11.0
-
-def sx(x): return in_x + x
-def sy(y): return svg_top + y
-
-# liaisons ouvertes (traits continus)
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-open_links = [(46.84, 40.25, 55.85, 40.25),    # Accueil — Réserve
-              (90.85, 40.25, 99.86, 40.25),    # Accueil — Vestiaire
-              (73.35, 34.75, 73.35, 28.75),    # Accueil — Galerie
-              (46.84, 23.25, 55.85, 23.25),    # Salle de tri — Galerie
-              (90.85, 23.25, 99.86, 23.25),    # Galerie — Reprographie
-              (103.12, 17.75, 87.58, 11.75)]   # Reprographie — Sas intérieur
-for x1, y1, x2, y2 in open_links:
-    c.line(sx(x1)*MM, Y(sy(y1)), sx(x2)*MM, Y(sy(y2)))
-# liaisons fermées (trait + croix X au milieu)
-closed_links = [(29.34, 34.75, 29.34, 28.75, 29.34, 31.75),   # Réserve — Salle de tri
-                (73.35, 17.75, 73.35, 11.75, 73.35, 14.75),   # Galerie — Sas intérieur
-                (117.36, 34.75, 117.36, 28.75, 117.36, 31.75)]  # Vestiaire — Reprographie
-for x1, y1, x2, y2, mx, my in closed_links:
-    c.line(sx(x1)*MM, Y(sy(y1)), sx(x2)*MM, Y(sy(y2)))
-    c.setLineWidth(0.3*MM)
-    c.line(sx(mx-1.8)*MM, Y(sy(my-1.8)), sx(mx+1.8)*MM, Y(sy(my+1.8)))
-    c.line(sx(mx-1.8)*MM, Y(sy(my+1.8)), sx(mx+1.8)*MM, Y(sy(my-1.8)))
-    c.setLineWidth(0.25*MM)
-# pièces (rectangles) et étiquettes
-pieces = [('SAS INTÉRIEUR', 'ARRIVÉE', 73.35, 6.25),
-          ('SALLE DE TRI', None, 29.34, 23.25),
-          ('GALERIE', None, 73.35, 23.25),
-          ('REPROGRAPHIE', None, 117.36, 23.25),
-          ('RÉSERVE', None, 29.34, 40.25),
-          ('ACCUEIL', 'DÉPART', 73.35, 40.25),
-          ('VESTIAIRE', None, 117.36, 40.25)]
-for name, mention, x_c, y_c in pieces:
+def entete(x, titre, repere=None):
+    """En-tête commun des énigmes : repère, mention, titre, filet."""
+    y = 12.0
+    y = para(['DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 11, 13, 0.12, x, y)
+    y += 2.3
+    y = para(['ÉNIGME ' + repere], 'SS3-SB', 11, 13, 0.14, x, y)
+    y += 1.1
+    y = para([titre], 'SS3-B', 20, 24, 0.015, x, y)
+    y += 2.0
     c.setStrokeGray(0.4)
     c.setLineWidth(0.25*MM)
-    c.rect(sx(x_c-BW/2)*MM, Y(sy(y_c+BH/2)), BW*MM, BH*MM, stroke=1, fill=0)
-    stext_cx(name, 'SS3-SB', 11.5, 0.0, sx(x_c), sy(y_c+0.6))
-    if mention:
-        stext_cx(mention, 'SS3-SB', 10, 0.12, sx(x_c), sy(y_c+4.2))
-# légende sous le plan
-stext('LÉGENDE', 'SS3-SB', 10, 0.14, sx(1), sy(51.55))
+    c.line(x*MM, Y(y+0.125), (x+150.8)*MM, Y(y+0.125))
+    y += 0.25 + 2.2
+    return y
+
+def cadre(x, doc_titre, cy, pad=1.8):
+    """Début d'un document encadré : bordure haute invisible, titre + filet."""
+    top = cy
+    cy = top + 0.25 + pad
+    cy = para([doc_titre], 'SS3-SB', 11, 13, 0.12, x+2.25, cy)
+    cy += 0.8
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.2*MM)
+    c.line((x+2.25)*MM, Y(cy+0.1), (x+2.25+146.3)*MM, Y(cy+0.1))
+    cy += 0.2 + 0.8
+    return top, cy
+
+def fermer_cadre(x, top, cy, pad=1.8):
+    bottom = cy + pad + 0.25
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.25*MM)
+    c.rect(x*MM, Y(bottom), 150.8*MM, (bottom-top)*MM, stroke=1, fill=0)
+    return bottom
+
+# ================= PAGE 6 : ÉNIGME 01 — LE REGISTRE INCOMPLET (verso) =================
+xv = 12.0
+ytop = entete(xv, 'LE REGISTRE INCOMPLET', '01')
+
+ytop = para(wrap("Sur le bureau d’accueil, le registre de préparation des chemises est resté ouvert. Une référence manque dans la série. À côté, trois fiches de demande attendent, posées de travers. Aucune n’indique d’emblée laquelle concerne la chemise recherchée.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop += 1.2
+
+# --- DOCUMENT A : registre de préparation ---
+in_x = xv + 2.25
+doc_top, cy = cadre(xv, 'DOCUMENT A — REGISTRE DE PRÉPARATION', ytop)
+cy = para(wrap("Les références de cette série augmentent de quatre en quatre. Complétez la référence manquante.", 12, 146.3), 'SS3', 12, 16, 0.0, in_x, cy)
+cy += 1.0
+row_h = 7.2
+pad = (row_h - 16*MMp)/2
+tab_x, tab_w = in_x, 146.3
+col1 = 40.0
+trows = [('Ordre', 'SS3-SB', 'Référence', 'SS3-SB'),
+         ('1', 'SS3', 'A-168', 'SS3'),
+         ('2', 'SS3', 'A-172', 'SS3'),
+         ('3', 'SS3', 'A-176', 'SS3'),
+         ('4', 'SS3', 'A-180', 'SS3'),
+         ('5', 'SS3', None, None),
+         ('6', 'SS3', 'A-188', 'SS3')]
+tab_top = cy
+for i, (t1, f1, t2, f2) in enumerate(trows):
+    rt = tab_top + i*row_h
+    line1(t1, f1, 12, 16, 0.0, tab_x+2.0, rt+pad)
+    if t2 is None:
+        line1('_'*10, 'SS3', 12, 16, TRAIT, tab_x+col1+2.0, rt+pad)
+    else:
+        line1(t2, f2, 12, 16, 0.0, tab_x+col1+2.0, rt+pad)
 c.setStrokeGray(0.4)
+c.setLineWidth(0.2*MM)
+c.rect(tab_x*MM, Y(tab_top+7*row_h), tab_w*MM, 7*row_h*MM, stroke=1, fill=0)
 c.setLineWidth(0.25*MM)
-c.line(sx(1)*MM, Y(sy(55.15)), sx(13)*MM, Y(sy(55.15)))
-stext('Trait continu : passage ouvert.', 'SS3', 11.5, 0.0, sx(16), sy(56.55))
-c.line(sx(1)*MM, Y(sy(60.15)), sx(13)*MM, Y(sy(60.15)))
-c.setLineWidth(0.3*MM)
-c.line(sx(5.2)*MM, Y(sy(58.35)), sx(8.8)*MM, Y(sy(61.95)))
-c.line(sx(5.2)*MM, Y(sy(61.95)), sx(8.8)*MM, Y(sy(58.35)))
-stext('Trait barré d’un X : passage fermé.', 'SS3', 11.5, 0.0, sx(16), sy(61.55))
+c.line(tab_x*MM, Y(tab_top+row_h), (tab_x+tab_w)*MM, Y(tab_top+row_h))
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+c.line((tab_x+col1)*MM, Y(tab_top), (tab_x+col1)*MM, Y(tab_top+7*row_h))
+for k in range(2, 7):
+    c.line(tab_x*MM, Y(tab_top+k*row_h), (tab_x+tab_w)*MM, Y(tab_top+k*row_h))
+cy = tab_top + 7*row_h
+ytop = fermer_cadre(xv, doc_top, cy)
 
-cy = svg_top + 63.1
-doc_bottom = cy + 1.8 + 0.25
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-c.rect(xv*MM, Y(doc_bottom), 150.8*MM, (doc_bottom-doc_top)*MM, stroke=1, fill=0)
-ytop = doc_bottom
+# --- DOCUMENT B : fiches de demande ---
+ytop += 1.4
+doc_top, cy = cadre(xv, 'DOCUMENT B — FICHES DE DEMANDE', ytop)
+FW = (146.3 - 2*4.0)/3
+FH = 18.9
+fiches = [('Fiche 1', 'Référence : A-180', 'Statut : À consulter'),
+          ('Fiche 2', 'Référence : A-184', 'Statut : Transféré'),
+          ('Fiche 3', 'Référence : A-184', 'Statut : À consulter')]
+for k, (t1, t2, t3) in enumerate(fiches):
+    fx = in_x + k*(FW+4.0)
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.2*MM)
+    c.rect(fx*MM, Y(cy+FH), FW*MM, FH*MM, stroke=1, fill=0)
+    fy = para([t1], 'SS3-SB', 11, 13, 0.12, fx+1.5, cy+1.5)
+    fy += 0.3
+    fy = para([t2], 'SS3', 12, 16, 0.0, fx+1.5, fy)
+    fy = para([t3], 'SS3', 12, 16, 0.0, fx+1.5, fy)
+cy += FH + 0.8
+cy = para(['Une même chemise peut faire l’objet de plusieurs demandes.'], 'SS3', 12, 16, 0.0, in_x, cy)
+ytop = fermer_cadre(xv, doc_top, cy)
 
-# --- règles de déplacement ---
-ytop += 2.0
-ytop = para(['RÈGLES DE DÉPLACEMENT'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
-ytop += 1.0
-for k, b in enumerate(["• Partez de l’accueil et rejoignez le sas intérieur.",
-                       "• Empruntez uniquement les liaisons dessinées.",
-                       "• Un passage marqué d’un X est infranchissable.",
-                       "• Ne revenez pas dans une pièce déjà visitée.",
-                       "• Deux pièces voisines ne communiquent pas si aucun passage ne les relie."]):
-    if k:
-        ytop += 1.0
-    lines = wrap2(b, 12, 150.8, 146.8)
-    for i, ln in enumerate(lines):
-        line1(ln, 'SS3', 12, 16, 0.0, xv + (0 if i == 0 else 4.0), ytop + i*16*MMp)
-    ytop += len(lines)*16*MMp
-
-# --- mission : question + zone de réponse ---
-ytop += 2.0
+# --- mission : question + zones de réponse ---
+ytop += 1.4
 ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
-ytop += 1.0
-ytop = para(wrap("Quel itinéraire permet de rejoindre le sas intérieur ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xv, ytop)
 ytop += 0.5
-ytop = para(wrap("Vous pouvez tracer votre parcours au crayon. Écrivez ensuite les noms des pièces traversées dans l’ordre, en incluant le départ et l’arrivée.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
-ytop += 1.0
-ytop = para(['Itinéraire :'], 'SS3', 12, 16, 0.0, xv, ytop)
-ytop += 1.5
-ytop = para(['_'*48], 'SS3', 12, 14, TRAIT, xv, ytop)
-ytop += 1.8
-ytop = para(['_'*48], 'SS3', 12, 14, TRAIT, xv, ytop)
+ytop = para(wrap("Quelle fiche porte la référence manquante et le statut “À consulter” ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xv, ytop)
+ytop += 0.5
+champr([('Référence complétée : ', 0.0), ('_'*20, TRAIT)], ytop, xv)
+ytop += 16*MMp + 1.0
+champr([('Fiche retenue : ', 0.0), ('_'*20, TRAIT)], ytop, xv)
+ytop += 16*MMp
 
 # --- conservation ---
-ytop += 2.0
+ytop += 1.2
 ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
-ytop += 0.8
-ytop = para(wrap("Notez cet itinéraire dans votre carnet d’enquête, à la ligne « Énigme 05 ».", 12, unbreakable=["« Énigme 05 »"]), 'SS3', 12, 16, 0.0, xv, ytop)
-print(f'ÉNIGME 05 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+ytop += 0.4
+ytop = para(['Notez cette référence dans votre carnet d’enquête.'], 'SS3', 12, 16, 0.0, xv, ytop)
+print(f'ÉNIGME 01 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
-# ================= PAGE 11 : ÉNIGME 06 — LA PORTE SANS NOM (recto) =================
+# ================= PAGE 7 : ÉNIGME 02 — LES BADGES ÉCHANGÉS (recto) =================
 xr = 15.0
-ytop = 12.0
-ytop = para(['DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
-ytop += 2.3
-ytop = para(['ÉNIGME 06'], 'SS3-SB', 11, 13, 0.14, xr, ytop)
-ytop += 1.1
-ytop = para(['LA PORTE SANS NOM'], 'SS3-B', 20, 24, 0.015, xr, ytop)
-ytop += 2.3
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-c.line(xr*MM, Y(ytop+0.125), (xr+150.8)*MM, Y(ytop+0.125))
-ytop += 0.25 + 3.0
+ytop = entete(xr, 'LES BADGES ÉCHANGÉS', '02')
 
-ytop = para(wrap("Vous atteignez le sas intérieur. Quatre portes vous font face, sans nom de service. Seuls les repères I, II, III et IV permettent de les distinguer.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
-ytop += 1.4
-ytop = para(wrap("Une fiche fixée au mur explique comment choisir la bonne porte à partir des informations recueillies à l’accueil.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
-ytop += 1.5
+ytop = para(wrap("Quatre badges numérotés gisent dans le tiroir du bureau d’accueil. Aucun ne porte de nom. Une liste du personnel et trois indications suffisent pourtant à reconstituer les attributions officielles. À vous de les examiner attentivement, une par une.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 1.2
 
-# --- DOCUMENT A : fiche d’orientation (instructions + tableau des portes) ---
+# --- DOCUMENT A : badges retrouvés ---
 in_x = xr + 2.25
-in_w = 146.3
-doc_top = ytop
-cy = doc_top + 0.25 + 2.0
-cy = para(['DOCUMENT A — FICHE D’ORIENTATION'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
-cy += 1.0
-c.setStrokeGray(0.4)
-c.setLineWidth(0.2*MM)
-c.line(in_x*MM, Y(cy+0.1), (in_x+in_w)*MM, Y(cy+0.1))
-cy += 0.2 + 1.0
-for k, ln in enumerate(['Retenez la seule ligne qui correspond à ces trois éléments :',
-                        '• La référence de chemise complétée dans l’énigme 01.',
-                        '• La dernière pièce traversée avant le sas intérieur dans l’énigme 05.',
-                        '• Le badge utilisé pour entrer après la fermeture dans l’énigme 03.',
-                        'Les trois éléments doivent correspondre sur une même ligne.']):
-    if k:
-        cy += 0.75
-    cy = para([ln], 'SS3', 12, 16, 0.0, in_x, cy)
-cy += 0.8
+doc_top, cy = cadre(xr, 'DOCUMENT A — BADGES RETROUVÉS', ytop)
+BADGE_W, BADGE_H = 58.0, 12.0
+BADGE_HGAP, BADGE_VGAP = 10.0, 2.0
+bx0 = in_x + (146.3 - (2*BADGE_W + BADGE_HGAP))/2
+badges = [('5831', 0, 0), ('2965', 1, 0), ('8624', 0, 1), ('4172', 1, 1)]
+for num, col, row in badges:
+    bx = bx0 + col*(BADGE_W + BADGE_HGAP)
+    by = cy + row*(BADGE_H + BADGE_VGAP)
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.25*MM)
+    c.rect(bx*MM, Y(by+BADGE_H), BADGE_W*MM, BADGE_H*MM, stroke=1, fill=0)
+    cx = bx + BADGE_W/2
+    tracked_cx('ARCHIVES', 'SS3-SB', 10, by+1.0+(10*ASC+(10.5-10*CONTENT)/2)*MMp, 0.14*10, cx)
+    tracked_cx(num, 'SS3-SB', 16, by+1.0+10.5*MMp+0.3+(16*ASC+(16.5-16*CONTENT)/2)*MMp, 0.015*16, cx)
+cy += 2*BADGE_H + BADGE_VGAP
+ytop = fermer_cadre(xr, doc_top, cy)
 
-# tableau : 4 colonnes, 1 ligne d’en-tête + 4 lignes de données
-tab_x, tab_w = in_x, in_w
-row_h = 7.2
-pad = (row_h - 16*MMp)/2
-cols = [20.0, 30.0, 48.0, 48.3]
-c1, c2, c3, c4 = [tab_x] + [tab_x + sum(cols[:i]) for i in (1, 2, 3)]
-trows = [(('Porte', 'SS3-SB'), ('Référence', 'SS3-SB'), ('Pièce précédente', 'SS3-SB'), ('Badge mentionné', 'SS3-SB')),
-         (('I', 'SS3'), ('A-180', 'SS3'), ('Reprographie', 'SS3'), ('5831', 'SS3')),
-         (('II', 'SS3'), ('A-184', 'SS3'), ('Galerie', 'SS3'), ('5831', 'SS3')),
-         (('III', 'SS3'), ('A-184', 'SS3'), ('Reprographie', 'SS3'), ('8624', 'SS3')),
-         (('IV', 'SS3'), ('A-184', 'SS3'), ('Reprographie', 'SS3'), ('5831', 'SS3'))]
-tab_top = cy
-for i, row in enumerate(trows):
+# --- DOCUMENT B : fiche d’attribution ---
+ytop += 1.4
+doc_top, cy = cadre(xr, 'DOCUMENT B — FICHE D’ATTRIBUTION', ytop)
+cy = para(['Nora, Sami, Camille et Émile'], 'SS3', 12, 16, 0.0, in_x, cy)
+cy += 0.8
+cy = para(['RÈGLE'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
+cy += 0.4
+cy = para(wrap("Chaque personne possède exactement un badge. Chaque badge appartient à une seule personne.", 12, 146.3), 'SS3', 12, 16, 0.0, in_x, cy)
+cy += 0.8
+cy = para(['INDICATIONS'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
+cy += 0.4
+for k, ln in enumerate(["Le numéro du badge de Nora commence par 4.",
+                        "Parmi les quatre badges, celui d’Émile porte le plus petit numéro.",
+                        "Le numéro du badge de Camille est inférieur à celui de Sami."]):
+    if k:
+        cy += 0.4
+    cy = para([ln], 'SS3', 12, 16, 0.0, in_x, cy)
+ytop = fermer_cadre(xr, doc_top, cy)
+
+# --- mission : question + tableau de réponse ---
+ytop += 1.4
+ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 0.5
+ytop = para(wrap("À qui appartient officiellement chaque badge ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xr, ytop)
+ytop += 1.0
+TAB_LH = 16.0
+row_h = TAB_LH*MMp + 2*0.78
+col1 = 45.0
+tab_x, tab_w = xr, 150.8
+tab_top = ytop
+rows7 = [('Nom', 'SS3-SB', 'Numéro du badge', 'SS3-SB'),
+         ('Nora', 'SS3', '_'*20, 'champ'),
+         ('Sami', 'SS3', '_'*20, 'champ'),
+         ('Camille', 'SS3', '_'*20, 'champ'),
+         ('Émile', 'SS3', '_'*20, 'champ')]
+for i, (t1, f1, t2, f2) in enumerate(rows7):
     rt = tab_top + i*row_h
-    for j, (txt, fnt) in enumerate(row):
-        line1(txt, fnt, 12, 16, 0.0, (c1, c2, c3, c4)[j] + 2.0, rt + pad)
+    line1(t1, f1, 12, TAB_LH, 0.0, tab_x+2.0, rt+0.78)
+    if f2 == 'champ':
+        line1(t2, 'SS3', 12, TAB_LH, TRAIT, tab_x+col1+2.0, rt+0.78)
+    else:
+        line1(t2, f2, 12, TAB_LH, 0.0, tab_x+col1+2.0, rt+0.78)
 c.setStrokeGray(0.4)
 c.setLineWidth(0.2*MM)
 c.rect(tab_x*MM, Y(tab_top+5*row_h), tab_w*MM, 5*row_h*MM, stroke=1, fill=0)
@@ -1013,67 +583,331 @@ c.setLineWidth(0.25*MM)
 c.line(tab_x*MM, Y(tab_top+row_h), (tab_x+tab_w)*MM, Y(tab_top+row_h))
 c.setStrokeGray(0.6)
 c.setLineWidth(0.15*MM)
-for xk in (c2, c3, c4):
+c.line((tab_x+col1)*MM, Y(tab_top), (tab_x+col1)*MM, Y(tab_top+5*row_h))
+for k in range(2, 5):
+    c.line(tab_x*MM, Y(tab_top+k*row_h), (tab_x+tab_w)*MM, Y(tab_top+k*row_h))
+ytop = tab_top + 5*row_h
+
+# --- note de prudence + conservation ---
+ytop += 1.2
+ytop = para(['L’attribution d’un badge ne prouve pas l’identité de la personne qui l’utilise.'], 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 1.2
+ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 0.4
+ytop = para(['Conservez ce tableau complété dans votre carnet d’enquête.'], 'SS3', 12, 16, 0.0, xr, ytop)
+print(f'ÉNIGME 02 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
+# ================= PAGE 8 : ÉNIGME 03 — LE PASSAGE DE TROP (verso) =================
+xv = 12.0
+ytop = entete(xv, 'LE PASSAGE DE TROP', '03')
+
+ytop = para(wrap("Sur le plateau à badges, le relevé des accès de la nuit attend d’être examiné. Une note de maintenance l’accompagne : elle signale un défaut connu du lecteur. Le hall est silencieux. Pourtant, ces quelques lignes suffisent à faire apparaître un passage de trop.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop += 1.2
+
+# --- DOCUMENT A : note de maintenance ---
+in_x = xv + 2.25
+doc_top, cy = cadre(xv, 'DOCUMENT A — NOTE DE MAINTENANCE', ytop)
+cy = para(['L’horloge du lecteur de badges avance de huit minutes.'], 'SS3', 12, 16, 0.0, in_x, cy)
+cy += 0.6
+cy = para(['L’heure de fermeture indiquée ci-dessous est donnée en heure réelle.'], 'SS3', 12, 16, 0.0, in_x, cy)
+cy += 1.0
+cy = para(['HEURE DE FERMETURE'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
+cy += 0.3
+cy = para(['22 h 00'], 'SS3', 12, 16, 0.0, in_x, cy)
+ytop = fermer_cadre(xv, doc_top, cy)
+
+# --- DOCUMENT B : journal des accès ---
+ytop += 1.4
+doc_top, cy = cadre(xv, 'DOCUMENT B — JOURNAL DES ACCÈS', ytop)
+row_h = 7.2
+pad = (row_h - 16*MMp)/2
+tab_x, tab_w = in_x, 146.3
+c1, c2 = 42.0, 28.0
+trows = [('Heure enregistrée', 'SS3-SB', 'Badge', 'SS3-SB', 'Mouvement', 'SS3-SB'),
+         ('21 h 50', 'SS3', '8624', 'SS3', 'Sortie', 'SS3'),
+         ('21 h 59', 'SS3', '4172', 'SS3', 'Sortie', 'SS3'),
+         ('22 h 05', 'SS3', '2965', 'SS3', 'Sortie', 'SS3'),
+         ('22 h 14', 'SS3', '5831', 'SS3', 'Entrée', 'SS3')]
+tab_top = cy
+for i, row in enumerate(trows):
+    rt = tab_top + i*row_h
+    line1(row[0], row[1], 12, 16, 0.0, tab_x+2.0, rt+pad)
+    line1(row[2], row[3], 12, 16, 0.0, tab_x+c1+2.0, rt+pad)
+    line1(row[4], row[5], 12, 16, 0.0, tab_x+c1+c2+2.0, rt+pad)
+c.setStrokeGray(0.4)
+c.setLineWidth(0.2*MM)
+c.rect(tab_x*MM, Y(tab_top+5*row_h), tab_w*MM, 5*row_h*MM, stroke=1, fill=0)
+c.setLineWidth(0.25*MM)
+c.line(tab_x*MM, Y(tab_top+row_h), (tab_x+tab_w)*MM, Y(tab_top+row_h))
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+for xk in (tab_x+c1, tab_x+c1+c2):
+    c.line(xk*MM, Y(tab_top), xk*MM, Y(tab_top+5*row_h))
+for k in range(2, 5):
+    c.line(tab_x*MM, Y(tab_top+k*row_h), (tab_x+tab_w)*MM, Y(tab_top+k*row_h))
+cy = tab_top + 5*row_h + 0.6
+cy = para(['Tous les événements de ce relevé ont eu lieu la même nuit.'], 'SS3', 12, 16, 0.0, in_x, cy)
+ytop = fermer_cadre(xv, doc_top, cy)
+
+# --- mission : question + zones de réponse ---
+ytop += 1.4
+ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
+ytop += 0.5
+ytop = para(wrap("Quel badge a servi à entrer après la fermeture ? Retrouvez également son propriétaire officiel et l’heure réelle de cette entrée.", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xv, ytop)
+ytop += 0.5
+champr([('Badge : ', 0.0), ('_'*20, TRAIT)], ytop, xv)
+ytop += 16*MMp + 1.0
+champr([('Propriétaire officiel : ', 0.0), ('_'*20, TRAIT)], ytop, xv)
+ytop += 16*MMp + 1.0
+champr([('Heure réelle : ', 0.0), ('_'*6, TRAIT), (' h ', 0.0), ('_'*6, TRAIT)], ytop, xv)
+ytop += 16*MMp
+
+# --- conservation ---
+ytop += 1.2
+ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
+ytop += 0.4
+ytop = para(['Notez ces trois éléments dans votre carnet d’enquête.'], 'SS3', 12, 16, 0.0, xv, ytop)
+print(f'ÉNIGME 03 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
+# ================= PAGE 9 : ÉNIGME 04 — LE MESSAGE DE PERMANENCE (recto) =================
+xr = 15.0
+ytop = entete(xr, 'LE MESSAGE DE PERMANENCE', '04')
+
+ytop = para(wrap("Une note pliée est glissée sous le journal des accès. L’écriture est pressée et l’encre pâle. Aucune signature, aucun nom : vous ne saurez pas encore qui a voulu guider vos pas à travers les archives.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 1.4
+
+# --- indication manuscrite (hors cadre) ---
+ytop = para(['INDICATION MANUSCRITE'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 0.6
+ytop = para(wrap("J’ai laissé une indication dans les quatre consignes. Leurs initiales désignent le document à récupérer dans le tiroir inférieur.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 1.6
+
+# --- DOCUMENT A : note de permanence ---
+in_x = xr + 2.25
+doc_top, cy = cadre(xr, 'DOCUMENT A — NOTE DE PERMANENCE', ytop, pad=2.0)
+cy = para(['Repère documentaire : R-2'], 'SS3', 12, 16, 0.0, in_x, cy)
+cy += 1.0
+for k, ln in enumerate(['Préparez les dossiers demandés avant chaque relève.',
+                        'Laissez les registres sur le bureau d’accueil.',
+                        'Assurez-vous que les documents restent dans leur chemise.',
+                        'Notez toute anomalie dans le cahier de permanence.']):
+    if k:
+        cy += 0.8
+    cy = para([ln], 'SS3', 12, 16, 0.0, in_x, cy)
+ytop = fermer_cadre(xr, doc_top, cy, pad=2.0)
+
+# --- mission : question + cases ---
+ytop += 1.8
+ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 0.6
+ytop = para(wrap("Quel document devez-vous récupérer ? Lisez les initiales de haut en bas.", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xr, ytop)
+ytop += 1.0
+for k in range(4):
+    bx = xr + k*(9.0 + 6.0)
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.25*MM)
+    c.rect(bx*MM, Y(ytop+9.0), 9.0*MM, 9.0*MM, stroke=1, fill=0)
+ytop += 9.0
+
+# --- transition ---
+ytop += 1.8
+ytop = para(['Le repère R-2 vous permettra de reconnaître le document associé.'], 'SS3', 12, 16, 0.0, xr, ytop)
+print(f'ÉNIGME 04 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
+# ================= PAGE 10 : ÉNIGME 05 — LE PLAN INTERDIT (verso) =================
+xv = 12.0
+ytop = entete(xv, 'LE PLAN INTERDIT', '05')
+
+ytop = para(wrap("Dans le tiroir inférieur, vous trouvez le document marqué R-2. Ses liaisons ouvertes et ses passages fermés dessinent un parcours. Vous devez rejoindre le sas intérieur, seul endroit d’où poursuivre l’enquête. Pourtant, deux passages du plan ont été barrés d’un X.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop += 1.0
+
+# --- DOCUMENT A : plan de circulation (schéma vectoriel) ---
+in_x = xv + 2.25
+doc_top, cy = cadre(xv, 'DOCUMENT A — PLAN DE CIRCULATION', ytop)
+cy = para(['Repère : R-2'], 'SS3', 12, 16, 0.0, in_x, cy)
+cy += 0.6
+svg_top = cy
+
+def sx(x): return in_x + x
+def sy(y): return svg_top + y
+
+XC = [29.34, 73.35, 117.36]
+YC = [5.0, 19.0, 33.0]
+BW, BH = 35.0, 8.5
+# liaisons ouvertes (traits continus)
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+open_links = [(46.84, 33.0, 55.85, 33.0),      # Accueil — Réserve
+              (90.85, 33.0, 99.86, 33.0),      # Accueil — Vestiaire
+              (73.35, 28.75, 73.35, 23.25),    # Accueil — Galerie
+              (29.34, 28.75, 29.34, 23.25),    # Réserve — Salle de tri
+              (46.84, 19.0, 55.85, 19.0),      # Salle de tri — Galerie
+              (90.85, 19.0, 99.86, 19.0),      # Galerie — Reprographie
+              (103.99, 14.75, 86.71, 9.25)]    # Reprographie — Sas intérieur
+for x1, y1, x2, y2 in open_links:
+    c.line(sx(x1)*MM, Y(sy(y1)), sx(x2)*MM, Y(sy(y2)))
+# liaisons fermées (trait + croix X au milieu)
+closed_links = [(73.35, 14.75, 73.35, 9.25, 73.35, 12.0),     # Galerie — Sas intérieur
+                (117.36, 28.75, 117.36, 23.25, 117.36, 26.0)]  # Vestiaire — Reprographie
+for x1, y1, x2, y2, mx, my in closed_links:
+    c.line(sx(x1)*MM, Y(sy(y1)), sx(x2)*MM, Y(sy(y2)))
+    c.setLineWidth(0.3*MM)
+    c.line(sx(mx-1.6)*MM, Y(sy(my-1.6)), sx(mx+1.6)*MM, Y(sy(my+1.6)))
+    c.line(sx(mx-1.6)*MM, Y(sy(my+1.6)), sx(mx+1.6)*MM, Y(sy(my-1.6)))
+    c.setLineWidth(0.25*MM)
+# pièces (rectangles) et étiquettes
+pieces = [('SAS INTÉRIEUR', 73.35, 5.0),
+          ('SALLE DE TRI', 29.34, 19.0),
+          ('GALERIE', 73.35, 19.0),
+          ('REPROGRAPHIE', 117.36, 19.0),
+          ('RÉSERVE', 29.34, 33.0),
+          ('ACCUEIL', 73.35, 33.0),
+          ('VESTIAIRE', 117.36, 33.0)]
+for name, x_c, y_c in pieces:
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.25*MM)
+    c.rect(sx(x_c-BW/2)*MM, Y(sy(y_c+BH/2)), BW*MM, BH*MM, stroke=1, fill=0)
+    stext_cx(name, 'SS3-SB', 11.5, 0.0, sx(x_c), sy(y_c+1.4))
+# légende sous le plan
+stext('LÉGENDE', 'SS3-SB', 10, 0.14, sx(1), sy(41.3))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(sx(1)*MM, Y(sy(44.5)), sx(13)*MM, Y(sy(44.5)))
+stext('Trait continu : passage ouvert.', 'SS3', 11.5, 0.0, sx(16), sy(45.9))
+c.line(sx(1)*MM, Y(sy(48.7)), sx(13)*MM, Y(sy(48.7)))
+c.setLineWidth(0.3*MM)
+c.line(sx(5.4)*MM, Y(sy(47.1)), sx(8.6)*MM, Y(sy(50.3)))
+c.line(sx(5.4)*MM, Y(sy(50.3)), sx(8.6)*MM, Y(sy(47.1)))
+stext('Trait barré d’un X : passage fermé.', 'SS3', 11.5, 0.0, sx(16), sy(50.5))
+
+cy = svg_top + 51.8
+ytop = fermer_cadre(xv, doc_top, cy)
+
+# --- DOCUMENT B : avis de maintenance ---
+ytop += 1.4
+doc_top, cy = cadre(xv, 'DOCUMENT B — AVIS DE MAINTENANCE', ytop, pad=1.5)
+cy = para(wrap("La salle de tri est interdite au public. Aucun équipement de protection n’est disponible dans le hall.", 12, 146.3), 'SS3', 12, 16, 0.0, in_x, cy)
+ytop = fermer_cadre(xv, doc_top, cy, pad=1.5)
+
+# --- règles de déplacement ---
+ytop += 1.4
+ytop = para(['RÈGLES DE DÉPLACEMENT'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
+ytop += 0.5
+for k, ln in enumerate(['Partez de l’accueil.',
+                        'Rejoignez le sas intérieur.',
+                        'Empruntez uniquement les liaisons dessinées.',
+                        'N’empruntez aucun passage fermé.',
+                        'N’entrez pas dans une pièce interdite au public.',
+                        'Ne revenez pas dans une pièce déjà visitée.',
+                        'Les passages sont à double sens.',
+                        'La longueur des traits n’a aucune importance.']):
+    if k:
+        ytop += 0.2
+    ytop = para([ln], 'SS3', 12, 13.5, 0.0, xv, ytop)
+
+# --- mission : question + zone de réponse ---
+ytop += 1.4
+ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
+ytop += 0.4
+ytop = para(wrap("Quel itinéraire respecte toutes les contraintes ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xv, ytop)
+ytop += 0.4
+ytop = para(wrap("Écrivez les pièces traversées dans l’ordre, en incluant le départ et l’arrivée. Vous pouvez aussi tracer votre trajet au crayon.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop += 0.6
+ytop = para(['_'*48], 'SS3', 12, 13, TRAIT, xv, ytop)
+ytop += 0.8
+ytop = para(['_'*48], 'SS3', 12, 13, TRAIT, xv, ytop)
+print(f'ÉNIGME 05 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
+# ================= PAGE 11 : ÉNIGME 06 — LA PORTE SANS NOM (recto) =================
+xr = 15.0
+ytop = entete(xr, 'LA PORTE SANS NOM', '06')
+
+ytop = para(wrap("Dans le sas intérieur, quatre portes se dressent, marquées des seuls repères I, II, III et IV. Un répertoire mural recense les dossiers d’incident conservés derrière ces portes. Vous cherchez un seul dossier : celui qui raconte l’entrée de cette nuit.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 1.2
+
+# --- DOCUMENT A : répertoire des dossiers d’incident ---
+in_x = xr + 2.25
+doc_top, cy = cadre(xr, 'DOCUMENT A — RÉPERTOIRE DES DOSSIERS D’INCIDENT', ytop)
+cy = para(wrap("Ce répertoire classe les signalements liés aux accès et aux chemises consultées. Il indique la salle où chaque dossier est conservé. Plusieurs signalements peuvent concerner une même référence ou un même badge.", 12, 146.3), 'SS3', 12, 16, 0.0, in_x, cy)
+cy += 0.8
+row_h = 7.2
+pad = (row_h - 16*MMp)/2
+tab_x, tab_w = in_x, 146.3
+cols = [20.0, 32.0, 48.0]
+k1, k2, k3 = tab_x+2.0, tab_x+cols[0]+2.0, tab_x+cols[0]+cols[1]+2.0
+k4 = tab_x+cols[0]+cols[1]+cols[2]+2.0
+trows = [('Porte', 'SS3-SB', 'Référence', 'SS3-SB', 'Badge mentionné', 'SS3-SB', 'Mouvement', 'SS3-SB'),
+         ('I', 'SS3', 'A-180', 'SS3', '5831', 'SS3', 'Entrée', 'SS3'),
+         ('II', 'SS3', 'A-184', 'SS3', '8624', 'SS3', 'Entrée', 'SS3'),
+         ('III', 'SS3', 'A-184', 'SS3', '5831', 'SS3', 'Sortie', 'SS3'),
+         ('IV', 'SS3', 'A-184', 'SS3', '5831', 'SS3', 'Entrée', 'SS3')]
+tab_top = cy
+for i, row in enumerate(trows):
+    rt = tab_top + i*row_h
+    for j, xpos in enumerate((k1, k2, k3, k4)):
+        line1(row[2*j], row[2*j+1], 12, 16, 0.0, xpos, rt+pad)
+c.setStrokeGray(0.4)
+c.setLineWidth(0.2*MM)
+c.rect(tab_x*MM, Y(tab_top+5*row_h), tab_w*MM, 5*row_h*MM, stroke=1, fill=0)
+c.setLineWidth(0.25*MM)
+c.line(tab_x*MM, Y(tab_top+row_h), (tab_x+tab_w)*MM, Y(tab_top+row_h))
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+xk = tab_x
+for wcol in cols:
+    xk += wcol
     c.line(xk*MM, Y(tab_top), xk*MM, Y(tab_top+5*row_h))
 for k in range(2, 5):
     c.line(tab_x*MM, Y(tab_top+k*row_h), (tab_x+tab_w)*MM, Y(tab_top+k*row_h))
 cy = tab_top + 5*row_h
-doc_bottom = cy + 2.0 + 0.25
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-c.rect(xr*MM, Y(doc_bottom), 150.8*MM, (doc_bottom-doc_top)*MM, stroke=1, fill=0)
-ytop = doc_bottom
+ytop = fermer_cadre(xr, doc_top, cy)
 
-# --- champs de réponse ---
-def champ6(parts, ytop):
-    off = (12*ASC + (16 - 12*CONTENT)/2) * MMp
-    base = Y(ytop + off)
-    x0 = xr
-    for txt, tr in parts:
-        t = c.beginText(x0*MM, base)
-        t.setFont('SS3', 12)
-        t.setCharSpace(tr*12)
-        t.textOut(txt)
-        c.drawText(t)
-        x0 += (width_pt(txt, 12) + tr*12*(len(txt)-1)) * MMp
+# --- instruction d’orientation ---
+ytop += 1.4
+ytop = para(['Retrouvez le dossier qui correspond simultanément :'], 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 0.4
+for ln in ['• à la référence complétée dans l’énigme 01 ;',
+           '• au badge repéré dans l’énigme 03 ;',
+           '• au mouvement enregistré après la fermeture.']:
+    ytop = para([ln], 'SS3', 12, 16, 0.0, xr, ytop)
+    ytop += 0.4
 
-# --- mission : question + porte choisie ---
-ytop += 1.5
+# --- mission : question + porte ---
+ytop += 1.0
 ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
-ytop += 0.6
-ytop = para(wrap("Quelle porte correspond aux trois informations ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xr, ytop)
-ytop += 0.6
-champ6([('Porte choisie : ', 0.0), ('_'*30, TRAIT)], ytop)
+ytop += 0.5
+ytop = para(wrap("Derrière quelle porte se trouve le dossier à consulter ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xr, ytop)
+ytop += 0.5
+champr([('Porte : ', 0.0), ('_'*20, TRAIT)], ytop, xr)
 ytop += 16*MMp
 
-# --- relevé de l’incident ---
-ytop += 1.5
-ytop = para(['RELEVÉ DE L’INCIDENT'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
-ytop += 0.6
-ytop = para(['Avant de poursuivre, rassemblez les éléments établis dans les énigmes 02 et 03.'], 'SS3', 12, 16, 0.0, xr, ytop)
-ytop += 0.8
-champ6([('Badge utilisé après la fermeture : ', 0.0), ('_'*15, TRAIT)], ytop)
-ytop += 16*MMp + 1.1
-champ6([('Badge officiellement attribué à : ', 0.0), ('_'*15, TRAIT)], ytop)
-ytop += 16*MMp + 1.1
-champ6([('Heure réelle de l’entrée : ', 0.0), ('_'*6, TRAIT), (' h ', 0.0), ('_'*6, TRAIT)], ytop)
-ytop += 16*MMp + 0.9
-ytop = para(['Ce que le journal permet d’affirmer :'], 'SS3', 12, 16, 0.0, xr, ytop)
-ytop += 0.25
-ytop = para(['Un badge a été utilisé pour entrer après la fermeture.'], 'SS3', 12, 16, 0.0, xr, ytop)
-ytop += 0.8
-ytop = para(['Ce qu’il ne permet pas encore d’affirmer :'], 'SS3', 12, 16, 0.0, xr, ytop)
-ytop += 0.25
-ytop = para(['L’identité de la personne qui portait ce badge.'], 'SS3', 12, 16, 0.0, xr, ytop)
+# --- relevé final ---
+ytop += 1.4
+ytop = para(['RELEVÉ FINAL — CE QUI EST ÉTABLI'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 0.5
+champr([('Badge utilisé : ', 0.0), ('_'*20, TRAIT)], ytop, xr)
+ytop += 16*MMp + 1.0
+champr([('Propriétaire officiel : ', 0.0), ('_'*20, TRAIT)], ytop, xr)
+ytop += 16*MMp + 1.0
+champr([('Heure réelle de l’entrée : ', 0.0), ('_'*6, TRAIT), (' h ', 0.0), ('_'*6, TRAIT)], ytop, xr)
+ytop += 16*MMp + 1.2
+ytop = para(wrap("Ces éléments prouvent qu’un badge a été utilisé après la fermeture. Ils ne prouvent pas qui le portait.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
 
-# --- transition ---
-ytop += 1.5
+# --- transition finale ---
+ytop += 1.4
 ytop = para(['POUR POURSUIVRE'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
-ytop += 0.6
-ytop = para(wrap("Conservez le repère de la porte et votre relevé dans le carnet d’enquête. Vous pouvez maintenant poursuivre votre recherche dans la salle des identités.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 0.5
+ytop = para(wrap("Notez le repère de la porte. Le dossier recherché vous attend dans la salle des identités. Votre enquête peut continuer, mais le nom du propriétaire d’un badge n’est pas encore celui d’un coupable.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
 print(f'ÉNIGME 06 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
 c.save()
-print('PDF écrit :', OUT, pathlib.Path(OUT).stat().st_size, 'octets')

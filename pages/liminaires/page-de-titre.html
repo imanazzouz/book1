@@ -404,35 +404,44 @@ body {
   margin-bottom: 0;
 }
 
-/* ===== ÉNIGME 01 — LE REGISTRE INCOMPLET (page 6, verso — Dossier 01) ===== */
+/* ===== ÉNIGMES 01 À 06 — DOSSIER 01 (pages 6 à 11) ===== */
 .page-enigme .repere-dossier {
-  margin: 0 0 3mm;
+  margin: 0 0 2.3mm;
   font-size: 11pt;
   font-weight: 600;
   line-height: 13pt;
   letter-spacing: 0.12em;
 }
 .page-enigme .mention-enigme {
-  margin: 0 0 1.5mm;
+  margin: 0 0 1.1mm;
   font-size: 11pt;
   font-weight: 600;
   line-height: 13pt;
   letter-spacing: 0.14em;
 }
 .page-enigme .titre-puzzle {
-  margin: 0 0 3.5mm;
+  margin: 0 0 2.2mm;
   font-size: 20pt;
   font-weight: 700;
   line-height: 24pt;
   letter-spacing: 0.015em;
 }
+.page-enigme .para-recit {
+  margin: 0 0 1.2mm;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 16pt;
+}
+
+/* --- documents encadrés --- */
 .page-enigme .doc {
-  margin: 4mm 0 0;
-  padding: 3mm;
+  margin: 1.6mm 0 0;
+  padding: 1.8mm 2.25mm;
   border: 0.25mm solid #666666;
+  break-inside: avoid;
 }
 .page-enigme .doc-titre {
-  margin: 0 0 2.5mm;
+  margin: 0 0 0.8mm;
   font-size: 11pt;
   font-weight: 600;
   line-height: 13pt;
@@ -440,57 +449,163 @@ body {
 }
 .page-enigme .doc-filet {
   height: 0;
-  margin: 0 0 2.5mm;
+  margin: 0 0 1mm;
   border: 0;
   border-top: 0.2mm solid #666666;
 }
 .page-enigme .doc-label {
-  margin: 0 0 1.2mm;
-  font-size: 10pt;
+  margin: 0.8mm 0 0.4mm;
+  font-size: 11pt;
   font-weight: 600;
   line-height: 13pt;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
 }
-.page-enigme .regle-attribution {
-  margin: 0 0 3mm;
+.page-enigme .para-doc {
+  margin: 0;
   font-size: 12pt;
   font-weight: 400;
   line-height: 16pt;
 }
-.page-enigme .tab-registre {
+.page-enigme .para-doc + .para-doc {
+  margin-top: 0.4mm;
+}
+.page-enigme .note-doc {
+  margin: 0.8mm 0 0;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 16pt;
+}
+
+/* --- tables de documents --- */
+.page-enigme .tab {
   width: 100%;
+  margin: 1mm 0 0;
   border: 0.2mm solid #666666;
   border-collapse: collapse;
   table-layout: fixed;
 }
-.page-enigme .tab-registre th,
-.page-enigme .tab-registre td {
-  padding: 1.8mm 2mm;
+.page-enigme .tab th,
+.page-enigme .tab td {
+  padding: 0.78mm 2mm;
   border: 0.15mm solid #999999;
   font-size: 12pt;
   font-weight: 400;
   line-height: 16pt;
   text-align: left;
 }
-.page-enigme .tab-registre th {
+.page-enigme .tab th {
   border-bottom: 0.25mm solid #666666;
   font-weight: 600;
 }
-.page-enigme .col-ordre {
-  width: 56mm;
+
+/* --- fiches de demande (énigme 01) --- */
+.page-enigme .fiches {
+  display: flex;
+  gap: 4mm;
 }
+.page-enigme .fiche-card {
+  flex: 1;
+  margin: 0;
+  padding: 1.5mm;
+  border: 0.2mm solid #666666;
+}
+.page-enigme .fiche-titre {
+  margin: 0 0 0.3mm;
+  font-size: 11pt;
+  font-weight: 600;
+  line-height: 13pt;
+  letter-spacing: 0.12em;
+}
+.page-enigme .fiche-card p {
+  margin: 0;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 16pt;
+}
+
+/* --- badges (énigme 02) --- */
+.page-enigme .badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm 10mm;
+  justify-content: center;
+}
+.page-enigme .badge-card {
+  box-sizing: border-box;
+  width: 58mm;
+  height: 12mm;
+  border: 0.25mm solid #666666;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.page-enigme .badge-marque {
+  margin: 0;
+  font-size: 10pt;
+  font-weight: 600;
+  line-height: 10.5pt;
+  letter-spacing: 0.14em;
+}
+.page-enigme .badge-num {
+  margin: 0.3mm 0 0;
+  font-size: 16pt;
+  font-weight: 600;
+  line-height: 16.5pt;
+  letter-spacing: 0.015em;
+}
+
+/* --- indication manuscrite (énigme 04) --- */
+.page-enigme .indication-manuscrite {
+  margin: 1.4mm 0 0;
+}
+.page-enigme .indication-manuscrite .doc-label {
+  margin: 0 0 0.6mm;
+  letter-spacing: 0.14em;
+}
+.page-enigme .cases {
+  display: flex;
+  gap: 6mm;
+  margin: 1mm 0 0;
+}
+.page-enigme .case {
+  width: 9mm;
+  height: 9mm;
+  border: 0.25mm solid #666666;
+}
+
+/* --- plan (énigme 05) --- */
+.page-enigme .plan-svg {
+  display: block;
+  width: 100%;
+  margin: 0.6mm 0 0;
+}
+.page-enigme .regles-deplacement {
+  margin: 1.4mm 0 0;
+}
+.page-enigme .regles-deplacement .doc-label {
+  margin: 0 0 0.5mm;
+}
+.page-enigme .regles-deplacement p {
+  margin: 0 0 0.2mm;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 13.5pt;
+}
+
+/* --- mission : question + champs --- */
 .page-enigme .mission-bloc {
-  margin: 4mm 0 0;
+  margin: 1.4mm 0 0;
 }
 .page-enigme .mission-label {
-  margin: 0 0 1.5mm;
+  margin: 0 0 0.5mm;
   font-size: 11pt;
   font-weight: 600;
   line-height: 13pt;
   letter-spacing: 0.12em;
 }
 .page-enigme .question {
-  margin: 0 0 1mm;
+  margin: 0 0 0.5mm;
   font-size: 12pt;
   font-weight: 600;
   line-height: 16pt;
@@ -501,713 +616,48 @@ body {
   font-weight: 400;
   line-height: 16pt;
 }
-.page-enigme .zone-reponse {
-  margin: 2.5mm 0 0;
+.page-enigme .champ {
+  margin: 0;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 16pt;
+}
+.page-enigme .champ + .champ {
+  margin-top: 1mm;
+}
+.page-enigme .note-prudence {
+  margin: 1.2mm 0 0;
   font-size: 12pt;
   font-weight: 400;
   line-height: 16pt;
 }
 .page-enigme .conservation {
-  margin: 3.5mm 0 0;
+  margin: 1.2mm 0 0;
 }
 
-/* ===== ÉNIGME 02 — LES BADGES ÉCHANGÉS (page 7, recto — Dossier 01) ===== */
-.page-enigme2 .repere-dossier {
-  margin: 0 0 2.3mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.12em;
+/* --- énigme 06 : instruction, relevé, transition --- */
+.page-enigme .instruction-bloc {
+  margin: 1.4mm 0 0;
 }
-.page-enigme2 .mention-enigme {
-  margin: 0 0 1.1mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.14em;
-}
-.page-enigme2 .titre-puzzle {
-  margin: 0 0 2.3mm;
-  font-size: 20pt;
-  font-weight: 700;
-  line-height: 24pt;
-  letter-spacing: 0.015em;
-}
-.page-enigme2 .filet-page {
-  margin-bottom: 4mm;
-}
-.page-enigme2 .para-recit {
-  margin: 0 0 2mm;
-}
-.page-enigme2 .fin-recit {
-  margin-bottom: 0;
-}
-.page-enigme2 .doc {
-  margin: 2.4mm 0 0;
-  padding: 2mm;
-  border: 0.25mm solid #666666;
-}
-.page-enigme2 .doc-titre {
-  margin: 0 0 1.2mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.12em;
-}
-.page-enigme2 .doc-filet {
-  height: 0;
-  margin: 0 0 1.2mm;
-  border: 0;
-  border-top: 0.2mm solid #666666;
-}
-.page-enigme2 .doc-texte {
-  margin: 0 0 1.2mm;
+.page-enigme .instruction-bloc p {
+  margin: 0 0 0.4mm;
   font-size: 12pt;
   font-weight: 400;
   line-height: 16pt;
 }
-.page-enigme2 .indication {
-  margin: 0 0 1.2mm;
-  padding-left: 4mm;
-  text-indent: -4mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
+.page-enigme .releve-bloc {
+  margin: 1.4mm 0 0;
 }
-.page-enigme2 .indication:last-child {
-  margin-bottom: 0;
+.page-enigme .releve-bloc .champ + .champ {
+  margin-top: 1mm;
 }
-.page-enigme2 .grille-badges {
-  width: 100%;
-  border-collapse: collapse;
+.page-enigme .transition-bloc {
+  margin: 1.8mm 0 0;
 }
-.page-enigme2 .grille-badges td {
-  width: 50%;
-  padding: 0 5mm 2mm;
-  vertical-align: top;
-  border: 0;
-}
-.page-enigme2 .grille-badges tr:last-child td {
-  padding-bottom: 0;
-}
-.page-enigme2 .badge {
-  box-sizing: border-box;
-  width: 58mm;
-  height: 12mm;
-  margin: 0 auto;
-  padding-top: 1mm;
-  border: 0.25mm solid #666666;
-  text-align: center;
-}
-.page-enigme2 .badge-mention {
-  display: block;
-  font-size: 10pt;
-  font-weight: 600;
-  line-height: 10.5pt;
-  letter-spacing: 0.14em;
-}
-.page-enigme2 .badge-numero {
-  display: block;
-  margin-top: 0.3mm;
-  font-size: 16pt;
-  font-weight: 600;
-  line-height: 16.5pt;
-  letter-spacing: 0.015em;
-}
-.page-enigme2 .mission-bloc {
-  margin: 2.4mm 0 0;
-}
-.page-enigme2 .mission-label {
-  margin: 0 0 1.2mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.12em;
-}
-.page-enigme2 .question {
-  margin: 0 0 0.6mm;
-  font-size: 12pt;
-  font-weight: 600;
-  line-height: 16pt;
-}
-.page-enigme2 .consigne {
-  margin: 0 0 1mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme2 .tab-reponse {
-  width: 100%;
-  border: 0.2mm solid #666666;
-  border-collapse: collapse;
-  table-layout: fixed;
-}
-.page-enigme2 .tab-reponse th,
-.page-enigme2 .tab-reponse td {
-  padding: 1mm 2mm;
-  border: 0.15mm solid #999999;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 14pt;
-  text-align: left;
-}
-.page-enigme2 .tab-reponse th {
-  border-bottom: 0.25mm solid #666666;
-  font-weight: 600;
-}
-.page-enigme2 .col-employe {
-  width: 32mm;
-}
-.page-enigme2 .conservation {
-  margin: 2.2mm 0 0;
+.page-enigme .poursuite-bloc {
+  margin: 1.4mm 0 0;
 }
 
-/* ===== ÉNIGME 03 — LE PASSAGE DE TROP (page 8, verso — Dossier 01) ===== */
-.page-enigme3 .repere-dossier {
-  margin: 0 0 2.3mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.12em;
-}
-.page-enigme3 .mention-enigme {
-  margin: 0 0 1.1mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.14em;
-}
-.page-enigme3 .titre-puzzle {
-  margin: 0 0 2.3mm;
-  font-size: 20pt;
-  font-weight: 700;
-  line-height: 24pt;
-  letter-spacing: 0.015em;
-}
-.page-enigme3 .filet-page {
-  margin-bottom: 3.8mm;
-}
-.page-enigme3 .para-recit {
-  margin: 0 0 1.8mm;
-}
-.page-enigme3 .fin-recit {
-  margin-bottom: 0;
-}
-.page-enigme3 .doc {
-  margin: 2.2mm 0 0;
-  padding: 1.8mm;
-  border: 0.25mm solid #666666;
-}
-.page-enigme3 .doc-titre {
-  margin: 0 0 1.2mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.12em;
-}
-.page-enigme3 .doc-filet {
-  height: 0;
-  margin: 0 0 1mm;
-  border: 0;
-  border-top: 0.2mm solid #666666;
-}
-.page-enigme3 .doc-texte {
-  margin: 0 0 1mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme3 .doc-texte:last-child {
-  margin-bottom: 0;
-}
-.page-enigme3 .tab-journal {
-  width: 100%;
-  border: 0.2mm solid #666666;
-  border-collapse: collapse;
-  table-layout: fixed;
-}
-.page-enigme3 .tab-journal th,
-.page-enigme3 .tab-journal td {
-  padding: 0.9mm 2mm;
-  border: 0.15mm solid #999999;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 14pt;
-  text-align: left;
-}
-.page-enigme3 .tab-journal th {
-  border-bottom: 0.25mm solid #666666;
-  font-weight: 600;
-}
-.page-enigme3 .col-heure {
-  width: 38mm;
-}
-.page-enigme3 .col-badge {
-  width: 20mm;
-}
-.page-enigme3 .mission-bloc {
-  margin: 2.2mm 0 0;
-}
-.page-enigme3 .mission-label {
-  margin: 0 0 1mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.12em;
-}
-.page-enigme3 .question {
-  margin: 0 0 0.6mm;
-  font-size: 12pt;
-  font-weight: 600;
-  line-height: 16pt;
-}
-.page-enigme3 .mission-bloc .consigne {
-  margin: 0 0 1.2mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme3 .champ-reponse {
-  margin: 0 0 1.8mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme3 .champ-reponse:last-child {
-  margin-bottom: 0;
-}
-.page-enigme3 .conservation {
-  margin: 2mm 0 0;
-}
-.page-enigme3 .conservation .consigne {
-  margin: 0 0 1mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme3 .conservation .consigne:last-child {
-  margin-bottom: 0;
-}
-
-/* ===== ÉNIGME 04 — LE MESSAGE DE PERMANENCE (page 9, recto — Dossier 01) ===== */
-.page-enigme4 .repere-dossier {
-  margin: 0 0 2.3mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.12em;
-}
-.page-enigme4 .mention-enigme {
-  margin: 0 0 1.1mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.14em;
-}
-.page-enigme4 .titre-puzzle {
-  margin: 0 0 2.3mm;
-  font-size: 20pt;
-  font-weight: 700;
-  line-height: 24pt;
-  letter-spacing: 0.015em;
-}
-.page-enigme4 .filet-page {
-  margin-bottom: 3.8mm;
-}
-.page-enigme4 .para-recit {
-  margin: 0 0 2.5mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme4 .indication-extraction {
-  margin: 0 0 1.2mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.12em;
-}
-.page-enigme4 .indication-texte {
-  margin: 0;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme4 .doc {
-  margin: 2.5mm 0 0;
-  padding: 2mm;
-  border: 0.25mm solid #666666;
-}
-.page-enigme4 .doc-titre {
-  margin: 0 0 1.2mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.12em;
-}
-.page-enigme4 .doc-filet {
-  height: 0;
-  margin: 0 0 2mm;
-  border: 0;
-  border-top: 0.2mm solid #666666;
-}
-.page-enigme4 .consigne-note {
-  margin: 0 0 3.5mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme4 .consigne-note:last-child {
-  margin-bottom: 0;
-}
-.page-enigme4 .mission-bloc {
-  margin: 3mm 0 0;
-}
-.page-enigme4 .mission-label {
-  margin: 0 0 1.2mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.12em;
-}
-.page-enigme4 .question {
-  margin: 0 0 1mm;
-  font-size: 12pt;
-  font-weight: 600;
-  line-height: 16pt;
-}
-.page-enigme4 .mission-bloc .consigne {
-  margin: 0 0 2mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme4 .mot-obtenu {
-  margin: 0 0 2.5mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme4 .ligne-cases {
-  margin: 0;
-  font-size: 0;
-  line-height: 0;
-}
-.page-enigme4 .case {
-  box-sizing: border-box;
-  display: inline-block;
-  width: 9mm;
-  height: 9mm;
-  margin-right: 6mm;
-  border: 0.25mm solid #666666;
-  vertical-align: top;
-}
-.page-enigme4 .case:last-child {
-  margin-right: 0;
-}
-.page-enigme4 .conservation {
-  margin: 3mm 0 0;
-}
-.page-enigme4 .conservation .consigne {
-  margin: 0;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-
-/* ===== ÉNIGME 05 — LE PLAN INTERDIT (page 10, verso — Dossier 01) ===== */
-.page-enigme5 .repere-dossier {
-  margin: 0 0 2.3mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.12em;
-}
-.page-enigme5 .mention-enigme {
-  margin: 0 0 1.1mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.14em;
-}
-.page-enigme5 .titre-puzzle {
-  margin: 0 0 2.3mm;
-  font-size: 20pt;
-  font-weight: 700;
-  line-height: 24pt;
-  letter-spacing: 0.015em;
-}
-.page-enigme5 .filet-page {
-  margin-bottom: 3.8mm;
-}
-.page-enigme5 .para-recit {
-  margin: 0 0 1.6mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme5 .doc {
-  margin: 2mm 0 0;
-  padding: 1.8mm 2mm;
-  border: 0.25mm solid #666666;
-}
-.page-enigme5 .doc-titre {
-  margin: 0 0 1mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.12em;
-}
-.page-enigme5 .doc-filet {
-  height: 0;
-  margin: 0 0 1mm;
-  border: 0;
-  border-top: 0.2mm solid #666666;
-}
-.page-enigme5 .plan-circulation {
-  display: block;
-  width: 146.7mm;
-  height: 63.1mm;
-}
-.page-enigme5 .plan-circulation line {
-  stroke: #666666;
-  stroke-width: 0.25;
-}
-.page-enigme5 .plan-circulation rect {
-  fill: #ffffff;
-  stroke: #666666;
-  stroke-width: 0.25;
-}
-.page-enigme5 .plan-circulation .croix line {
-  stroke-width: 0.3;
-}
-.page-enigme5 .plan-circulation text {
-  fill: #000000;
-  font-family: "Source Sans 3", sans-serif;
-}
-.page-enigme5 .plan-circulation .nom {
-  font-size: 11.5pt;
-  font-weight: 600;
-  text-anchor: middle;
-}
-.page-enigme5 .plan-circulation .mention {
-  font-size: 10pt;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-anchor: middle;
-}
-.page-enigme5 .plan-circulation .legende-titre {
-  font-size: 10pt;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-}
-.page-enigme5 .plan-circulation .legende-texte {
-  font-size: 11.5pt;
-  font-weight: 400;
-}
-.page-enigme5 .regles-bloc {
-  margin: 2mm 0 0;
-}
-.page-enigme5 .regle {
-  margin: 0 0 1mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme5 .regle:last-child {
-  margin-bottom: 0;
-}
-.page-enigme5 .mission-bloc {
-  margin: 2mm 0 0;
-}
-.page-enigme5 .mission-label {
-  margin: 0 0 1mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.12em;
-}
-.page-enigme5 .question {
-  margin: 0 0 0.5mm;
-  font-size: 12pt;
-  font-weight: 600;
-  line-height: 16pt;
-}
-.page-enigme5 .mission-bloc .consigne {
-  margin: 0 0 1mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme5 .itineraire {
-  margin: 0 0 1.5mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme5 .ligne-reponse {
-  margin: 0 0 1.8mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 14pt;
-}
-.page-enigme5 .ligne-reponse:last-child {
-  margin-bottom: 0;
-}
-.page-enigme5 .ligne-reponse .trait {
-  letter-spacing: -0.024em;
-}
-.page-enigme5 .conservation {
-  margin: 2mm 0 0;
-}
-.page-enigme5 .conservation .consigne {
-  margin: 0;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-
-/* ===== ÉNIGME 06 — LA PORTE SANS NOM (page 11, recto — Dossier 01) ===== */
-.page-enigme6 .repere-dossier {
-  margin: 0 0 2.3mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.12em;
-}
-.page-enigme6 .mention-enigme {
-  margin: 0 0 1.1mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.14em;
-}
-.page-enigme6 .titre-puzzle {
-  margin: 0 0 2.3mm;
-  font-size: 20pt;
-  font-weight: 700;
-  line-height: 24pt;
-  letter-spacing: 0.015em;
-}
-.page-enigme6 .filet-page {
-  margin-bottom: 3mm;
-}
-.page-enigme6 .para-recit {
-  margin: 0 0 1.4mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme6 .doc {
-  margin: 1.5mm 0 0;
-  padding: 2mm;
-  border: 0.25mm solid #666666;
-}
-.page-enigme6 .doc-titre {
-  margin: 0 0 1mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.12em;
-}
-.page-enigme6 .doc-filet {
-  height: 0;
-  margin: 0 0 1mm;
-  border: 0;
-  border-top: 0.2mm solid #666666;
-}
-.page-enigme6 .consigne-fiche {
-  margin: 0 0 0.75mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme6 .consigne-fiche:last-of-type {
-  margin-bottom: 0.8mm;
-}
-.page-enigme6 .tab-portes {
-  width: 100%;
-  border: 0.2mm solid #666666;
-  border-collapse: collapse;
-  table-layout: fixed;
-}
-.page-enigme6 .tab-portes th,
-.page-enigme6 .tab-portes td {
-  padding: 0.78mm 2mm;
-  border: 0.15mm solid #999999;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-  text-align: left;
-}
-.page-enigme6 .tab-portes th {
-  border-bottom: 0.25mm solid #666666;
-  font-weight: 600;
-}
-.page-enigme6 .col-porte {
-  width: 20mm;
-}
-.page-enigme6 .col-ref {
-  width: 30mm;
-}
-.page-enigme6 .col-piece {
-  width: 48mm;
-}
-.page-enigme6 .mission-bloc {
-  margin: 1.5mm 0 0;
-}
-.page-enigme6 .mission-label {
-  margin: 0 0 0.6mm;
-  font-size: 11pt;
-  font-weight: 600;
-  line-height: 13pt;
-  letter-spacing: 0.12em;
-}
-.page-enigme6 .question {
-  margin: 0 0 0.6mm;
-  font-size: 12pt;
-  font-weight: 600;
-  line-height: 16pt;
-}
-.page-enigme6 .zone-reponse {
-  margin: 0;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme6 .releve-bloc {
-  margin: 1.5mm 0 0;
-}
-.page-enigme6 .consigne {
-  margin: 0 0 0.8mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme6 .releve-bloc .zone-reponse {
-  margin: 0 0 1.1mm;
-}
-.page-enigme6 .affirmation-paire {
-  margin: 0.9mm 0 0.8mm;
-}
-.page-enigme6 .affirmation-paire:last-child {
-  margin-bottom: 0;
-}
-.page-enigme6 .affirmation {
-  margin: 0 0 0.25mm;
-  font-size: 12pt;
-  font-weight: 400;
-  line-height: 16pt;
-}
-.page-enigme6 .affirmation:last-child {
-  margin-bottom: 0;
-}
-.page-enigme6 .poursuite {
-  margin: 1.5mm 0 0;
-}
-.page-enigme6 .poursuite .consigne {
-  margin: 0;
-}
 </style>
 </head>
 <body>
@@ -1411,303 +861,313 @@ body {
     <h1 class="titre-puzzle">LE REGISTRE INCOMPLET</h1>
     <hr class="filet-page">
   </div>
-  <p class="para-recit">Le registre indiqué dans la lettre est ouvert sur le bureau d’accueil. Il répertorie les chemises préparées pour le classement.</p>
-  <p class="para-recit fin-recit">Une case est restée vide. Juste au-dessus du tableau, une note explique comment les numéros sont attribués.</p>
+  <p class="para-recit">Sur le bureau d’accueil, le registre de préparation des chemises est resté ouvert. Une référence manque dans la série. À côté, trois fiches de demande attendent, posées de travers. Aucune n’indique d’emblée laquelle concerne la chemise recherchée.</p>
   <div class="doc">
-    <p class="doc-titre">DOCUMENT A — REGISTRE DE CLASSEMENT</p>
+    <p class="doc-titre">DOCUMENT A — REGISTRE DE PRÉPARATION</p>
     <hr class="doc-filet">
-    <p class="doc-label">RÈGLE D’ATTRIBUTION</p>
-    <p class="regle-attribution">Pour une même série, chaque nouvelle chemise reçoit le numéro de la précédente augmenté de 4. Le préfixe <span class="nobreak">« A- »</span> reste inchangé.</p>
-    <table class="tab-registre">
-      <colgroup><col class="col-ordre"><col></colgroup>
-      <tr><th>Ordre d’enregistrement</th><th>Numéro de la chemise</th></tr>
-      <tr><td>01</td><td>A-172</td></tr>
-      <tr><td>02</td><td>A-176</td></tr>
-      <tr><td>03</td><td>A-180</td></tr>
-      <tr><td>04</td><td>A-<span class="trait">___</span></td></tr>
-      <tr><td>05</td><td>A-188</td></tr>
+    <p class="para-doc">Les références de cette série augmentent de quatre en quatre. Complétez la référence manquante.</p>
+    <table class="tab">
+      <colgroup><col style="width:27.3%"><col></colgroup>
+      <tr><th>Ordre</th><th>Référence</th></tr>
+      <tr><td>1</td><td>A-168</td></tr>
+      <tr><td>2</td><td>A-172</td></tr>
+      <tr><td>3</td><td>A-176</td></tr>
+      <tr><td>4</td><td>A-180</td></tr>
+      <tr><td>5</td><td><span class="trait">__________</span></td></tr>
+      <tr><td>6</td><td>A-188</td></tr>
     </table>
+  </div>
+  <div class="doc">
+    <p class="doc-titre">DOCUMENT B — FICHES DE DEMANDE</p>
+    <hr class="doc-filet">
+    <div class="fiches">
+      <div class="fiche-card">
+        <p class="fiche-titre">Fiche 1</p>
+        <p>Référence : A-180</p>
+        <p>Statut : À consulter</p>
+      </div>
+      <div class="fiche-card">
+        <p class="fiche-titre">Fiche 2</p>
+        <p>Référence : A-184</p>
+        <p>Statut : Transféré</p>
+      </div>
+      <div class="fiche-card">
+        <p class="fiche-titre">Fiche 3</p>
+        <p>Référence : A-184</p>
+        <p>Statut : À consulter</p>
+      </div>
+    </div>
+    <p class="note-doc">Une même chemise peut faire l’objet de plusieurs demandes.</p>
   </div>
   <div class="mission-bloc">
     <p class="mission-label">À VOUS D’ENQUÊTER</p>
-    <p class="question">Quel numéro complète la quatrième ligne ?</p>
-    <p class="consigne">Écrivez la référence complète, avec le préfixe <span class="nobreak">« A- »</span>.</p>
-    <p class="zone-reponse">Référence de la chemise : <span class="trait">______________________</span></p>
+    <p class="question">Quelle fiche porte la référence manquante et le statut “À consulter” ?</p>
+    <p class="champ">Référence complétée : <span class="trait">____________________</span></p>
+    <p class="champ">Fiche retenue : <span class="trait">____________________</span></p>
   </div>
   <div class="conservation">
     <p class="mission-label">À CONSERVER</p>
-    <p class="consigne">Recopiez cette référence dans votre carnet d’enquête, à la ligne <span class="nobreak">« Énigme 01 »</span>.</p>
+    <p class="consigne">Notez cette référence dans votre carnet d’enquête.</p>
   </div>
 </div>
 
 <!-- ===== Page 7 (recto) : DOSSIER 01 — ÉNIGME 02 — LES BADGES ÉCHANGÉS ===== -->
-<div class="page page--recto page-enigme2">
+<div class="page page--recto page-enigme">
   <div class="page-header">
     <p class="repere-dossier">DOSSIER 01 — L’ACCUEIL DES OUBLIÉS</p>
     <p class="mention-enigme">ÉNIGME 02</p>
     <h1 class="titre-puzzle">LES BADGES ÉCHANGÉS</h1>
     <hr class="filet-page">
   </div>
-  <p class="para-recit">Dans un tiroir du bureau d’accueil, quatre badges ont été rangés dans les mauvaises pochettes. Aucun ne porte de nom.</p>
-  <p class="para-recit fin-recit">Une fiche d’attribution est glissée sous le plateau. Elle contient les indications nécessaires pour retrouver le propriétaire officiel de chaque badge.</p>
+  <p class="para-recit">Quatre badges numérotés gisent dans le tiroir du bureau d’accueil. Aucun ne porte de nom. Une liste du personnel et trois indications suffisent pourtant à reconstituer les attributions officielles. À vous de les examiner attentivement, une par une.</p>
   <div class="doc">
     <p class="doc-titre">DOCUMENT A — BADGES RETROUVÉS</p>
     <hr class="doc-filet">
-    <table class="grille-badges">
-      <tr>
-        <td><div class="badge"><span class="badge-mention">ARCHIVES</span><span class="badge-numero">5831</span></div></td>
-        <td><div class="badge"><span class="badge-mention">ARCHIVES</span><span class="badge-numero">2965</span></div></td>
-      </tr>
-      <tr>
-        <td><div class="badge"><span class="badge-mention">ARCHIVES</span><span class="badge-numero">8624</span></div></td>
-        <td><div class="badge"><span class="badge-mention">ARCHIVES</span><span class="badge-numero">4172</span></div></td>
-      </tr>
-    </table>
+    <div class="badges">
+      <div class="badge-card"><p class="badge-marque">ARCHIVES</p><p class="badge-num">5831</p></div>
+      <div class="badge-card"><p class="badge-marque">ARCHIVES</p><p class="badge-num">2965</p></div>
+      <div class="badge-card"><p class="badge-marque">ARCHIVES</p><p class="badge-num">8624</p></div>
+      <div class="badge-card"><p class="badge-marque">ARCHIVES</p><p class="badge-num">4172</p></div>
+    </div>
   </div>
   <div class="doc">
     <p class="doc-titre">DOCUMENT B — FICHE D’ATTRIBUTION</p>
     <hr class="doc-filet">
-    <p class="doc-texte">Ces quatre badges sont attribués à Nora, Sami, Camille et Émile. Chaque personne possède un seul badge, et chaque badge appartient à une seule personne.</p>
-    <p class="indication">• Le numéro du badge de Nora commence par 4.</p>
-    <p class="indication">• Le numéro du badge de Sami se termine par 24.</p>
-    <p class="indication">• Le numéro du badge d’Émile est inférieur à 3000.</p>
+    <p class="para-doc">Nora, Sami, Camille et Émile</p>
+    <p class="doc-label">RÈGLE</p>
+    <p class="para-doc">Chaque personne possède exactement un badge. Chaque badge appartient à une seule personne.</p>
+    <p class="doc-label">INDICATIONS</p>
+    <p class="para-doc">Le numéro du badge de Nora commence par 4.</p>
+    <p class="para-doc">Parmi les quatre badges, celui d’Émile porte le plus petit numéro.</p>
+    <p class="para-doc">Le numéro du badge de Camille est inférieur à celui de Sami.</p>
   </div>
   <div class="mission-bloc">
     <p class="mission-label">À VOUS D’ENQUÊTER</p>
-    <p class="question">À qui chaque badge est-il attribué ?</p>
-    <p class="consigne">Complétez le tableau en utilisant chaque numéro une seule fois.</p>
-    <table class="tab-reponse">
-      <colgroup><col class="col-employe"><col></colgroup>
-      <tr><th>Employé</th><th>Numéro du badge</th></tr>
+    <p class="question">À qui appartient officiellement chaque badge ?</p>
+    <table class="tab">
+      <colgroup><col style="width:29.8%"><col></colgroup>
+      <tr><th>Nom</th><th>Numéro du badge</th></tr>
       <tr><td>Nora</td><td><span class="trait">____________________</span></td></tr>
       <tr><td>Sami</td><td><span class="trait">____________________</span></td></tr>
       <tr><td>Camille</td><td><span class="trait">____________________</span></td></tr>
       <tr><td>Émile</td><td><span class="trait">____________________</span></td></tr>
     </table>
+    <p class="note-prudence">L’attribution d’un badge ne prouve pas l’identité de la personne qui l’utilise.</p>
   </div>
   <div class="conservation">
     <p class="mission-label">À CONSERVER</p>
-    <p class="consigne">Recopiez les quatre associations dans votre carnet d’enquête, à la ligne <span class="nobreak">« Énigme 02 »</span>. Elles vous serviront pour lire le journal des accès dans l’énigme suivante.</p>
+    <p class="consigne">Conservez ce tableau complété dans votre carnet d’enquête.</p>
   </div>
 </div>
 
 <!-- ===== Page 8 (verso) : DOSSIER 01 — ÉNIGME 03 — LE PASSAGE DE TROP ===== -->
-<div class="page page--verso page-enigme3">
+<div class="page page--verso page-enigme">
   <div class="page-header">
     <p class="repere-dossier">DOSSIER 01 — L’ACCUEIL DES OUBLIÉS</p>
     <p class="mention-enigme">ÉNIGME 03</p>
     <h1 class="titre-puzzle">LE PASSAGE DE TROP</h1>
     <hr class="filet-page">
   </div>
-  <p class="para-recit">À côté du plateau à badges, une imprimante a laissé sortir le journal des accès. Plusieurs passages y figurent autour de l’heure de fermeture.</p>
-  <p class="para-recit fin-recit">Avant de comparer les horaires, vous remarquez une note du service technique.</p>
+  <p class="para-recit">Sur le plateau à badges, le relevé des accès de la nuit attend d’être examiné. Une note de maintenance l’accompagne : elle signale un défaut connu du lecteur. Le hall est silencieux. Pourtant, ces quelques lignes suffisent à faire apparaître un passage de trop.</p>
   <div class="doc">
-    <p class="doc-titre">DOCUMENT A — NOTE TECHNIQUE</p>
+    <p class="doc-titre">DOCUMENT A — NOTE DE MAINTENANCE</p>
     <hr class="doc-filet">
-    <p class="doc-texte">Les Archives ferment à 22 h 00. Aucun passage n’est autorisé après cette heure.</p>
-    <p class="doc-texte">L’horloge du lecteur de badges avance de huit minutes. Ce décalage est resté constant pendant toute la période présentée dans le journal.</p>
-    <p class="doc-texte">Toutes les heures du journal proviennent de ce lecteur. Pour retrouver l’heure réelle d’un passage, retirez huit minutes à l’heure enregistrée.</p>
+    <p class="para-doc">L’horloge du lecteur de badges avance de huit minutes.</p>
+    <p class="para-doc">L’heure de fermeture indiquée ci-dessous est donnée en heure réelle.</p>
+    <p class="doc-label">HEURE DE FERMETURE</p>
+    <p class="para-doc">22 h 00</p>
   </div>
   <div class="doc">
     <p class="doc-titre">DOCUMENT B — JOURNAL DES ACCÈS</p>
     <hr class="doc-filet">
-    <p class="doc-texte">Tous les événements ci-dessous ont eu lieu le même soir.</p>
-    <table class="tab-journal">
-      <colgroup><col class="col-heure"><col class="col-badge"><col></colgroup>
-      <tr><th>Heure enregistrée</th><th>Badge</th><th>Événement</th></tr>
+    <table class="tab">
+      <colgroup><col style="width:28.7%"><col style="width:19.1%"><col></colgroup>
+      <tr><th>Heure enregistrée</th><th>Badge</th><th>Mouvement</th></tr>
       <tr><td>21 h 50</td><td>8624</td><td>Sortie</td></tr>
       <tr><td>21 h 59</td><td>4172</td><td>Sortie</td></tr>
       <tr><td>22 h 05</td><td>2965</td><td>Sortie</td></tr>
       <tr><td>22 h 14</td><td>5831</td><td>Entrée</td></tr>
     </table>
+    <p class="note-doc">Tous les événements de ce relevé ont eu lieu la même nuit.</p>
   </div>
   <div class="mission-bloc">
     <p class="mission-label">À VOUS D’ENQUÊTER</p>
-    <p class="question">Après correction des horaires, quel badge a été utilisé pour entrer après la fermeture ?</p>
-    <p class="consigne">Indiquez son propriétaire officiel à l’aide des associations trouvées dans l’énigme 02, puis notez l’heure réelle de cette entrée.</p>
-    <p class="champ-reponse">Numéro du badge : <span class="trait">__________________________</span></p>
-    <p class="champ-reponse">Badge attribué à : <span class="trait">__________________________</span></p>
-    <p class="champ-reponse">Heure réelle de l’entrée : <span class="trait">______</span> h <span class="trait">______</span></p>
+    <p class="question">Quel badge a servi à entrer après la fermeture ? Retrouvez également son propriétaire officiel et l’heure réelle de cette entrée.</p>
+    <p class="champ">Badge : <span class="trait">____________________</span></p>
+    <p class="champ">Propriétaire officiel : <span class="trait">____________________</span></p>
+    <p class="champ">Heure réelle : <span class="trait">______</span> h <span class="trait">______</span></p>
   </div>
   <div class="conservation">
     <p class="mission-label">À CONSERVER</p>
-    <p class="consigne">Notez ces trois éléments dans votre carnet d’enquête, à la ligne <span class="nobreak">« Énigme 03 »</span>.</p>
-    <p class="consigne">Ce journal prouve l’utilisation d’un badge, mais ne permet pas, à lui seul, de savoir qui le portait.</p>
+    <p class="consigne">Notez ces trois éléments dans votre carnet d’enquête.</p>
   </div>
 </div>
 
 <!-- ===== Page 9 (recto) : DOSSIER 01 — ÉNIGME 04 — LE MESSAGE DE PERMANENCE ===== -->
-<div class="page page--recto page-enigme4">
+<div class="page page--recto page-enigme">
   <div class="page-header">
     <p class="repere-dossier">DOSSIER 01 — L’ACCUEIL DES OUBLIÉS</p>
     <p class="mention-enigme">ÉNIGME 04</p>
     <h1 class="titre-puzzle">LE MESSAGE DE PERMANENCE</h1>
     <hr class="filet-page">
   </div>
-  <p class="para-recit">Sous le journal des accès, vous découvrez une note destinée au personnel de permanence. Une indication manuscrite explique comment retrouver le nom du document à consulter ensuite.</p>
-  <p class="indication-extraction">INDICATION</p>
-  <p class="indication-texte">Prenez la première lettre de chacune des quatre consignes ci-dessous. Lisez ces lettres de haut en bas, sans les réorganiser.</p>
+  <p class="para-recit">Une note pliée est glissée sous le journal des accès. L’écriture est pressée et l’encre pâle. Aucune signature, aucun nom : vous ne saurez pas encore qui a voulu guider vos pas à travers les archives.</p>
+  <div class="indication-manuscrite">
+    <p class="doc-label">INDICATION MANUSCRITE</p>
+    <p class="para-doc">J’ai laissé une indication dans les quatre consignes. Leurs initiales désignent le document à récupérer dans le tiroir inférieur.</p>
+  </div>
   <div class="doc">
     <p class="doc-titre">DOCUMENT A — NOTE DE PERMANENCE</p>
     <hr class="doc-filet">
-    <p class="consigne-note">Préparez les dossiers demandés avant chaque relève.</p>
-    <p class="consigne-note">Laissez les registres sur le bureau d’accueil.</p>
-    <p class="consigne-note">Assurez-vous que les documents restent dans leur chemise.</p>
-    <p class="consigne-note">Notez toute anomalie dans le cahier de permanence.</p>
+    <p class="para-doc">Repère documentaire : R-2</p>
+    <p class="para-doc">Préparez les dossiers demandés avant chaque relève.</p>
+    <p class="para-doc">Laissez les registres sur le bureau d’accueil.</p>
+    <p class="para-doc">Assurez-vous que les documents restent dans leur chemise.</p>
+    <p class="para-doc">Notez toute anomalie dans le cahier de permanence.</p>
   </div>
   <div class="mission-bloc">
     <p class="mission-label">À VOUS D’ENQUÊTER</p>
-    <p class="question">Quel mot de quatre lettres obtenez-vous ?</p>
-    <p class="consigne">Il désigne le type de document à consulter ensuite.</p>
-    <p class="mot-obtenu">Mot obtenu :</p>
-    <p class="ligne-cases"><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span></p>
+    <p class="question">Quel document devez-vous récupérer ? Lisez les initiales de haut en bas.</p>
+    <div class="cases">
+      <div class="case"></div>
+      <div class="case"></div>
+      <div class="case"></div>
+      <div class="case"></div>
+    </div>
   </div>
-  <div class="conservation">
-    <p class="mission-label">À CONSERVER</p>
-    <p class="consigne">Recopiez ce mot dans votre carnet d’enquête, à la ligne <span class="nobreak">« Énigme 04 »</span>.</p>
+  <div class="transition-bloc">
+    <p class="consigne">Le repère R-2 vous permettra de reconnaître le document associé.</p>
   </div>
 </div>
 
 <!-- ===== Page 10 (verso) : DOSSIER 01 — ÉNIGME 05 — LE PLAN INTERDIT ===== -->
-<div class="page page--verso page-enigme5">
+<div class="page page--verso page-enigme">
   <div class="page-header">
     <p class="repere-dossier">DOSSIER 01 — L’ACCUEIL DES OUBLIÉS</p>
     <p class="mention-enigme">ÉNIGME 05</p>
     <h1 class="titre-puzzle">LE PLAN INTERDIT</h1>
     <hr class="filet-page">
   </div>
-  <p class="para-recit">Dans le présentoir de l’accueil, vous trouvez le document indiqué par la note de permanence.</p>
-  <p class="para-recit">Plusieurs passages sont fermés pour maintenance. Vous devez rejoindre le sas intérieur en utilisant uniquement les passages ouverts.</p>
+  <p class="para-recit">Dans le tiroir inférieur, vous trouvez le document marqué R-2. Ses liaisons ouvertes et ses passages fermés dessinent un parcours. Vous devez rejoindre le sas intérieur, seul endroit d’où poursuivre l’enquête. Pourtant, deux passages du plan ont été barrés d’un X.</p>
   <div class="doc">
     <p class="doc-titre">DOCUMENT A — PLAN DE CIRCULATION</p>
     <hr class="doc-filet">
-    <svg class="plan-circulation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 146.7 63.1" width="146.7mm" height="63.1mm">
-      <g class="liaisons-ouvertes">
-        <line x1="46.84" y1="40.25" x2="55.85" y2="40.25"></line>
-        <line x1="90.85" y1="40.25" x2="99.86" y2="40.25"></line>
-        <line x1="73.35" y1="34.75" x2="73.35" y2="28.75"></line>
-        <line x1="46.84" y1="23.25" x2="55.85" y2="23.25"></line>
-        <line x1="90.85" y1="23.25" x2="99.86" y2="23.25"></line>
-        <line x1="103.12" y1="17.75" x2="87.58" y2="11.75"></line>
-      </g>
-      <g class="liaisons-fermees">
-        <line x1="29.34" y1="34.75" x2="29.34" y2="28.75"></line>
-        <line x1="73.35" y1="17.75" x2="73.35" y2="11.75"></line>
-        <line x1="117.36" y1="34.75" x2="117.36" y2="28.75"></line>
-      </g>
-      <g class="croix">
-        <line x1="27.54" y1="29.95" x2="31.14" y2="33.55"></line>
-        <line x1="27.54" y1="33.55" x2="31.14" y2="29.95"></line>
-        <line x1="71.55" y1="12.95" x2="75.15" y2="16.55"></line>
-        <line x1="71.55" y1="16.55" x2="75.15" y2="12.95"></line>
-        <line x1="115.56" y1="29.95" x2="119.16" y2="33.55"></line>
-        <line x1="115.56" y1="33.55" x2="119.16" y2="29.95"></line>
-      </g>
-      <g class="pieces">
-        <rect x="55.85" y="0.75" width="35" height="11"></rect>
-        <rect x="11.84" y="17.75" width="35" height="11"></rect>
-        <rect x="55.85" y="17.75" width="35" height="11"></rect>
-        <rect x="99.86" y="17.75" width="35" height="11"></rect>
-        <rect x="11.84" y="34.75" width="35" height="11"></rect>
-        <rect x="55.85" y="34.75" width="35" height="11"></rect>
-        <rect x="99.86" y="34.75" width="35" height="11"></rect>
-      </g>
-      <g class="etiquettes">
-        <text class="nom" x="73.35" y="6.85">SAS INTÉRIEUR</text>
-        <text class="mention" x="73.35" y="10.45">ARRIVÉE</text>
-        <text class="nom" x="29.34" y="23.85">SALLE DE TRI</text>
-        <text class="nom" x="73.35" y="23.85">GALERIE</text>
-        <text class="nom" x="117.36" y="23.85">REPROGRAPHIE</text>
-        <text class="nom" x="29.34" y="40.85">RÉSERVE</text>
-        <text class="nom" x="73.35" y="40.85">ACCUEIL</text>
-        <text class="mention" x="73.35" y="44.45">DÉPART</text>
-        <text class="nom" x="117.36" y="40.85">VESTIAIRE</text>
-      </g>
-      <g class="legende">
-        <text class="legende-titre" x="1" y="51.55">LÉGENDE</text>
-        <line x1="1" y1="55.15" x2="13" y2="55.15"></line>
-        <text class="legende-texte" x="16" y="56.55">Trait continu : passage ouvert.</text>
-        <line x1="1" y1="60.15" x2="13" y2="60.15"></line>
-        <g class="croix">
-          <line x1="5.2" y1="58.35" x2="8.8" y2="61.95"></line>
-          <line x1="5.2" y1="61.95" x2="8.8" y2="58.35"></line>
+    <p class="para-doc">Repère : R-2</p>
+    <svg class="plan-svg" viewBox="0 0 146.7 51.8" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan de circulation">
+      <g fill="none" stroke="#666666" stroke-width="0.25">
+        <line x1="46.84" y1="33.0" x2="55.85" y2="33.0"/>
+        <line x1="90.85" y1="33.0" x2="99.86" y2="33.0"/>
+        <line x1="73.35" y1="28.75" x2="73.35" y2="23.25"/>
+        <line x1="29.34" y1="28.75" x2="29.34" y2="23.25"/>
+        <line x1="46.84" y1="19.0" x2="55.85" y2="19.0"/>
+        <line x1="90.85" y1="19.0" x2="99.86" y2="19.0"/>
+        <line x1="103.99" y1="14.75" x2="86.71" y2="9.25"/>
+        <line x1="73.35" y1="14.75" x2="73.35" y2="9.25"/>
+        <line x1="117.36" y1="28.75" x2="117.36" y2="23.25"/>
+        <g stroke-width="0.3">
+          <line x1="71.75" y1="10.4" x2="74.95" y2="13.6"/>
+          <line x1="71.75" y1="13.6" x2="74.95" y2="10.4"/>
+          <line x1="115.76" y1="24.4" x2="118.96" y2="27.6"/>
+          <line x1="115.76" y1="27.6" x2="118.96" y2="24.4"/>
         </g>
-        <text class="legende-texte" x="16" y="61.55">Trait barré d’un X : passage fermé.</text>
+        <rect x="55.85" y="0.75" width="35" height="8.5"/>
+        <rect x="11.84" y="14.75" width="35" height="8.5"/>
+        <rect x="55.85" y="14.75" width="35" height="8.5"/>
+        <rect x="99.86" y="14.75" width="35" height="8.5"/>
+        <rect x="11.84" y="28.75" width="35" height="8.5"/>
+        <rect x="55.85" y="28.75" width="35" height="8.5"/>
+        <rect x="99.86" y="28.75" width="35" height="8.5"/>
+        <line x1="1" y1="44.5" x2="13" y2="44.5"/>
+        <line x1="1" y1="48.7" x2="13" y2="48.7"/>
+        <g stroke-width="0.3">
+          <line x1="5.4" y1="47.1" x2="8.6" y2="50.3"/>
+          <line x1="5.4" y1="50.3" x2="8.6" y2="47.1"/>
+        </g>
       </g>
+      <g font-family="Source Sans 3" font-weight="600" font-size="4.056" text-anchor="middle" fill="#000000">
+        <text x="73.35" y="6.4">SAS INTÉRIEUR</text>
+        <text x="29.34" y="20.4">SALLE DE TRI</text>
+        <text x="73.35" y="20.4">GALERIE</text>
+        <text x="117.36" y="20.4">REPROGRAPHIE</text>
+        <text x="29.34" y="34.4">RÉSERVE</text>
+        <text x="73.35" y="34.4">ACCUEIL</text>
+        <text x="117.36" y="34.4">VESTIAIRE</text>
+        <text x="16" y="45.9">Trait continu : passage ouvert.</text>
+        <text x="16" y="50.5">Trait barré d’un X : passage fermé.</text>
+      </g>
+      <text x="1" y="41.3" font-family="Source Sans 3" font-weight="600" font-size="3.528" letter-spacing="0.494" fill="#000000">LÉGENDE</text>
     </svg>
   </div>
-  <div class="regles-bloc">
-    <p class="mission-label">RÈGLES DE DÉPLACEMENT</p>
-    <p class="regle">• Partez de l’accueil et rejoignez le sas intérieur.</p>
-    <p class="regle">• Empruntez uniquement les liaisons dessinées.</p>
-    <p class="regle">• Un passage marqué d’un X est infranchissable.</p>
-    <p class="regle">• Ne revenez pas dans une pièce déjà visitée.</p>
-    <p class="regle">• Deux pièces voisines ne communiquent pas si aucun passage ne les relie.</p>
+  <div class="doc">
+    <p class="doc-titre">DOCUMENT B — AVIS DE MAINTENANCE</p>
+    <hr class="doc-filet">
+    <p class="para-doc">La salle de tri est interdite au public. Aucun équipement de protection n’est disponible dans le hall.</p>
+  </div>
+  <div class="regles-deplacement">
+    <p class="doc-label">RÈGLES DE DÉPLACEMENT</p>
+    <p>Partez de l’accueil.</p>
+    <p>Rejoignez le sas intérieur.</p>
+    <p>Empruntez uniquement les liaisons dessinées.</p>
+    <p>N’empruntez aucun passage fermé.</p>
+    <p>N’entrez pas dans une pièce interdite au public.</p>
+    <p>Ne revenez pas dans une pièce déjà visitée.</p>
+    <p>Les passages sont à double sens.</p>
+    <p>La longueur des traits n’a aucune importance.</p>
   </div>
   <div class="mission-bloc">
     <p class="mission-label">À VOUS D’ENQUÊTER</p>
-    <p class="question">Quel itinéraire permet de rejoindre le sas intérieur ?</p>
-    <p class="consigne">Vous pouvez tracer votre parcours au crayon. Écrivez ensuite les noms des pièces traversées dans l’ordre, en incluant le départ et l’arrivée.</p>
-    <p class="itineraire">Itinéraire :</p>
-    <p class="ligne-reponse"><span class="trait">________________________________________________</span></p>
-    <p class="ligne-reponse"><span class="trait">________________________________________________</span></p>
-  </div>
-  <div class="conservation">
-    <p class="mission-label">À CONSERVER</p>
-    <p class="consigne">Notez cet itinéraire dans votre carnet d’enquête, à la ligne <span class="nobreak">« Énigme 05 »</span>.</p>
+    <p class="question">Quel itinéraire respecte toutes les contraintes ?</p>
+    <p class="consigne">Écrivez les pièces traversées dans l’ordre, en incluant le départ et l’arrivée. Vous pouvez aussi tracer votre trajet au crayon.</p>
+    <p class="champ"><span class="trait">________________________________________________</span></p>
+    <p class="champ"><span class="trait">________________________________________________</span></p>
   </div>
 </div>
 
 <!-- ===== Page 11 (recto) : DOSSIER 01 — ÉNIGME 06 — LA PORTE SANS NOM ===== -->
-<div class="page page--recto page-enigme6">
+<div class="page page--recto page-enigme">
   <div class="page-header">
     <p class="repere-dossier">DOSSIER 01 — L’ACCUEIL DES OUBLIÉS</p>
     <p class="mention-enigme">ÉNIGME 06</p>
     <h1 class="titre-puzzle">LA PORTE SANS NOM</h1>
     <hr class="filet-page">
   </div>
-  <p class="para-recit">Vous atteignez le sas intérieur. Quatre portes vous font face, sans nom de service. Seuls les repères I, II, III et IV permettent de les distinguer.</p>
-  <p class="para-recit">Une fiche fixée au mur explique comment choisir la bonne porte à partir des informations recueillies à l’accueil.</p>
+  <p class="para-recit">Dans le sas intérieur, quatre portes se dressent, marquées des seuls repères I, II, III et IV. Un répertoire mural recense les dossiers d’incident conservés derrière ces portes. Vous cherchez un seul dossier : celui qui raconte l’entrée de cette nuit.</p>
   <div class="doc">
-    <p class="doc-titre">DOCUMENT A — FICHE D’ORIENTATION</p>
+    <p class="doc-titre">DOCUMENT A — RÉPERTOIRE DES DOSSIERS D’INCIDENT</p>
     <hr class="doc-filet">
-    <p class="consigne-fiche">Retenez la seule ligne qui correspond à ces trois éléments :</p>
-    <p class="consigne-fiche">• La référence de chemise complétée dans l’énigme 01.</p>
-    <p class="consigne-fiche">• La dernière pièce traversée avant le sas intérieur dans l’énigme 05.</p>
-    <p class="consigne-fiche">• Le badge utilisé pour entrer après la fermeture dans l’énigme 03.</p>
-    <p class="consigne-fiche">Les trois éléments doivent correspondre sur une même ligne.</p>
-    <table class="tab-portes">
-      <tr><th class="col-porte">Porte</th><th class="col-ref">Référence</th><th class="col-piece">Pièce précédente</th><th>Badge mentionné</th></tr>
-      <tr><td>I</td><td>A-180</td><td>Reprographie</td><td>5831</td></tr>
-      <tr><td>II</td><td>A-184</td><td>Galerie</td><td>5831</td></tr>
-      <tr><td>III</td><td>A-184</td><td>Reprographie</td><td>8624</td></tr>
-      <tr><td>IV</td><td>A-184</td><td>Reprographie</td><td>5831</td></tr>
+    <p class="para-doc">Ce répertoire classe les signalements liés aux accès et aux chemises consultées. Il indique la salle où chaque dossier est conservé. Plusieurs signalements peuvent concerner une même référence ou un même badge.</p>
+    <table class="tab">
+      <colgroup><col style="width:13.7%"><col style="width:21.9%"><col style="width:32.8%"><col></colgroup>
+      <tr><th>Porte</th><th>Référence</th><th>Badge mentionné</th><th>Mouvement</th></tr>
+      <tr><td>I</td><td>A-180</td><td>5831</td><td>Entrée</td></tr>
+      <tr><td>II</td><td>A-184</td><td>8624</td><td>Entrée</td></tr>
+      <tr><td>III</td><td>A-184</td><td>5831</td><td>Sortie</td></tr>
+      <tr><td>IV</td><td>A-184</td><td>5831</td><td>Entrée</td></tr>
     </table>
+  </div>
+  <div class="instruction-bloc">
+    <p>Retrouvez le dossier qui correspond simultanément :</p>
+    <p>• à la référence complétée dans l’énigme 01 ;</p>
+    <p>• au badge repéré dans l’énigme 03 ;</p>
+    <p>• au mouvement enregistré après la fermeture.</p>
   </div>
   <div class="mission-bloc">
     <p class="mission-label">À VOUS D’ENQUÊTER</p>
-    <p class="question">Quelle porte correspond aux trois informations ?</p>
-    <p class="zone-reponse">Porte choisie : <span class="trait">______________________________</span></p>
+    <p class="question">Derrière quelle porte se trouve le dossier à consulter ?</p>
+    <p class="champ">Porte : <span class="trait">____________________</span></p>
   </div>
   <div class="releve-bloc">
-    <p class="mission-label">RELEVÉ DE L’INCIDENT</p>
-    <p class="consigne">Avant de poursuivre, rassemblez les éléments établis dans les énigmes 02 et 03.</p>
-    <p class="zone-reponse">Badge utilisé après la fermeture : <span class="trait">_______________</span></p>
-    <p class="zone-reponse">Badge officiellement attribué à : <span class="trait">_______________</span></p>
-    <p class="zone-reponse">Heure réelle de l’entrée : <span class="trait">______</span> h <span class="trait">______</span></p>
-    <div class="affirmation-paire">
-      <p class="affirmation">Ce que le journal permet d’affirmer :</p>
-      <p class="affirmation">Un badge a été utilisé pour entrer après la fermeture.</p>
-    </div>
-    <div class="affirmation-paire">
-      <p class="affirmation">Ce qu’il ne permet pas encore d’affirmer :</p>
-      <p class="affirmation">L’identité de la personne qui portait ce badge.</p>
-    </div>
+    <p class="mission-label">RELEVÉ FINAL — CE QUI EST ÉTABLI</p>
+    <p class="champ">Badge utilisé : <span class="trait">____________________</span></p>
+    <p class="champ">Propriétaire officiel : <span class="trait">____________________</span></p>
+    <p class="champ">Heure réelle de l’entrée : <span class="trait">______</span> h <span class="trait">______</span></p>
+    <p class="note-prudence">Ces éléments prouvent qu’un badge a été utilisé après la fermeture. Ils ne prouvent pas qui le portait.</p>
   </div>
-  <div class="poursuite">
+  <div class="poursuite-bloc">
     <p class="mission-label">POUR POURSUIVRE</p>
-    <p class="consigne">Conservez le repère de la porte et votre relevé dans le carnet d’enquête. Vous pouvez maintenant poursuivre votre recherche dans la salle des identités.</p>
+    <p class="consigne">Notez le repère de la porte. Le dossier recherché vous attend dans la salle des identités. Votre enquête peut continuer, mais le nom du propriétaire d’un badge n’est pas encore celui d’un coupable.</p>
   </div>
 </div>
+
 </body>
 </html>
