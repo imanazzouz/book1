@@ -654,7 +654,82 @@ body {
 .page-enigme .transition-bloc {
   margin: 1.8mm 0 0;
 }
-.page-enigme .poursuite-bloc {
+.page-enigme .transition-bloc .consigne + .consigne {
+  margin-top: 1mm;
+}
+.page-enigme .conclusion-bloc {
+  margin: 1.4mm 0 0;
+}
+.page-enigme .conclusion-filet {
+  height: 0;
+  margin: 0 0 1.2mm;
+  border: 0;
+  border-top: 0.2mm solid #666666;
+}
+.page-enigme .conclusion-bloc .consigne {
+  margin: 0 0 1mm;
+}
+.page-enigme .conclusion-phrase {
+  margin: 1.8mm 0 0;
+}
+/* --- densification de la page 11 (énigme 06 + conclusion) --- */
+.page-enigme6 .para-recit {
+  margin: 0 0 0.8mm;
+}
+.page-enigme6 .doc {
+  margin-top: 0.8mm;
+  padding: 1.2mm 2.25mm;
+}
+.page-enigme6 .doc-label {
+  margin: 0.5mm 0 0.3mm;
+}
+.page-enigme6 .para-doc,
+.page-enigme6 .note-prudence,
+.page-enigme6 .champ,
+.page-enigme6 .question,
+.page-enigme6 .consigne {
+  line-height: 15pt;
+}
+.page-enigme6 .para-doc + .para-doc {
+  margin-top: 0.3mm;
+}
+.page-enigme6 .tab th,
+.page-enigme6 .tab td {
+  padding: 0.5mm 2mm;
+  line-height: 15pt;
+}
+.page-enigme6 .instruction-bloc {
+  margin: 0.8mm 0 0;
+}
+.page-enigme6 .instruction-bloc p {
+  margin: 0 0 0.15mm;
+  line-height: 15pt;
+}
+.page-enigme6 .mission-bloc {
+  margin: 0.5mm 0 0;
+}
+.page-enigme6 .mission-label {
+  margin: 0 0 0.3mm;
+}
+.page-enigme6 .question {
+  margin: 0 0 0.3mm;
+}
+.page-enigme6 .champ + .champ {
+  margin-top: 0.4mm;
+}
+.page-enigme6 .releve-bloc {
+  margin: 0.8mm 0 0;
+}
+.page-enigme6 .releve-bloc .champ + .champ {
+  margin-top: 0.4mm;
+}
+.page-enigme6 .note-prudence {
+  margin: 0.6mm 0 0;
+}
+.page-enigme6 .conclusion-bloc {
+  margin: 0.8mm 0 0;
+}
+.page-enigme6 .conclusion-phrase {
   margin: 1.4mm 0 0;
 }
 
@@ -861,7 +936,7 @@ body {
     <h1 class="titre-puzzle">LE REGISTRE INCOMPLET</h1>
     <hr class="filet-page">
   </div>
-  <p class="para-recit">Sur le bureau d’accueil, le registre de préparation des chemises est resté ouvert. Une référence manque dans la série. À côté, trois fiches de demande attendent, posées de travers. Aucune n’indique d’emblée laquelle concerne la chemise recherchée.</p>
+  <p class="para-recit">Le registre est ouvert au milieu du bureau. Les références se suivent dans une colonne soigneusement tenue. Une case est restée vide. À côté, plusieurs fiches de demande ont été regroupées sous une même pince. Rien n’indique qui les a préparées, ni pourquoi elles sont encore là.</p>
   <div class="doc">
     <p class="doc-titre">DOCUMENT A — REGISTRE DE PRÉPARATION</p>
     <hr class="doc-filet">
@@ -919,7 +994,7 @@ body {
     <h1 class="titre-puzzle">LES BADGES ÉCHANGÉS</h1>
     <hr class="filet-page">
   </div>
-  <p class="para-recit">Quatre badges numérotés gisent dans le tiroir du bureau d’accueil. Aucun ne porte de nom. Une liste du personnel et trois indications suffisent pourtant à reconstituer les attributions officielles. À vous de les examiner attentivement, une par une.</p>
+  <p class="para-recit">Les quatre badges ont été retirés de leurs pochettes nominatives. Ils reposent ensemble sur le comptoir, près d’une liste du personnel. Vous pouvez reconstituer leurs attributions. Cela ne vous dira pas encore qui les avait en main au cours de la nuit.</p>
   <div class="doc">
     <p class="doc-titre">DOCUMENT A — BADGES RETROUVÉS</p>
     <hr class="doc-filet">
@@ -952,7 +1027,6 @@ body {
       <tr><td>Camille</td><td><span class="trait">____________________</span></td></tr>
       <tr><td>Émile</td><td><span class="trait">____________________</span></td></tr>
     </table>
-    <p class="note-prudence">L’attribution d’un badge ne prouve pas l’identité de la personne qui l’utilise.</p>
   </div>
   <div class="conservation">
     <p class="mission-label">À CONSERVER</p>
@@ -968,7 +1042,7 @@ body {
     <h1 class="titre-puzzle">LE PASSAGE DE TROP</h1>
     <hr class="filet-page">
   </div>
-  <p class="para-recit">Sur le plateau à badges, le relevé des accès de la nuit attend d’être examiné. Une note de maintenance l’accompagne : elle signale un défaut connu du lecteur. Le hall est silencieux. Pourtant, ces quelques lignes suffisent à faire apparaître un passage de trop.</p>
+  <p class="para-recit">Le journal des accès donne à la nuit une apparence d’ordre : une heure, un numéro, un mouvement. Mais une note de maintenance est agrafée au relevé. Avant de décider ce qui s’est passé après la fermeture, vous devez savoir quelle heure indiquait réellement le lecteur.</p>
   <div class="doc">
     <p class="doc-titre">DOCUMENT A — NOTE DE MAINTENANCE</p>
     <hr class="doc-filet">
@@ -1011,7 +1085,7 @@ body {
     <h1 class="titre-puzzle">LE MESSAGE DE PERMANENCE</h1>
     <hr class="filet-page">
   </div>
-  <p class="para-recit">Une note pliée est glissée sous le journal des accès. L’écriture est pressée et l’encre pâle. Aucune signature, aucun nom : vous ne saurez pas encore qui a voulu guider vos pas à travers les archives.</p>
+  <p class="para-recit">Sous le relevé, une feuille n’a ni en-tête ni signature. Les quatre consignes ont le ton habituel du service. L’ajout manuscrit, lui, s’adresse à quelqu’un. À vous, peut-être. La feuille ne permet pas de savoir quand il a été écrit.</p>
   <div class="indication-manuscrite">
     <p class="doc-label">INDICATION MANUSCRITE</p>
     <p class="para-doc">J’ai laissé une indication dans les quatre consignes. Leurs initiales désignent le document à récupérer dans le tiroir inférieur.</p>
@@ -1037,6 +1111,7 @@ body {
   </div>
   <div class="transition-bloc">
     <p class="consigne">Le repère R-2 vous permettra de reconnaître le document associé.</p>
+    <p class="consigne">L’indication vous donne une direction. Pas le nom de la personne qui l’a laissée.</p>
   </div>
 </div>
 
@@ -1048,7 +1123,7 @@ body {
     <h1 class="titre-puzzle">LE PLAN INTERDIT</h1>
     <hr class="filet-page">
   </div>
-  <p class="para-recit">Dans le tiroir inférieur, vous trouvez le document marqué R-2. Ses liaisons ouvertes et ses passages fermés dessinent un parcours. Vous devez rejoindre le sas intérieur, seul endroit d’où poursuivre l’enquête. Pourtant, deux passages du plan ont été barrés d’un X.</p>
+  <p class="para-recit">Dans le tiroir inférieur, le document porte bien le repère R-2. L’indication était exacte. Elle vous conduit maintenant au-delà de l’accueil, vers le sas intérieur. Vous dépliez le plan : les passages sont dessinés avec précision, mais tous ne vous sont pas accessibles.</p>
   <div class="doc">
     <p class="doc-titre">DOCUMENT A — PLAN DE CIRCULATION</p>
     <hr class="doc-filet">
@@ -1124,14 +1199,14 @@ body {
 </div>
 
 <!-- ===== Page 11 (recto) : DOSSIER 01 — ÉNIGME 06 — LA PORTE SANS NOM ===== -->
-<div class="page page--recto page-enigme">
+<div class="page page--recto page-enigme page-enigme6">
   <div class="page-header">
     <p class="repere-dossier">DOSSIER 01 — L’ACCUEIL DES OUBLIÉS</p>
     <p class="mention-enigme">ÉNIGME 06</p>
     <h1 class="titre-puzzle">LA PORTE SANS NOM</h1>
     <hr class="filet-page">
   </div>
-  <p class="para-recit">Dans le sas intérieur, quatre portes se dressent, marquées des seuls repères I, II, III et IV. Un répertoire mural recense les dossiers d’incident conservés derrière ces portes. Vous cherchez un seul dossier : celui qui raconte l’entrée de cette nuit.</p>
+  <p class="para-recit">Dans le sas intérieur, quatre portes portent seulement les repères I, II, III et IV. Un répertoire indique où sont conservés les dossiers d’incident. Vous avez maintenant assez d’éléments pour retrouver celui qui vous intéresse. Pas encore pour expliquer ce qui s’est passé cette nuit-là.</p>
   <div class="doc">
     <p class="doc-titre">DOCUMENT A — RÉPERTOIRE DES DOSSIERS D’INCIDENT</p>
     <hr class="doc-filet">
@@ -1163,9 +1238,14 @@ body {
     <p class="champ">Heure réelle de l’entrée : <span class="trait">______</span> h <span class="trait">______</span></p>
     <p class="note-prudence">Ces éléments prouvent qu’un badge a été utilisé après la fermeture. Ils ne prouvent pas qui le portait.</p>
   </div>
-  <div class="poursuite-bloc">
-    <p class="mission-label">POUR POURSUIVRE</p>
-    <p class="consigne">Notez le repère de la porte. Le dossier recherché vous attend dans la salle des identités. Votre enquête peut continuer, mais le nom du propriétaire d’un badge n’est pas encore celui d’un coupable.</p>
+  <div class="conclusion-bloc">
+    <hr class="conclusion-filet">
+    <p class="mission-label">DEVANT LA PORTE</p>
+    <p class="consigne">Vous relevez le repère de la porte, puis consultez une ancienne liste fixée près du répertoire.</p>
+    <p class="consigne">Une ligne y a été effacée. Pas les autres.</p>
+    <p class="consigne">Sous la lumière du sas, vous parvenez encore à lire les mots : “Salle des identités”. Le repère voisin est celui que vous venez de noter.</p>
+    <p class="consigne">Vous avez retrouvé la salle.</p>
+    <p class="consigne conclusion-phrase">Quelqu’un avait retiré son nom de la liste.</p>
   </div>
 </div>
 

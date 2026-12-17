@@ -427,7 +427,7 @@ def fermer_cadre(x, top, cy, pad=1.8):
 xv = 12.0
 ytop = entete(xv, 'LE REGISTRE INCOMPLET', '01')
 
-ytop = para(wrap("Sur le bureau d’accueil, le registre de préparation des chemises est resté ouvert. Une référence manque dans la série. À côté, trois fiches de demande attendent, posées de travers. Aucune n’indique d’emblée laquelle concerne la chemise recherchée.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop = para(wrap("Le registre est ouvert au milieu du bureau. Les références se suivent dans une colonne soigneusement tenue. Une case est restée vide. À côté, plusieurs fiches de demande ont été regroupées sous une même pince. Rien n’indique qui les a préparées, ni pourquoi elles sont encore là.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
 ytop += 1.2
 
 # --- DOCUMENT A : registre de préparation ---
@@ -512,7 +512,7 @@ c.showPage()
 xr = 15.0
 ytop = entete(xr, 'LES BADGES ÉCHANGÉS', '02')
 
-ytop = para(wrap("Quatre badges numérotés gisent dans le tiroir du bureau d’accueil. Aucun ne porte de nom. Une liste du personnel et trois indications suffisent pourtant à reconstituer les attributions officielles. À vous de les examiner attentivement, une par une.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop = para(wrap("Les quatre badges ont été retirés de leurs pochettes nominatives. Ils reposent ensemble sur le comptoir, près d’une liste du personnel. Vous pouvez reconstituer leurs attributions. Cela ne vous dira pas encore qui les avait en main au cours de la nuit.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
 ytop += 1.2
 
 # --- DOCUMENT A : badges retrouvés ---
@@ -588,9 +588,7 @@ for k in range(2, 5):
     c.line(tab_x*MM, Y(tab_top+k*row_h), (tab_x+tab_w)*MM, Y(tab_top+k*row_h))
 ytop = tab_top + 5*row_h
 
-# --- note de prudence + conservation ---
-ytop += 1.2
-ytop = para(['L’attribution d’un badge ne prouve pas l’identité de la personne qui l’utilise.'], 'SS3', 12, 16, 0.0, xr, ytop)
+# --- conservation ---
 ytop += 1.2
 ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
 ytop += 0.4
@@ -603,7 +601,7 @@ c.showPage()
 xv = 12.0
 ytop = entete(xv, 'LE PASSAGE DE TROP', '03')
 
-ytop = para(wrap("Sur le plateau à badges, le relevé des accès de la nuit attend d’être examiné. Une note de maintenance l’accompagne : elle signale un défaut connu du lecteur. Le hall est silencieux. Pourtant, ces quelques lignes suffisent à faire apparaître un passage de trop.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop = para(wrap("Le journal des accès donne à la nuit une apparence d’ordre : une heure, un numéro, un mouvement. Mais une note de maintenance est agrafée au relevé. Avant de décider ce qui s’est passé après la fermeture, vous devez savoir quelle heure indiquait réellement le lecteur.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
 ytop += 1.2
 
 # --- DOCUMENT A : note de maintenance ---
@@ -677,7 +675,7 @@ c.showPage()
 xr = 15.0
 ytop = entete(xr, 'LE MESSAGE DE PERMANENCE', '04')
 
-ytop = para(wrap("Une note pliée est glissée sous le journal des accès. L’écriture est pressée et l’encre pâle. Aucune signature, aucun nom : vous ne saurez pas encore qui a voulu guider vos pas à travers les archives.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop = para(wrap("Sous le relevé, une feuille n’a ni en-tête ni signature. Les quatre consignes ont le ton habituel du service. L’ajout manuscrit, lui, s’adresse à quelqu’un. À vous, peut-être. La feuille ne permet pas de savoir quand il a été écrit.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
 ytop += 1.4
 
 # --- indication manuscrite (hors cadre) ---
@@ -713,9 +711,11 @@ for k in range(4):
     c.rect(bx*MM, Y(ytop+9.0), 9.0*MM, 9.0*MM, stroke=1, fill=0)
 ytop += 9.0
 
-# --- transition ---
+# --- transitions ---
 ytop += 1.8
 ytop = para(['Le repère R-2 vous permettra de reconnaître le document associé.'], 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 1.2
+ytop = para(['L’indication vous donne une direction. Pas le nom de la personne qui l’a laissée.'], 'SS3', 12, 16, 0.0, xr, ytop)
 print(f'ÉNIGME 04 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
@@ -724,7 +724,7 @@ c.showPage()
 xv = 12.0
 ytop = entete(xv, 'LE PLAN INTERDIT', '05')
 
-ytop = para(wrap("Dans le tiroir inférieur, vous trouvez le document marqué R-2. Ses liaisons ouvertes et ses passages fermés dessinent un parcours. Vous devez rejoindre le sas intérieur, seul endroit d’où poursuivre l’enquête. Pourtant, deux passages du plan ont été barrés d’un X.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop = para(wrap("Dans le tiroir inférieur, le document porte bien le repère R-2. L’indication était exacte. Elle vous conduit maintenant au-delà de l’accueil, vers le sas intérieur. Vous dépliez le plan : les passages sont dessinés avec précision, mais tous ne vous sont pas accessibles.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
 ytop += 1.0
 
 # --- DOCUMENT A : plan de circulation (schéma vectoriel) ---
@@ -830,16 +830,16 @@ c.showPage()
 xr = 15.0
 ytop = entete(xr, 'LA PORTE SANS NOM', '06')
 
-ytop = para(wrap("Dans le sas intérieur, quatre portes se dressent, marquées des seuls repères I, II, III et IV. Un répertoire mural recense les dossiers d’incident conservés derrière ces portes. Vous cherchez un seul dossier : celui qui raconte l’entrée de cette nuit.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
-ytop += 1.2
+ytop = para(wrap("Dans le sas intérieur, quatre portes portent seulement les repères I, II, III et IV. Un répertoire indique où sont conservés les dossiers d’incident. Vous avez maintenant assez d’éléments pour retrouver celui qui vous intéresse. Pas encore pour expliquer ce qui s’est passé cette nuit-là.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 1.0
 
 # --- DOCUMENT A : répertoire des dossiers d’incident ---
 in_x = xr + 2.25
-doc_top, cy = cadre(xr, 'DOCUMENT A — RÉPERTOIRE DES DOSSIERS D’INCIDENT', ytop)
-cy = para(wrap("Ce répertoire classe les signalements liés aux accès et aux chemises consultées. Il indique la salle où chaque dossier est conservé. Plusieurs signalements peuvent concerner une même référence ou un même badge.", 12, 146.3), 'SS3', 12, 16, 0.0, in_x, cy)
-cy += 0.8
-row_h = 7.2
-pad = (row_h - 16*MMp)/2
+doc_top, cy = cadre(xr, 'DOCUMENT A — RÉPERTOIRE DES DOSSIERS D’INCIDENT', ytop, pad=1.2)
+cy = para(wrap("Ce répertoire classe les signalements liés aux accès et aux chemises consultées. Il indique la salle où chaque dossier est conservé. Plusieurs signalements peuvent concerner une même référence ou un même badge.", 12, 146.3), 'SS3', 12, 15, 0.0, in_x, cy)
+cy += 0.4
+pad = 0.5
+row_h = 15*MMp + 2*pad
 tab_x, tab_w = in_x, 146.3
 cols = [20.0, 32.0, 48.0]
 k1, k2, k3 = tab_x+2.0, tab_x+cols[0]+2.0, tab_x+cols[0]+cols[1]+2.0
@@ -853,7 +853,7 @@ tab_top = cy
 for i, row in enumerate(trows):
     rt = tab_top + i*row_h
     for j, xpos in enumerate((k1, k2, k3, k4)):
-        line1(row[2*j], row[2*j+1], 12, 16, 0.0, xpos, rt+pad)
+        line1(row[2*j], row[2*j+1], 12, 15, 0.0, xpos, rt+pad)
 c.setStrokeGray(0.4)
 c.setLineWidth(0.2*MM)
 c.rect(tab_x*MM, Y(tab_top+5*row_h), tab_w*MM, 5*row_h*MM, stroke=1, fill=0)
@@ -868,44 +868,56 @@ for wcol in cols:
 for k in range(2, 5):
     c.line(tab_x*MM, Y(tab_top+k*row_h), (tab_x+tab_w)*MM, Y(tab_top+k*row_h))
 cy = tab_top + 5*row_h
-ytop = fermer_cadre(xr, doc_top, cy)
+ytop = fermer_cadre(xr, doc_top, cy, pad=1.2)
 
 # --- instruction d’orientation ---
-ytop += 1.4
-ytop = para(['Retrouvez le dossier qui correspond simultanément :'], 'SS3', 12, 16, 0.0, xr, ytop)
-ytop += 0.4
+ytop += 0.8
+ytop = para(['Retrouvez le dossier qui correspond simultanément :'], 'SS3', 12, 15, 0.0, xr, ytop)
+ytop += 0.15
 for ln in ['• à la référence complétée dans l’énigme 01 ;',
            '• au badge repéré dans l’énigme 03 ;',
            '• au mouvement enregistré après la fermeture.']:
-    ytop = para([ln], 'SS3', 12, 16, 0.0, xr, ytop)
-    ytop += 0.4
+    ytop = para([ln], 'SS3', 12, 15, 0.0, xr, ytop)
+    ytop += 0.15
 
 # --- mission : question + porte ---
-ytop += 1.0
+ytop += 0.5
 ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
-ytop += 0.5
-ytop = para(wrap("Derrière quelle porte se trouve le dossier à consulter ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xr, ytop)
-ytop += 0.5
+ytop += 0.3
+ytop = para(wrap("Derrière quelle porte se trouve le dossier à consulter ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 15, 0.0, xr, ytop)
+ytop += 0.3
 champr([('Porte : ', 0.0), ('_'*20, TRAIT)], ytop, xr)
-ytop += 16*MMp
+ytop += 15*MMp
 
 # --- relevé final ---
-ytop += 1.4
+ytop += 0.8
 ytop = para(['RELEVÉ FINAL — CE QUI EST ÉTABLI'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
-ytop += 0.5
+ytop += 0.3
 champr([('Badge utilisé : ', 0.0), ('_'*20, TRAIT)], ytop, xr)
-ytop += 16*MMp + 1.0
+ytop += 15*MMp + 0.4
 champr([('Propriétaire officiel : ', 0.0), ('_'*20, TRAIT)], ytop, xr)
-ytop += 16*MMp + 1.0
+ytop += 15*MMp + 0.4
 champr([('Heure réelle de l’entrée : ', 0.0), ('_'*6, TRAIT), (' h ', 0.0), ('_'*6, TRAIT)], ytop, xr)
-ytop += 16*MMp + 1.2
-ytop = para(wrap("Ces éléments prouvent qu’un badge a été utilisé après la fermeture. Ils ne prouvent pas qui le portait.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 15*MMp + 0.6
+ytop = para(wrap("Ces éléments prouvent qu’un badge a été utilisé après la fermeture. Ils ne prouvent pas qui le portait.", 12), 'SS3', 12, 15, 0.0, xr, ytop)
 
-# --- transition finale ---
-ytop += 1.4
-ytop = para(['POUR POURSUIVRE'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+# --- conclusion narrative : devant la porte ---
+ytop += 0.8
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xr*MM, Y(ytop+0.125), (xr+150.8)*MM, Y(ytop+0.125))
+ytop += 0.25 + 0.6
+ytop = para(['DEVANT LA PORTE'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop += 0.3
+ytop = para(wrap("Vous relevez le repère de la porte, puis consultez une ancienne liste fixée près du répertoire.", 12), 'SS3', 12, 15, 0.0, xr, ytop)
 ytop += 0.5
-ytop = para(wrap("Notez le repère de la porte. Le dossier recherché vous attend dans la salle des identités. Votre enquête peut continuer, mais le nom du propriétaire d’un badge n’est pas encore celui d’un coupable.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop = para(wrap("Une ligne y a été effacée. Pas les autres.", 12), 'SS3', 12, 15, 0.0, xr, ytop)
+ytop += 0.5
+ytop = para(wrap("Sous la lumière du sas, vous parvenez encore à lire les mots : “Salle des identités”. Le repère voisin est celui que vous venez de noter.", 12), 'SS3', 12, 15, 0.0, xr, ytop)
+ytop += 0.5
+ytop = para(wrap("Vous avez retrouvé la salle.", 12), 'SS3', 12, 15, 0.0, xr, ytop)
+ytop += 0.5
+ytop = para(wrap("Quelqu’un avait retiré son nom de la liste.", 12), 'SS3', 12, 15, 0.0, xr, ytop)
 print(f'ÉNIGME 06 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
