@@ -1,0 +1,472 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Composition du PDF « Escape Game Papier — Le Bureau des Heures Effacées ».
+
+Source de vérité : pages/liminaires/page-de-titre.html (textes, styles).
+Ce script restitue le PDF 7 × 10 po (504 × 720 pt) page par page.
+Polices : Source Sans 3 (SIL OFL) — ss3-400/600/700.ttf dans /tmp/fonts-src
+(ré-extraites des polices base64 embarquées dans le HTML si /tmp a été effacé).
+
+Usage : python3 outils/build_pdf.py
+"""
+import pathlib
+from fontTools.ttLib import TTFont
+from reportlab.pdfgen import canvas
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont as RLTTFont
+
+SRC = pathlib.Path('/tmp/fonts-src')
+OUT = str(pathlib.Path(__file__).resolve().parent.parent / 'pages/liminaires/page-de-titre.pdf')
+
+pdfmetrics.registerFont(RLTTFont('SS3',    str(SRC/'ss3-400.ttf')))
+pdfmetrics.registerFont(RLTTFont('SS3-SB', str(SRC/'ss3-600.ttf')))
+pdfmetrics.registerFont(RLTTFont('SS3-B',  str(SRC/'ss3-700.ttf')))
+
+MM = 72.0/25.4
+MMp = 25.4/72
+W, H = 504.0, 720.0
+ASC, CONTENT = 1.024, 1.424
+
+# --- métriques de mesure (fontTools) ---
+_fonts = {}
+def metrics(f):
+    if f not in _fonts:
+        ft = TTFont(str(SRC/f))
+        _fonts[f] = (ft.getBestCmap(), ft['hmtx'], ft['head'].unitsPerEm)
+    return _fonts[f]
+def width_pt(s, size, ttf='ss3-400.ttf'):
+    cmap, hmtx, upem = metrics(ttf)
+    return sum(hmtx[cmap[ord(c)]][0] for c in s) * size / upem
+
+def wrap(text, size, maxw_mm=150.8, unbreakable=None):
+    """Retour à la ligne glouton, mesures ss3-400."""
+    if unbreakable:
+        for u in unbreakable:
+            text = text.replace(u, u.replace(' ', '\u00a0'))
+    maxw = maxw_mm * MM
+    words, lines, cur = text.split(' '), [], ''
+    for w in words:
+        t = w if not cur else cur + ' ' + w
+        if width_pt(t.replace('\u00a0', ' '), size) <= maxw:
+            cur = t
+        else:
+            if cur:
+                lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+def wrap2(text, size, first_mm, rest_mm):
+    """Retour à la ligne avec première ligne plus large (retrait négatif CSS)."""
+    words, lines, cur = text.split(' '), [], ''
+    for w in words:
+        t = w if not cur else cur + ' ' + w
+        lim = first_mm if not lines else rest_mm
+        if width_pt(t, size) <= lim*MM:
+            cur = t
+        else:
+            if cur:
+                lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+c = canvas.Canvas(OUT, pagesize=(W, H), pageCompression=1)
+c.setTitle('Escape Game Papier — Le Bureau des Heures Effacées')
+c.setAuthor('')
+
+def Y(mm):
+    return H - mm*MM
+
+def line1(text, font, size_pt, lh_pt, track_em, x_mm, ytop_mm):
+    """Une ligne : ytop_mm = haut du bloc de ligne (modèle boîte CSS)."""
+    off = (size_pt*ASC + (lh_pt - size_pt*CONTENT)/2) * MMp
+    t = c.beginText(x_mm*MM, Y(ytop_mm + off))
+    t.setFont(font, size_pt)
+    t.setCharSpace(track_em*size_pt)
+    t.textOut(text)
+    c.drawText(t)
+
+def para(lines, font, size_pt, lh_pt, track_em, x_mm, ytop_mm):
+    for i, ln in enumerate(lines):
+        line1(ln, font, size_pt, lh_pt, track_em, x_mm, ytop_mm + i*lh_pt*MMp)
+    return ytop_mm + len(lines)*lh_pt*MMp
+
+# ================= PAGE 1 : PAGE DE TITRE =================
+CX = 90.4 * MM
+blk_top = 50.0 * MM
+kicker_base = blk_top + 15*ASC + (15 - 15*CONTENT)/2
+title_top   = blk_top + 15 + 9*MM
+title_base1 = title_top + 30*ASC + (34 - 30*CONTENT)/2
+rule_top    = title_top + 3*34 + 6.5*MM
+sub_top     = rule_top + 0.25*MM + 6.5*MM
+sub_base1   = sub_top + 12*ASC + (16 - 12*CONTENT)/2
+
+def y(p):
+    return H - p
+
+def tracked(text, font, size, base_pt, track):
+    vis = pdfmetrics.stringWidth(text, font, size) + track*(len(text)-1)
+    t = c.beginText(CX - vis/2, y(base_pt))
+    t.setFont(font, size)
+    t.setCharSpace(track)
+    t.textOut(text)
+    c.drawText(t)
+
+tracked('ESCAPE GAME PAPIER', 'SS3-SB', 15, kicker_base, 0.18*15)
+tracked('LE BUREAU',  'SS3-B', 30, title_base1,      0.015*30)
+tracked('DES HEURES', 'SS3-B', 30, title_base1 + 34, 0.015*30)
+tracked('EFFACÉES',   'SS3-B', 30, title_base1 + 68, 0.015*30)
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+half = 25*MM/2
+yr = y(rule_top + 0.125*MM)
+c.line(CX-half, yr, CX+half, yr)
+for i, line in enumerate(['40 énigmes de logique et d’enquête',
+                          'pour ados et adultes dès 14 ans',
+                          'À jouer en solo ou en duo']):
+    tracked(line, 'SS3', 12, sub_base1 + i*16, 0.01*12)
+c.showPage()
+
+# ================= PAGE 2 : SOMMAIRE =================
+xv = 12.0
+ytop = 12.0
+ytop = para(['SOMMAIRE'], 'SS3-B', 26, 30, 0.015, xv, ytop)
+ytop += 3.5
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xv*MM, Y(ytop+0.125), (xv+150.8)*MM, Y(ytop+0.125))
+ytop += 0.25 + 5.5
+
+def groupe(label, ytop, first=False):
+    if not first:
+        ytop += 9.0
+    ytop = para([label], 'SS3-SB', 12, 15, 0.12, xv, ytop)
+    return ytop + 2.0
+
+def entree(txt, ytop, plage=False):
+    if plage:
+        return para([txt], 'SS3', 10.5, 13.5, 0.02, xv, ytop)
+    return para([txt], 'SS3', 11.5, 15, 0.0, xv, ytop)
+
+ytop = groupe('AVANT L’ENQUÊTE', ytop, first=True)
+for s in ['Comment jouer', 'Lire les documents', 'Utiliser les indices',
+          'Votre carnet d’enquête', 'Prologue — L’enveloppe grise']:
+    ytop = entree(s, ytop)
+ytop = groupe('LES DOSSIERS', ytop)
+dossiers = [('DOSSIER 01', 'L’accueil des oubliés', 'Énigmes 01 à 06'),
+            ('DOSSIER 02', 'La salle des identités', 'Énigmes 07 à 12'),
+            ('DOSSIER 03', 'Le courrier intercepté', 'Énigmes 13 à 19'),
+            ('DOSSIER 04', 'L’atelier des faux', 'Énigmes 20 à 26'),
+            ('DOSSIER 05', 'Les témoins de minuit', 'Énigmes 27 à 33'),
+            ('DOSSIER 06', 'La chambre des originaux', 'Énigmes 34 à 39')]
+for j, (did, dt, dp) in enumerate(dossiers):
+    if j:
+        ytop += 3.2
+    ytop = para([did], 'SS3-SB', 10, 13, 0.14, xv, ytop)
+    ytop = para([dt],  'SS3-SB', 11.5, 15, 0.0, xv, ytop)
+    ytop = para([dp],  'SS3', 10.5, 13.5, 0.02, xv, ytop)
+ytop = groupe('POUR CONCLURE L’ENQUÊTE', ytop)
+for s, isp in [('Enquête finale — Qui a effacé les heures ?', False), ('Énigme 40', True),
+               ('Indices progressifs', False), ('Notes d’enquête', False),
+               ('Accéder au livret de solutions', False)]:
+    ytop = entree(s, ytop, plage=isp)
+c.showPage()
+
+# ================= PAGE 3 : COMMENT JOUER =================
+xr = 15.0
+ytop = 12.0
+ytop = para(['COMMENT JOUER'], 'SS3-B', 26, 30, 0.015, xr, ytop)
+ytop += 3.5
+c.line(xr*MM, Y(ytop+0.125), (xr+150.8)*MM, Y(ytop+0.125))
+ytop += 0.25 + 5.5
+ytop = para(wrap("Une enveloppe vous a conduit aux Archives. Pour découvrir ce qui s’y cache, vous devrez observer les documents, croiser les informations et construire votre propre raisonnement.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 3.5
+blocs3 = [
+    ('01 — Préparez votre matériel',
+     "Un crayon et du papier suffisent. Aucun découpage ni aucune recherche sur Internet ne sont nécessaires pour résoudre les énigmes."),
+    ('02 — Avancez dans l’ordre',
+     "Le livre contient 40 énigmes. Les six dossiers regroupent les énigmes 01 à 39 ; l’enquête finale constitue l’énigme 40. Suivez leur ordre : certaines découvertes seront utiles plus tard."),
+    ('03 — Examinez les documents',
+     "Lisez la consigne, puis observez les lettres, registres, plans et témoignages. Toutes les informations nécessaires se trouvent dans le livre. Certaines devront être rapprochées d’un document précédent."),
+    ('04 — Gardez une trace',
+     "Notez vos réponses et les éléments importants dans votre carnet d’enquête. Distinguez ce qu’un document prouve de ce qu’il vous laisse seulement supposer."),
+    ('05 — Enquêtez à votre rythme',
+     "Jouez seul ou à deux. Aucun chronomètre n’est imposé : l’urgence appartient à l’histoire. À deux, confrontez vos hypothèses et justifiez vos conclusions."),
+    ('06 — Demandez un indice si nécessaire',
+     "Les indices sont regroupés à la fin du livre et classés par numéro d’énigme. Consultez-les un par un, puis revenez à votre recherche. Vous pouvez faire une pause et reprendre plus tard."),
+]
+for j, (bt, btxt) in enumerate(blocs3):
+    if j:
+        ytop += 3.2
+    ytop = para([bt], 'SS3-SB', 12, 15, 0.01, xr, ytop)
+    ytop += 1.0
+    ytop = para(wrap(btxt, 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 3.5
+box_top = ytop
+inner = wrap("Les solutions détaillées se trouvent dans un livret PDF séparé. La page « Accéder au livret de solutions », à la fin du livre, indiquera comment l’ouvrir. Un appareil connecté sera nécessaire pour consulter ce PDF, mais pas pour résoudre les énigmes.",
+             12, maxw_mm=144.3, unbreakable=["« Accéder au livret de solutions »"])
+cy = box_top + 0.25 + 2.5
+cy = para(['POUR VÉRIFIER VOS RÉPONSES'], 'SS3-SB', 11, 13, 0.12, xr+3.25, cy)
+cy += 1.2
+cy = para(inner, 'SS3', 12, 16, 0.0, xr+3.25, cy)
+box_bottom = cy + 2.5 + 0.25
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.rect(xr*MM, Y(box_bottom), 150.8*MM, (box_bottom-box_top)*MM, stroke=1, fill=0)
+c.showPage()
+
+# ================= PAGE 4 : VOTRE CARNET D'ENQUÊTE =================
+xv = 12.0
+ytop = 12.0
+ytop = para(['VOTRE CARNET D’ENQUÊTE'], 'SS3-B', 26, 30, 0.015, xv, ytop)
+ytop += 3.5
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xv*MM, Y(ytop+0.125), (xv+150.8)*MM, Y(ytop+0.125))
+ytop += 0.25 + 5.5
+ytop = para(wrap("Au fil des dossiers, vous allez recueillir des noms, des horaires, des codes et des informations parfois contradictoires. Gardez une trace de vos découvertes : certaines vous serviront dans les énigmes suivantes et dans l’enquête finale.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop += 3.5
+blocs = [
+    ('01 — NOTEZ LA SOURCE',
+     ["Indiquez le numéro de l’énigme et le titre ou le repère du document utilisé. Vous pourrez ainsi retrouver l’information sans parcourir tout le livre."]),
+    ('02 — CONSERVEZ LES INFORMATIONS EXACTES',
+     ["Recopiez les noms, les dates, les horaires et les codes avec soin. Si votre réponse est un code, conservez l’ordre des caractères et les éventuels zéros au début."]),
+    ('03 — DISTINGUEZ LES FAITS DES HYPOTHÈSES',
+     ["Un fait est une information directement observable ou établie par votre raisonnement. Une hypothèse est une explication qui reste à vérifier.",
+      "Notez ce que les documents permettent de conclure, sans leur faire dire davantage."]),
+    ('04 — METTEZ VOS NOTES À JOUR',
+     ["Si un nouveau document confirme ou contredit une idée, ajoutez-le à vos notes. Ne confondez pas une première impression avec une conclusion définitive."]),
+]
+for j, (bt, paras) in enumerate(blocs):
+    if j:
+        ytop += 2.6
+    ytop = para([bt], 'SS3-SB', 12, 15, 0.08, xv, ytop)
+    ytop += 0.8
+    for k, ptxt in enumerate(paras):
+        if k:
+            ytop += 1.0
+        ytop = para(wrap(ptxt, 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop += 2.5
+ytop = para(wrap("Vous pouvez utiliser la fiche ci-dessous, les pages « Notes d’enquête » ou une feuille séparée.", 12, unbreakable=["« Notes d’enquête »"]), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop += 2.0
+ytop = para(['FICHE DE NOTES'], 'SS3-SB', 12, 15, 0.12, xv, ytop)
+ytop += 1.2
+TRAIT = -0.024
+
+def ligne_mixte(label, traits, ytop):
+    off = (12*ASC + (16 - 12*CONTENT)/2) * MMp
+    base = Y(ytop + off)
+    t = c.beginText(xv*MM, base)
+    t.setFont('SS3', 12)
+    t.setCharSpace(0)
+    t.textOut(label)
+    c.drawText(t)
+    x2 = xv + width_pt(label, 12) * MMp
+    t2 = c.beginText(x2*MM, base)
+    t2.setFont('SS3', 12)
+    t2.setCharSpace(TRAIT*12)
+    t2.textOut(traits)
+    c.drawText(t2)
+
+box_top = ytop
+cy = box_top + 0.25 + 2.0
+ligne_mixte('Énigme n° : ', '_'*10, cy)
+cy += 16*MMp + 2.0
+ligne_mixte('Document ou repère : ', '_'*26, cy)
+cy += 16*MMp
+for lab in ['Réponse obtenue, si nécessaire :', 'Fait établi :', 'Hypothèse à vérifier :', 'Lien avec une autre découverte :']:
+    cy += 1.5
+    cy = para([lab], 'SS3', 12, 16, 0.0, xv, cy)
+    cy += 2.0
+    cy = para(['_'*48], 'SS3', 12, 16, TRAIT, xv, cy)
+box_bottom = cy + 2.0 + 0.25
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.rect(xv*MM, Y(box_bottom), 150.8*MM, (box_bottom-box_top)*MM, stroke=1, fill=0)
+c.showPage()
+
+# ================= PAGE 5 : PROLOGUE (recto) =================
+xr = 15.0
+ytop = 12.0
+ytop = para(['PROLOGUE'], 'SS3-SB', 11, 13, 0.14, xr, ytop)
+ytop += 1.5
+ytop = para(['L’ENVELOPPE GRISE'], 'SS3-B', 24, 28, 0.015, xr, ytop)
+ytop += 3.5
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xr*MM, Y(ytop+0.125), (xr+150.8)*MM, Y(ytop+0.125))
+ytop += 0.25 + 5.5
+
+ytop = para(wrap("À 21 h 17, une enveloppe grise glisse sous votre porte.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 2.4
+ytop = para(wrap("Elle ne porte ni timbre ni nom d’expéditeur. À l’intérieur, vous trouvez une photographie des Archives municipales et une lettre.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 2.4
+
+lettre_x = xr + 8.5
+lettre_top = ytop
+for k, p in enumerate(["« Quelqu’un modifie les registres de la ville. Votre dossier figure parmi les prochains à être effacés.",
+                       "À minuit, la destruction des originaux commencera. Les copies ne suffiront plus à prouver ce qui a été changé.",
+                       "Rendez-vous à l’entrée de service des Archives, à 22 heures. La porte sera ouverte. Commencez par le registre de l’accueil.",
+                       "Ne vous contentez pas de croire les documents. Comparez-les. »"]):
+    if k:
+        ytop += 2.0
+    ytop = para(wrap(p, 12, 142.3), 'SS3', 12, 16, 0.0, lettre_x, ytop)
+lettre_bottom = ytop + 2*1.2
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line((xr+4.125)*MM, Y(lettre_top-1.2), (xr+4.125)*MM, Y(lettre_bottom))
+ytop = lettre_bottom + 2.4
+
+ytop = para(wrap("Vous relisez la lettre. Un détail vous trouble : votre nom et votre adresse figurent en tête de la page.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 2.4
+ytop = para(wrap("À 22 heures, vous arrivez devant les Archives. Le bâtiment est silencieux. Comme annoncé, la porte de service s’ouvre lorsque vous la poussez.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 2.4
+ytop = para(wrap("Dans le hall, une lampe éclaire le bureau d’accueil. Un registre est resté ouvert à côté d’une chemise portant la mention « Dossier 01 ».", 12, unbreakable=["« Dossier 01 »"]), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 2.4
+ytop = para(wrap("Vous posez l’enveloppe sur le bureau.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop += 2.4
+ytop = para(wrap("L’enquête commence ici.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+
+ytop += 4.0
+box_top = ytop
+cy = box_top + 0.25 + 3.0
+cy = para(['AVANT D’ENTRER'], 'SS3-SB', 11, 13, 0.12, xr+3.25, cy)
+cy += 1.5
+regles = [
+    "• Toutes les informations nécessaires pour résoudre les énigmes se trouvent dans le livre. Aucune recherche sur Internet n’est nécessaire.",
+    "• Conservez vos réponses et vos découvertes dans votre carnet d’enquête : certaines seront utiles plus tard.",
+    "• Les indices sont facultatifs. Les solutions complètes se trouvent dans un PDF séparé, accessible selon les indications données à la fin du livre.",
+    "• Aucun découpage ni aucune déchirure ne sont nécessaires.",
+    "• L’échéance de minuit appartient à l’histoire : vous pouvez jouer à votre rythme.",
+]
+for j, rg in enumerate(regles):
+    if j:
+        cy += 2.0
+    lines = wrap2(rg, 11.5, 144.3, 140.3)
+    for i, ln in enumerate(lines):
+        line1(ln, 'SS3', 11.5, 15, 0.0, xr+3.25 + (0 if i == 0 else 4.0), cy + i*15*MMp)
+    cy += len(lines)*15*MMp
+box_bottom = cy + 3.0 + 0.25
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.rect(xr*MM, Y(box_bottom), 150.8*MM, (box_bottom-box_top)*MM, stroke=1, fill=0)
+c.showPage()
+
+# ================= PAGE 6 : ÉNIGME 01 — LE REGISTRE INCOMPLET (verso) =================
+xv = 12.0
+ytop = 12.0
+ytop = para(['DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
+ytop += 3.0
+ytop = para(['ÉNIGME 01'], 'SS3-SB', 11, 13, 0.14, xv, ytop)
+ytop += 1.5
+ytop = para(['LE REGISTRE INCOMPLET'], 'SS3-B', 20, 24, 0.015, xv, ytop)
+ytop += 3.5
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xv*MM, Y(ytop+0.125), (xv+150.8)*MM, Y(ytop+0.125))
+ytop += 0.25 + 5.5
+
+ytop = para(wrap("Le registre indiqué dans la lettre est ouvert sur le bureau d’accueil. Il répertorie les chemises préparées pour le classement.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop += 2.4
+ytop = para(wrap("Une case est restée vide. Juste au-dessus du tableau, une note explique comment les numéros sont attribués.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop += 4.0
+
+# --- DOCUMENT A : encadré (filet 0,25 mm #666, marge interne 3 mm) ---
+doc_x, doc_w = xv, 150.8
+in_x = doc_x + 3.25          # intérieur : bordure + marge
+in_w = 144.3
+doc_top = ytop
+cy = doc_top + 0.25 + 3.0
+cy = para(['DOCUMENT A — REGISTRE DE CLASSEMENT'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
+cy += 2.5
+c.setStrokeGray(0.4)
+c.setLineWidth(0.2*MM)
+c.line(in_x*MM, Y(cy+0.1), (in_x+in_w)*MM, Y(cy+0.1))
+cy += 0.2 + 2.5
+cy = para(['RÈGLE D’ATTRIBUTION'], 'SS3-SB', 10, 13, 0.14, in_x, cy)
+cy += 1.2
+cy = para(wrap("Pour une même série, chaque nouvelle chemise reçoit le numéro de la précédente augmenté de 4. Le préfixe « A- » reste inchangé.",
+               12, in_w, unbreakable=["« A- »"]), 'SS3', 12, 16, 0.0, in_x, cy)
+cy += 3.0
+
+# --- tableau du registre : 2 colonnes, 5 lignes de données ---
+tab_x, tab_w = in_x, in_w
+col1 = 56.0
+row_h = 16*MMp + 2*1.8
+tab_top = cy
+rows = [('01', 'A-172'), ('02', 'A-176'), ('03', 'A-180'), ('04', 'A-___'), ('05', 'A-188')]
+for i, (col_ordre, col_num) in enumerate([('Ordre d’enregistrement', 'Numéro de la chemise')] + rows):
+    rt = tab_top + i*row_h
+    fonte = 'SS3-SB' if i == 0 else 'SS3'
+    cte = 0.0
+    line1(col_ordre, fonte, 12, 16, cte, tab_x+2.0, rt+1.8)
+    if col_num == 'A-___':
+        off = (12*ASC + (16 - 12*CONTENT)/2) * MMp
+        base = Y(rt+1.8+off)
+        t = c.beginText((tab_x+col1+2.0)*MM, base)
+        t.setFont('SS3', 12)
+        t.setCharSpace(0)
+        t.textOut('A-')
+        c.drawText(t)
+        x2 = tab_x+col1+2.0 + width_pt('A-', 12)*MMp
+        t2 = c.beginText(x2*MM, base)
+        t2.setFont('SS3', 12)
+        t2.setCharSpace(TRAIT*12)
+        t2.textOut('___')
+        c.drawText(t2)
+    else:
+        line1(col_num, fonte, 12, 16, cte, tab_x+col1+2.0, rt+1.8)
+# filets du tableau
+c.setStrokeGray(0.4)
+c.setLineWidth(0.2*MM)
+c.rect(tab_x*MM, Y(tab_top+6*row_h), tab_w*MM, 6*row_h*MM, stroke=1, fill=0)
+c.setLineWidth(0.25*MM)
+c.line(tab_x*MM, Y(tab_top+row_h), (tab_x+tab_w)*MM, Y(tab_top+row_h))   # souligné en-tête
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+c.line((tab_x+col1)*MM, Y(tab_top), (tab_x+col1)*MM, Y(tab_top+6*row_h))  # séparateur colonnes
+for k in range(2, 6):
+    c.line(tab_x*MM, Y(tab_top+k*row_h), (tab_x+tab_w)*MM, Y(tab_top+k*row_h))
+cy = tab_top + 6*row_h
+doc_bottom = cy + 3.0 + 0.25
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.rect(doc_x*MM, Y(doc_bottom), doc_w*MM, (doc_bottom-doc_top)*MM, stroke=1, fill=0)
+ytop = doc_bottom
+
+# --- mission, zone de réponse, conservation ---
+ytop += 4.0
+ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
+ytop += 1.5
+ytop = para(wrap("Quel numéro complète la quatrième ligne ?", 12), 'SS3-SB', 12, 16, 0.0, xv, ytop)
+ytop += 1.0
+ytop = para(wrap("Écrivez la référence complète, avec le préfixe « A- ».", 12, unbreakable=["« A- »"]), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop += 2.5
+off = (12*ASC + (16 - 12*CONTENT)/2) * MMp
+base = Y(ytop + off)
+t = c.beginText(xv*MM, base)
+t.setFont('SS3', 12)
+t.setCharSpace(0)
+t.textOut('Référence de la chemise : ')
+c.drawText(t)
+x2 = xv + width_pt('Référence de la chemise : ', 12)*MMp
+t2 = c.beginText(x2*MM, base)
+t2.setFont('SS3', 12)
+t2.setCharSpace(TRAIT*12)
+t2.textOut('_'*22)
+c.drawText(t2)
+ytop += 16*MMp
+
+ytop += 3.5
+ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
+ytop += 1.2
+ytop = para(wrap("Recopiez cette référence dans votre carnet d’enquête, à la ligne « Énigme 01 ».", 12, unbreakable=["« Énigme 01 »"]), 'SS3', 12, 16, 0.0, xv, ytop)
+print(f'ÉNIGME 01 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
+c.save()
+print('PDF écrit :', OUT, pathlib.Path(OUT).stat().st_size, 'octets')

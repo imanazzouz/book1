@@ -403,6 +403,113 @@ body {
 .regle:last-child {
   margin-bottom: 0;
 }
+
+/* ===== ÉNIGME 01 — LE REGISTRE INCOMPLET (page 6, verso — Dossier 01) ===== */
+.page-enigme .repere-dossier {
+  margin: 0 0 3mm;
+  font-size: 11pt;
+  font-weight: 600;
+  line-height: 13pt;
+  letter-spacing: 0.12em;
+}
+.page-enigme .mention-enigme {
+  margin: 0 0 1.5mm;
+  font-size: 11pt;
+  font-weight: 600;
+  line-height: 13pt;
+  letter-spacing: 0.14em;
+}
+.page-enigme .titre-puzzle {
+  margin: 0 0 3.5mm;
+  font-size: 20pt;
+  font-weight: 700;
+  line-height: 24pt;
+  letter-spacing: 0.015em;
+}
+.page-enigme .doc {
+  margin: 4mm 0 0;
+  padding: 3mm;
+  border: 0.25mm solid #666666;
+}
+.page-enigme .doc-titre {
+  margin: 0 0 2.5mm;
+  font-size: 11pt;
+  font-weight: 600;
+  line-height: 13pt;
+  letter-spacing: 0.12em;
+}
+.page-enigme .doc-filet {
+  height: 0;
+  margin: 0 0 2.5mm;
+  border: 0;
+  border-top: 0.2mm solid #666666;
+}
+.page-enigme .doc-label {
+  margin: 0 0 1.2mm;
+  font-size: 10pt;
+  font-weight: 600;
+  line-height: 13pt;
+  letter-spacing: 0.14em;
+}
+.page-enigme .regle-attribution {
+  margin: 0 0 3mm;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 16pt;
+}
+.page-enigme .tab-registre {
+  width: 100%;
+  border: 0.2mm solid #666666;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.page-enigme .tab-registre th,
+.page-enigme .tab-registre td {
+  padding: 1.8mm 2mm;
+  border: 0.15mm solid #999999;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 16pt;
+  text-align: left;
+}
+.page-enigme .tab-registre th {
+  border-bottom: 0.25mm solid #666666;
+  font-weight: 600;
+}
+.page-enigme .col-ordre {
+  width: 56mm;
+}
+.page-enigme .mission-bloc {
+  margin: 4mm 0 0;
+}
+.page-enigme .mission-label {
+  margin: 0 0 1.5mm;
+  font-size: 11pt;
+  font-weight: 600;
+  line-height: 13pt;
+  letter-spacing: 0.12em;
+}
+.page-enigme .question {
+  margin: 0 0 1mm;
+  font-size: 12pt;
+  font-weight: 600;
+  line-height: 16pt;
+}
+.page-enigme .consigne {
+  margin: 0;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 16pt;
+}
+.page-enigme .zone-reponse {
+  margin: 2.5mm 0 0;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 16pt;
+}
+.page-enigme .conservation {
+  margin: 3.5mm 0 0;
+}
 </style>
 </head>
 <body>
@@ -596,6 +703,43 @@ body {
     <p class="regle">• Aucun découpage ni aucune déchirure ne sont nécessaires.</p>
     <p class="regle">• L’échéance de minuit appartient à l’histoire : vous pouvez jouer à votre rythme.</p>
   </aside>
+</div>
+
+<!-- ===== Page 6 (verso) : DOSSIER 01 — ÉNIGME 01 — LE REGISTRE INCOMPLET ===== -->
+<div class="page page--verso page-enigme">
+  <div class="page-header">
+    <p class="repere-dossier">DOSSIER 01 — L’ACCUEIL DES OUBLIÉS</p>
+    <p class="mention-enigme">ÉNIGME 01</p>
+    <h1 class="titre-puzzle">LE REGISTRE INCOMPLET</h1>
+    <hr class="filet-page">
+  </div>
+  <p class="para-recit">Le registre indiqué dans la lettre est ouvert sur le bureau d’accueil. Il répertorie les chemises préparées pour le classement.</p>
+  <p class="para-recit fin-recit">Une case est restée vide. Juste au-dessus du tableau, une note explique comment les numéros sont attribués.</p>
+  <div class="doc">
+    <p class="doc-titre">DOCUMENT A — REGISTRE DE CLASSEMENT</p>
+    <hr class="doc-filet">
+    <p class="doc-label">RÈGLE D’ATTRIBUTION</p>
+    <p class="regle-attribution">Pour une même série, chaque nouvelle chemise reçoit le numéro de la précédente augmenté de 4. Le préfixe <span class="nobreak">« A- »</span> reste inchangé.</p>
+    <table class="tab-registre">
+      <colgroup><col class="col-ordre"><col></colgroup>
+      <tr><th>Ordre d’enregistrement</th><th>Numéro de la chemise</th></tr>
+      <tr><td>01</td><td>A-172</td></tr>
+      <tr><td>02</td><td>A-176</td></tr>
+      <tr><td>03</td><td>A-180</td></tr>
+      <tr><td>04</td><td>A-<span class="trait">___</span></td></tr>
+      <tr><td>05</td><td>A-188</td></tr>
+    </table>
+  </div>
+  <div class="mission-bloc">
+    <p class="mission-label">À VOUS D’ENQUÊTER</p>
+    <p class="question">Quel numéro complète la quatrième ligne ?</p>
+    <p class="consigne">Écrivez la référence complète, avec le préfixe <span class="nobreak">« A- »</span>.</p>
+    <p class="zone-reponse">Référence de la chemise : <span class="trait">______________________</span></p>
+  </div>
+  <div class="conservation">
+    <p class="mission-label">À CONSERVER</p>
+    <p class="consigne">Recopiez cette référence dans votre carnet d’enquête, à la ligne <span class="nobreak">« Énigme 01 »</span>.</p>
+  </div>
 </div>
 </body>
 </html>
