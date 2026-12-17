@@ -806,5 +806,149 @@ print(f'ÉNIGME 04 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
+# ================= PAGE 10 : ÉNIGME 05 — LE PLAN INTERDIT (verso) =================
+xv = 12.0
+ytop = 12.0
+ytop = para(['DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
+ytop += 2.3
+ytop = para(['ÉNIGME 05'], 'SS3-SB', 11, 13, 0.14, xv, ytop)
+ytop += 1.1
+ytop = para(['LE PLAN INTERDIT'], 'SS3-B', 20, 24, 0.015, xv, ytop)
+ytop += 2.3
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xv*MM, Y(ytop+0.125), (xv+150.8)*MM, Y(ytop+0.125))
+ytop += 0.25 + 3.5
+
+ytop = para(wrap("Dans le présentoir de l’accueil, vous trouvez le document indiqué par la note de permanence.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop += 1.6
+ytop = para(wrap("Plusieurs passages sont fermés pour maintenance. Vous devez rejoindre le sas intérieur en utilisant uniquement les passages ouverts.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop += 2.0
+
+# --- DOCUMENT A : plan de circulation (schéma vectoriel) ---
+in_x = xv + 2.05
+in_w = 146.7
+doc_top = ytop
+cy = doc_top + 0.25 + 1.8
+cy = para(['DOCUMENT A — PLAN DE CIRCULATION'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
+cy += 1.0
+c.setStrokeGray(0.4)
+c.setLineWidth(0.2*MM)
+c.line(in_x*MM, Y(cy+0.1), (in_x+in_w)*MM, Y(cy+0.1))
+cy += 0.2 + 1.0
+svg_top = cy
+
+def stext(text, font, size, track, x_mm, baseline_mm):
+    t = c.beginText(x_mm*MM, Y(baseline_mm))
+    t.setFont(font, size)
+    t.setCharSpace(track*size)
+    t.textOut(text)
+    c.drawText(t)
+
+def stext_cx(text, font, size, track, cx_mm, baseline_mm):
+    vis = pdfmetrics.stringWidth(text, font, size) + track*size*(len(text)-1)
+    stext(text, font, size, track, cx_mm - (vis*MMp)/2, baseline_mm)
+
+XC = [29.34, 73.35, 117.36]
+YC = [6.25, 23.25, 40.25]
+BW, BH = 35.0, 11.0
+
+def sx(x): return in_x + x
+def sy(y): return svg_top + y
+
+# liaisons ouvertes (traits continus)
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+open_links = [(46.84, 40.25, 55.85, 40.25),    # Accueil — Réserve
+              (90.85, 40.25, 99.86, 40.25),    # Accueil — Vestiaire
+              (73.35, 34.75, 73.35, 28.75),    # Accueil — Galerie
+              (46.84, 23.25, 55.85, 23.25),    # Salle de tri — Galerie
+              (90.85, 23.25, 99.86, 23.25),    # Galerie — Reprographie
+              (103.12, 17.75, 87.58, 11.75)]   # Reprographie — Sas intérieur
+for x1, y1, x2, y2 in open_links:
+    c.line(sx(x1)*MM, Y(sy(y1)), sx(x2)*MM, Y(sy(y2)))
+# liaisons fermées (trait + croix X au milieu)
+closed_links = [(29.34, 34.75, 29.34, 28.75, 29.34, 31.75),   # Réserve — Salle de tri
+                (73.35, 17.75, 73.35, 11.75, 73.35, 14.75),   # Galerie — Sas intérieur
+                (117.36, 34.75, 117.36, 28.75, 117.36, 31.75)]  # Vestiaire — Reprographie
+for x1, y1, x2, y2, mx, my in closed_links:
+    c.line(sx(x1)*MM, Y(sy(y1)), sx(x2)*MM, Y(sy(y2)))
+    c.setLineWidth(0.3*MM)
+    c.line(sx(mx-1.8)*MM, Y(sy(my-1.8)), sx(mx+1.8)*MM, Y(sy(my+1.8)))
+    c.line(sx(mx-1.8)*MM, Y(sy(my+1.8)), sx(mx+1.8)*MM, Y(sy(my-1.8)))
+    c.setLineWidth(0.25*MM)
+# pièces (rectangles) et étiquettes
+pieces = [('SAS INTÉRIEUR', 'ARRIVÉE', 73.35, 6.25),
+          ('SALLE DE TRI', None, 29.34, 23.25),
+          ('GALERIE', None, 73.35, 23.25),
+          ('REPROGRAPHIE', None, 117.36, 23.25),
+          ('RÉSERVE', None, 29.34, 40.25),
+          ('ACCUEIL', 'DÉPART', 73.35, 40.25),
+          ('VESTIAIRE', None, 117.36, 40.25)]
+for name, mention, x_c, y_c in pieces:
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.25*MM)
+    c.rect(sx(x_c-BW/2)*MM, Y(sy(y_c+BH/2)), BW*MM, BH*MM, stroke=1, fill=0)
+    stext_cx(name, 'SS3-SB', 11.5, 0.0, sx(x_c), sy(y_c+0.6))
+    if mention:
+        stext_cx(mention, 'SS3-SB', 10, 0.12, sx(x_c), sy(y_c+4.2))
+# légende sous le plan
+stext('LÉGENDE', 'SS3-SB', 10, 0.14, sx(1), sy(51.55))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(sx(1)*MM, Y(sy(55.15)), sx(13)*MM, Y(sy(55.15)))
+stext('Trait continu : passage ouvert.', 'SS3', 11.5, 0.0, sx(16), sy(56.55))
+c.line(sx(1)*MM, Y(sy(60.15)), sx(13)*MM, Y(sy(60.15)))
+c.setLineWidth(0.3*MM)
+c.line(sx(5.2)*MM, Y(sy(58.35)), sx(8.8)*MM, Y(sy(61.95)))
+c.line(sx(5.2)*MM, Y(sy(61.95)), sx(8.8)*MM, Y(sy(58.35)))
+stext('Trait barré d’un X : passage fermé.', 'SS3', 11.5, 0.0, sx(16), sy(61.55))
+
+cy = svg_top + 63.1
+doc_bottom = cy + 1.8 + 0.25
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.rect(xv*MM, Y(doc_bottom), 150.8*MM, (doc_bottom-doc_top)*MM, stroke=1, fill=0)
+ytop = doc_bottom
+
+# --- règles de déplacement ---
+ytop += 2.0
+ytop = para(['RÈGLES DE DÉPLACEMENT'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
+ytop += 1.0
+for k, b in enumerate(["• Partez de l’accueil et rejoignez le sas intérieur.",
+                       "• Empruntez uniquement les liaisons dessinées.",
+                       "• Un passage marqué d’un X est infranchissable.",
+                       "• Ne revenez pas dans une pièce déjà visitée.",
+                       "• Deux pièces voisines ne communiquent pas si aucun passage ne les relie."]):
+    if k:
+        ytop += 1.0
+    lines = wrap2(b, 12, 150.8, 146.8)
+    for i, ln in enumerate(lines):
+        line1(ln, 'SS3', 12, 16, 0.0, xv + (0 if i == 0 else 4.0), ytop + i*16*MMp)
+    ytop += len(lines)*16*MMp
+
+# --- mission : question + zone de réponse ---
+ytop += 2.0
+ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
+ytop += 1.0
+ytop = para(wrap("Quel itinéraire permet de rejoindre le sas intérieur ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xv, ytop)
+ytop += 0.5
+ytop = para(wrap("Vous pouvez tracer votre parcours au crayon. Écrivez ensuite les noms des pièces traversées dans l’ordre, en incluant le départ et l’arrivée.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop += 1.0
+ytop = para(['Itinéraire :'], 'SS3', 12, 16, 0.0, xv, ytop)
+ytop += 1.5
+ytop = para(['_'*48], 'SS3', 12, 14, TRAIT, xv, ytop)
+ytop += 1.8
+ytop = para(['_'*48], 'SS3', 12, 14, TRAIT, xv, ytop)
+
+# --- conservation ---
+ytop += 2.0
+ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
+ytop += 0.8
+ytop = para(wrap("Notez cet itinéraire dans votre carnet d’enquête, à la ligne « Énigme 05 ».", 12, unbreakable=["« Énigme 05 »"]), 'SS3', 12, 16, 0.0, xv, ytop)
+print(f'ÉNIGME 05 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
 c.save()
 print('PDF écrit :', OUT, pathlib.Path(OUT).stat().st_size, 'octets')
