@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Solutions — Dossier 01 — L’accueil des oubliés.
-Document de solutions SÉPARÉ du livre de jeu (7 pages, 177,8 × 254 mm).
-Génère pages/solutions/solutions-dossier-01.pdf.
+"""Solutions — Dossiers 01 et 02 — Énigmes 01 à 12.
+Document de solutions SÉPARÉ du livre de jeu (14 pages, 177,8 × 254 mm).
+Couverture + solutions des énigmes 01 à 06 (dossier 01) + page de séparation
+du dossier 02 + solutions des énigmes 07 à 12 (dossier 02).
+Génère pages/solutions/solutions-dossier-01.pdf (fichier unique regroupé).
 """
 import os
 import math
@@ -24,7 +26,7 @@ OUT = '/home/user/book1/pages/solutions/solutions-dossier-01.pdf'
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 
 c = canvas.Canvas(OUT, pagesize=(W, H))
-c.setTitle('Solutions — Dossier 01 — L’accueil des oubliés')
+c.setTitle('Solutions — Dossiers 01 et 02 — Énigmes 01 à 12')
 c.setFillColorRGB(1, 1, 1)
 c.rect(0, 0, W, H, stroke=0, fill=1)
 c.setFillColorRGB(0, 0, 0)
@@ -102,9 +104,9 @@ def stext(text, font, size, track, x_mm, baseline_mm):
     c.drawText(t)
 
 
-def entete(x, mention, titre):
+def entete(x, mention, titre, head='SOLUTIONS — DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'):
     y = 12.0
-    y = para(['SOLUTIONS — DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 10, 12, 0.12, x, y)
+    y = para([head], 'SS3-SB', 10, 12, 0.12, x, y)
     y += 0.5
     y = para([mention], 'SS3-SB', 11, 13, 0.14, x, y)
     y += 0.5
@@ -168,7 +170,7 @@ xr = 15.0
 y = 12.0
 y = para(['SOLUTIONS'], 'SS3-B', 20, 24, 0.015, xr, y)
 y += 2.5
-y = para(['DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 14, 17, 0.10, xr, y)
+y = para(['Dossiers 01 et 02 — Énigmes 01 à 12'], 'SS3-SB', 14, 17, 0.10, xr, y)
 y += 2.0
 c.setStrokeGray(0.4)
 c.setLineWidth(0.2 * MM)
@@ -180,11 +182,11 @@ y = para(['AVERTISSEMENT'], 'SS3-SB', 12, 14, 0.08, xr, y)
 y += 1.2
 box_top = y
 y += 2.5
-y = prose('Ce document révèle les réponses et le raisonnement des six énigmes du dossier 01.', xr + 2.5, y)
+y = prose('Ce document révèle les réponses et le raisonnement des douze énigmes des dossiers 01 et 02.', xr + 2.5, y)
 y += 2.0
 y = prose('Consultez uniquement la solution dont vous avez besoin : les suivantes peuvent dévoiler des éléments que vous n’avez pas encore découverts.', xr + 2.5, y)
 y += 2.0
-y = prose('Ce corrigé est indépendant du livre de jeu. Aucun élément des dossiers suivants n’y est révélé.', xr + 2.5, y)
+y = prose('Ce corrigé est indépendant du livre de jeu. Aucun élément des dossiers 03 et suivants n’y est révélé.', xr + 2.5, y)
 y += 2.5
 c.setStrokeGray(0.4)
 c.setLineWidth(0.25 * MM)
@@ -531,6 +533,297 @@ y = max(yA, yB)
 y += 0.3
 y = prose('Précision finale : L’intitulé effacé appartient à la conclusion narrative. Il ne constitue pas une septième énigme et ne demande aucune manipulation supplémentaire.', xr, y, lh=14.5)
 print(f'PAGE 7 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 8 — SÉPARATION DOSSIER 02 (verso)
+# =====================================================================
+xv = 12.0
+y = 12.0
+y = para(['SOLUTIONS — DOSSIER 02'], 'SS3-B', 20, 24, 0.015, xv, y)
+y += 2.5
+y = para(['LA SALLE DES IDENTITÉS'], 'SS3-SB', 14, 17, 0.10, xv, y)
+y += 2.0
+c.setStrokeGray(0.4)
+c.setLineWidth(0.2 * MM)
+c.line(xv * MM, Y(y + 0.1), (xv + 150.8) * MM, Y(y + 0.1))
+y += 0.2 + 3.0
+y = para(['Énigmes 07 à 12'], 'SS3-SB', 12, 14, 0.08, xv, y)
+y += 8.0
+box_top = y
+y += 2.5
+y = prose('Les pages suivantes révèlent les réponses des énigmes 07 à 12.', xv + 2.5, y)
+y += 2.5
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25 * MM)
+c.rect(xv * MM, Y(y), 150.8 * MM, (y - box_top) * MM, stroke=1, fill=0)
+print(f'PAGE 8 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+D2HEAD = 'SOLUTIONS — DOSSIER 02 — LA SALLE DES IDENTITÉS'
+
+# =====================================================================
+# PAGE 9 — ÉNIGME 07 (recto)
+# =====================================================================
+xr = 15.0
+y = entete(xr, 'ÉNIGME 07', 'DEUX FICHES POUR UN VISAGE', head=D2HEAD)
+
+y = rubrique('RÉPONSE', y, xr)
+y = para(['Rubrique en contradiction : date de naissance.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y = para(['Fiche A : 14 mars 1987.'], 'SS3', 12, LH_PROSE, 0.0, xr + 6.0, y)
+y = para(['Fiche B : 14 mars 1997.'], 'SS3', 12, LH_PROSE, 0.0, xr + 6.0, y)
+y = para(['Dossier R-214 — Lucie Morel.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y += 1.4
+
+y = rubrique('RAISONNEMENT', y, xr)
+y = prose('La règle du service indique que, pour un même numéro permanent, l’adresse et la profession peuvent changer lors d’une mise à jour, alors que la date de naissance doit rester identique.', xr, y)
+y += 0.5
+y = prose('Les deux fiches portent le même numéro permanent R-214, le même nom et le même prénom. Trois rubriques diffèrent :', xr, y)
+y += 0.5
+y = table(xr, y, [42.0, 54.0, 54.8], [('Rubrique', 'Fiche A', 'Fiche B'),
+                                      ('Date de naissance', '14 mars 1987', '14 mars 1997'),
+                                      ('Adresse', '8, rue des Tilleuls', '21, rue des Tilleuls'),
+                                      ('Profession', 'Relieuse', 'Employée municipale')])
+y += 0.8
+y = bullets(['L’écart d’adresse peut résulter d’une mise à jour ordinaire.',
+             'L’écart de profession peut résulter d’une mise à jour ordinaire.',
+             'L’écart de date de naissance, lui, contredit la règle : les deux valeurs sont censées rester identiques.'], xr, y)
+y += 0.3
+y = prose('La contradiction porte donc sur la date de naissance : 14 mars 1987 contre 14 mars 1997.', xr, y)
+y += 1.4
+
+y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xr)
+y = para(['Numéro permanent : R-214.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = para(['Date sur la fiche A : 14 mars 1987.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = para(['Date sur la fiche B : 14 mars 1997.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y += 1.4
+
+y = rubrique('POINT DE VIGILANCE', y, xr)
+y = prose('Aucune des deux fiches n’est marquée « annulée ». La contradiction ne permet pas de choisir laquelle croire : elle signale un écart à vérifier, sans accuser personne ni conclure à une falsification.', xr, y)
+print(f'PAGE 9 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 10 — ÉNIGME 08 (verso)
+# =====================================================================
+xv = 12.0
+y = entete(xv, 'ÉNIGME 08', 'LES NOMS DÉPLACÉS', head=D2HEAD)
+
+y = rubrique('RÉPONSE', y, xv)
+y = table(xv, y, [22.0, 62.0, 66.8], [('Case', 'Nom', 'Numéro permanent'),
+                                      ('01', 'Élise Morand', 'R-308'),
+                                      ('02', 'Nadia Moreau', 'R-162'),
+                                      ('03', 'Nadir Moreau', 'R-196'),
+                                      ('04', 'Adrien Morel', 'R-137'),
+                                      ('05', 'Lucie Morel', 'R-214'),
+                                      ('06', 'Lucien Morel', 'R-275')])
+y += 0.8
+y = para(['L’enveloppe R-214 se trouve donc dans la case 05.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y += 1.4
+
+y = rubrique('RAISONNEMENT', y, xv)
+y = prose('Les six cartes portent un nom, un prénom et un numéro permanent ; elles ont été déposées dans le désordre. La consigne demande de les classer dans l’ordre alphabétique du meuble.', xv, y)
+y += 0.5
+y = prose('Le tri s’effectue d’abord sur le nom, puis sur le prénom :', xv, y)
+y += 0.5
+for ln in ['MORAND Élise', 'MOREAU Nadia', 'MOREAU Nadir', 'MOREL Adrien', 'MOREL Lucie', 'MOREL Lucien']:
+    y = para([ln], 'SS3', 12, LH_LIST, 0.0, xv + 6.0, y)
+y += 0.7
+y = prose('Plusieurs noms sont identiques : il faut alors départager par le prénom — Nadia avant Nadir, Adrien avant Lucie avant Lucien. Cet ordre remplit les cases 01 à 06 sans ambiguïté.', xv, y)
+y += 0.5
+y = prose('Lucie Morel arrive en cinquième position : la case 05 lui revient, et l’enveloppe du dossier R-214 est rangée à la place prévue pour son nom.', xv, y)
+y += 1.4
+
+y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xv)
+y = prose('La correspondance complète entre les cases 01 à 06, les six noms et leurs numéros permanents.', xv, y)
+y = para(['Case de l’enveloppe R-214 : 05.'], 'SS3', 12, LH_LIST, 0.0, xv, y)
+y += 1.4
+
+y = rubrique('POINT DE VIGILANCE', y, xv)
+y = prose('L’enveloppe R-214 était bien dans sa case prévue. C’est la carte qui permet de la retrouver qui était posée sur la tablette, et l’on ne sait pas depuis quand. Cet écart ne prouve ni remplacement de l’enveloppe, ni sabotage.', xv, y)
+print(f'PAGE 10 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 11 — ÉNIGME 09 (recto)
+# =====================================================================
+xr = 15.0
+y = entete(xr, 'ÉNIGME 09', 'L’ADRESSE IMPOSSIBLE', head=D2HEAD)
+
+y = rubrique('RÉPONSE', y, xr)
+y = para(['Adresse exclue : C — 12, rue des Horlogers.'], 'SS3-B', 12, LH_PROSE, 0.0, xr, y)
+y += 1.4
+
+y = rubrique('RAISONNEMENT', y, xr)
+y = prose('Le plan de contrôle donne l’intégralité des adresses des trois voies au moment de l’établissement du relevé :', xr, y)
+y += 0.5
+for ln in ['Rue des Tilleuls : côtés pairs 2 à 8, côtés impairs 15 à 21.',
+           'Rue des Horlogers : côtés pairs 2 à 10, côtés impairs 1 à 9.',
+           'Passage des Verriers : côtés impairs 1 à 7.']:
+    y = para([ln], 'SS3', 12, LH_LIST, 0.0, xr + 6.0, y)
+y += 0.7
+y = bullets(['A — 8, rue des Tilleuls : le rectangle 8 figure au côté pair.',
+             'B — 21, rue des Tilleuls : le rectangle 21 figure au côté impair.',
+             'C — 12, rue des Horlogers : aucun rectangle 12 n’existe ; le côté pair s’arrête au numéro 10.',
+             'D — 7, passage des Verriers : le rectangle 7 figure au côté impair.'], xr, y)
+y += 0.3
+y = prose('Une seule adresse du relevé ne correspond à aucune adresse du plan : C — 12, rue des Horlogers.', xr, y)
+y += 1.4
+
+y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xr)
+y = para(['Adresse : C — 12, rue des Horlogers.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = prose('Justification : la rue des Horlogers côté pair s’arrête au numéro 10 ; l’adresse 12 n’est pas au plan.', xr, y)
+y += 1.4
+
+y = rubrique('POINT DE VIGILANCE', y, xr)
+y = prose('Le relevé porte le tampon « Adresses vérifiées » : le contrôle est annoncé, mais le plan ne le confirme pas. Le tampon ne prouve pas la vérification, et l’absence d’une adresse sur le plan ne prouve pas que Lucie Morel n’a jamais vécu ailleurs. Les deux adresses des Tilleuls restent possibles.', xr, y)
+print(f'PAGE 11 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 12 — ÉNIGME 10 (verso)
+# =====================================================================
+xv = 12.0
+y = entete(xv, 'ÉNIGME 10', 'LE PORTRAIT ABSENT', head=D2HEAD)
+
+y = rubrique('RÉPONSE', y, xv)
+y = table(xv, y, [55.0, 45.0, 50.8], [('Personne', 'N° permanent', 'Portrait'),
+                                      ('Nadia Moreau', 'R-162', 'D'),
+                                      ('Nadir Moreau', 'R-196', 'C'),
+                                      ('Adrien Morel', 'R-137', 'A'),
+                                      ('Lucien Morel', 'R-275', 'B'),
+                                      ('Élise Morand', 'R-308', 'absent')])
+y += 0.8
+y = para(['De qui manque-t-il le portrait ? Élise Morand — R-308.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y += 1.4
+
+y = rubrique('RAISONNEMENT', y, xv)
+y = prose('La règle de contrôle impose que les trois caractéristiques du portrait — lunettes, col, raie — concordent avec le signalement, et qu’un portrait ne soit attribué qu’une seule fois.', xv, y)
+y += 0.5
+y = bullets(['Nadia Moreau : lunettes rondes, col à revers, raie à gauche → carte D.',
+             'Nadir Moreau : sans lunettes, foulard, raie à droite → carte C.',
+             'Adrien Morel : lunettes rondes, foulard, raie à gauche → carte A.',
+             'Lucien Morel : lunettes rectangulaires, col à revers, raie à droite → carte B.'], xv, y)
+y += 0.3
+y = prose('Élise Morand est signalée sans lunettes, col à revers, raie à droite. Aucune carte ne réunit ces trois traits : la carte C a un foulard, pas un col à revers. Son emplacement reste vide.', xv, y)
+y += 1.4
+
+y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xv)
+y = prose('La correspondance complète entre les cinq personnes et les quatre portraits, avec la mention « absent » pour la cinquième.', xv, y)
+y = para(['Portrait absent : Élise Morand — R-308.'], 'SS3', 12, LH_LIST, 0.0, xv, y)
+y += 1.4
+
+y = rubrique('POINT DE VIGILANCE', y, xv)
+y = prose('Un portrait absent n’est pas une disparition de personne : c’est une pièce manquante dans la planche de contrôle. Aucune conclusion sur ce qu’est devenue Élise Morand ne peut être tirée de cette seule absence.', xv, y)
+print(f'PAGE 12 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 13 — ÉNIGME 11 (recto)
+# =====================================================================
+xr = 15.0
+y = entete(xr, 'ÉNIGME 11', 'LES SIGNATURES TÉMOINS', head=D2HEAD)
+
+y = rubrique('RÉPONSE', y, xr)
+y = para(['Bordereau en incohérence : C — Rectification de la date de naissance.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y = para(['Nom imprimé : Salomé Rivet.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y = para(['Paraphe : il correspond au modèle de Victor Lenoir.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y = para(['Cela ne prouve pas qui l’a tracé.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y += 1.4
+
+y = rubrique('RAISONNEMENT', y, xr)
+y = prose('La convention du service décrit trois repères fixes : un signe central, des traits placés dessous et un éventuel point final. Pour être conforme, le paraphe doit correspondre aux trois repères du modèle associé au nom imprimé.', xr, y)
+y += 0.5
+y = table(xr, y, [20.0, 33.0, 37.0, 22.0, 38.8], [('Modèle', 'Agent', 'Signe central', 'Traits', 'Point final'),
+                                                  ('1', 'Agnès Borel', 'boucle fermée', 'un', 'présent'),
+                                                  ('2', 'Victor Lenoir', 'boucle fermée', 'deux', 'absent'),
+                                                  ('3', 'Salomé Rivet', 'angle ouvert', 'deux', 'présent')])
+y += 0.8
+y = bullets(['Bordereau A, imprimé Agnès Borel : boucle fermée, un trait, point présent — conforme au modèle 1.',
+             'Bordereau B, imprimé Victor Lenoir : boucle fermée, deux traits, point absent — conforme au modèle 2.',
+             'Bordereau C, imprimé Salomé Rivet : boucle fermée, deux traits, point absent — ce paraphe correspond au modèle de Victor Lenoir, incompatible avec le nom imprimé (le modèle 3 attend un angle ouvert et un point présent).'], xr, y)
+y += 1.4
+
+y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xr)
+y = para(['Bordereau : C.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = para(['Objet : Rectification de la date de naissance.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = para(['Les deux noms : Salomé Rivet (imprimé), Victor Lenoir (modèle du paraphe).'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = prose('Ce bordereau porte la mention « Remplace l’indication précédente » : l’indication précédente n’est pas jointe. Cette pièce manquante donne une raison de chercher un état antérieur de la date de naissance.', xr, y)
+y += 1.4
+
+y = rubrique('POINT DE VIGILANCE', y, xr)
+y = prose('Un paraphe incompatible avec le nom imprimé n’est pas une signature falsifiée : la comparaison montre un désaccord entre le paraphe et le nom, sans indiquer qui a tracé le paraphe, ni pourquoi. Dites « correspond au modèle de », jamais « a été signé par ».', xr, y)
+print(f'PAGE 13 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 14 — ÉNIGME 12 + BILAN DU DOSSIER 02 (verso)
+# =====================================================================
+xv = 12.0
+y = entete(xv, 'ÉNIGME 12', 'L’IDENTITÉ D’ORIGINE', head=D2HEAD)
+
+y = rubrique('RÉPONSE', y, xv)
+y = para(['Version retenue : D.'], 'SS3-B', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Premier dossier de la série documentée : R-214 — Lucie Morel.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Double d’expédition : expéditrice Lucie Morel.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y += 0.8
+
+y = rubrique('RAISONNEMENT', y, xv)
+y = prose('Le relevé initial décrit l’état antérieur aux modifications : R-214, MOREL Lucie, 14 mars 1987, rue des Tilleuls, côté des numéros pairs.', xv, y)
+y += 0.4
+y = bullets(['A — 21, rue des Tilleuls : numéro impair, contraire au relevé.',
+             'B — 14 mars 1997 : la date ne correspond pas au relevé (14 mars 1987).',
+             'C — 12, rue des Horlogers : adresse absente du plan de l’énigme 09.',
+             'D — 14 mars 1987, 8, rue des Tilleuls : date, voie, côté pair et adresse existante concordent.'], xv, y)
+y += 0.3
+y = prose('La trace 001 : R-214 est le premier dossier modifié de cette série.', xv, y)
+y += 0.4
+y = prose('Au dos du feuillet, le double d’expédition mentionne un pli « Enveloppe grise — invitation à consulter les archives » et, dans la case « Expéditrice », un nom : Lucie Morel.', xv, y)
+y += 0.8
+
+y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xv)
+y = para(['Version : D — premier dossier de la série : R-214 — Lucie Morel.'], 'SS3', 12, LH_LIST, 0.0, xv, y)
+y = para(['Expéditrice du double d’expédition : Lucie Morel.'], 'SS3', 12, LH_LIST, 0.0, xv, y)
+y += 0.8
+
+y = rubrique('POINT DE VIGILANCE', y, xv)
+y = prose('Version D : conforme au relevé initial, sans preuve définitive. Consigne : substitution volontaire et retrait du classement courant, pas une destruction. Plan de l’énigme 09 : contrôle complémentaire.', xv, y)
+y += 0.8
+
+y = rubrique('BILAN DU DOSSIER 02', y, xv)
+gut = 6.0
+col_w = (150.8 - gut) / 2
+y0 = y
+yA = para(['Ce qui est établi'], 'SS3-SB', 12, LH_LAB, 0.02, xv, y0)
+yA += 0.1
+yA = bullets(['R-214 : deux dates de naissance incompatibles : 14 mars 1987 / 14 mars 1997.',
+              'Enveloppe R-214 dans la case 05 ; carte de classement déplacée.',
+              'Adresse « 12, rue des Horlogers » absente du plan.',
+              'Portrait d’Élise Morand (R-308) absent de la planche.',
+              'Bordereau C : paraphe Victor Lenoir, nom imprimé Salomé Rivet.',
+              'Version D conforme ; R-214 premier dossier ; invitation de Lucie Morel.'],
+             xv, yA, maxw_mm=col_w, gap=0.02)
+yB = para(['Ce qui reste inconnu'], 'SS3-SB', 12, LH_LAB, 0.02, xv + col_w + gut, y0)
+yB += 0.1
+yB = bullets(['La date de naissance exacte.',
+              'Qui a déplacé la carte de classement, et depuis quand.',
+              'Qui a apposé le tampon « Adresses vérifiées ».',
+              'Ce qu’il en est d’Élise Morand.',
+              'Qui a tracé le paraphe du bordereau C, et pourquoi.',
+              'Qui a réalisé les substitutions, et pour quel motif.',
+              'Où se trouve Lucie Morel.'],
+             xv + col_w + gut, yB, maxw_mm=col_w, gap=0.02)
+y = max(yA, yB)
+y += 0.3
+y = prose('Précision finale : ces pièces relient Lucie Morel à l’invitation initiale, sans identifier l’auteur des modifications.', xv, y, lh=14.5)
+print(f'PAGE 14 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
 c.showPage()
 
