@@ -1,0 +1,538 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Solutions — Dossier 01 — L’accueil des oubliés.
+Document de solutions SÉPARÉ du livre de jeu (7 pages, 177,8 × 254 mm).
+Génère pages/solutions/solutions-dossier-01.pdf.
+"""
+import os
+import math
+from reportlab.pdfgen import canvas
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+MM = 72 / 25.4
+MMp = 25.4 / 72
+W, H = 504, 720  # 177,8 x 254 mm
+ASC, CONTENT = 1.024, 1.424
+
+FDIR = '/tmp/fonts-src'
+pdfmetrics.registerFont(TTFont('SS3', f'{FDIR}/ss3-400.ttf'))
+pdfmetrics.registerFont(TTFont('SS3-SB', f'{FDIR}/ss3-600.ttf'))
+pdfmetrics.registerFont(TTFont('SS3-B', f'{FDIR}/ss3-700.ttf'))
+
+OUT = '/home/user/book1/pages/solutions/solutions-dossier-01.pdf'
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+
+c = canvas.Canvas(OUT, pagesize=(W, H))
+c.setTitle('Solutions — Dossier 01 — L’accueil des oubliés')
+c.setFillColorRGB(1, 1, 1)
+c.rect(0, 0, W, H, stroke=0, fill=1)
+c.setFillColorRGB(0, 0, 0)
+
+LH_PROSE = 15.0   # texte courant (≈16 pt)
+LH_LIST = 13.5    # listes et données (interlignage des listes du livre)
+LH_LAB = 12.5     # sous-titres 12 pt SB
+
+
+def Y(mm):
+    return H - mm * MM
+
+
+def width_pt(s, size, font='SS3'):
+    return pdfmetrics.stringWidth(s, font, size)
+
+
+def wrap(text, size, maxw_mm=150.8, font='SS3'):
+    maxw = maxw_mm * MM
+    words = text.split(' ')
+    lines, cur = [], ''
+    for w in words:
+        cand = (cur + ' ' + w) if cur else w
+        if width_pt(cand, size, font) <= maxw or not cur:
+            cur = cand
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def line1(text, font, size_pt, lh_pt, track_em, x_mm, ytop_mm):
+    off = (size_pt * ASC + (lh_pt - size_pt * CONTENT) / 2) * MMp
+    t = c.beginText(x_mm * MM, Y(ytop_mm + off))
+    t.setFont(font, size_pt)
+    t.setCharSpace(track_em * size_pt)
+    t.textOut(text)
+    c.drawText(t)
+
+
+def para(lines, font, size_pt, lh_pt, track_em, x_mm, ytop_mm):
+    for ln in lines:
+        line1(ln, font, size_pt, lh_pt, track_em, x_mm, ytop_mm)
+        ytop_mm += lh_pt * MMp
+    return ytop_mm
+
+
+def prose(text, x, y, size=12, lh=LH_PROSE):
+    return para(wrap(text, size), 'SS3', size, lh, 0.0, x, y)
+
+
+def bold_start(letter, rest, x_mm, ytop_mm, size_pt=12, lh_pt=LH_PROSE):
+    off = (size_pt * ASC + (lh_pt - size_pt * CONTENT) / 2) * MMp
+    base = Y(ytop_mm + off)
+    t = c.beginText(x_mm * MM, base)
+    t.setFont('SS3-B', size_pt)
+    t.setCharSpace(0)
+    t.textOut(letter)
+    c.drawText(t)
+    x2 = x_mm + width_pt(letter, size_pt, 'SS3-B') * MMp
+    t2 = c.beginText(x2 * MM, base)
+    t2.setFont('SS3', size_pt)
+    t2.setCharSpace(0)
+    t2.textOut(rest)
+    c.drawText(t2)
+
+
+def stext(text, font, size, track, x_mm, baseline_mm):
+    t = c.beginText(x_mm * MM, Y(baseline_mm))
+    t.setFont(font, size)
+    t.setCharSpace(track * size)
+    t.textOut(text)
+    c.drawText(t)
+
+
+def entete(x, mention, titre):
+    y = 12.0
+    y = para(['SOLUTIONS — DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 10, 12, 0.12, x, y)
+    y += 0.5
+    y = para([mention], 'SS3-SB', 11, 13, 0.14, x, y)
+    y += 0.5
+    y = para([titre], 'SS3-B', 20, 24, 0.015, x, y)
+    y += 1.1
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.25 * MM)
+    c.line(x * MM, Y(y + 0.125), (x + 150.8) * MM, Y(y + 0.125))
+    y += 0.25 + 1.2
+    return y
+
+
+def rubrique(label, y, x):
+    y = para([label], 'SS3-SB', 12, LH_LAB, 0.08, x, y)
+    y += 0.2
+    return y
+
+
+def table(x, y, cols, rows):
+    pad = 0.2
+    lh = LH_LIST
+    row_h = lh * MMp + 2 * pad
+    tab_top = y
+    tw = sum(cols)
+    for i, row in enumerate(rows):
+        rt = tab_top + i * row_h
+        cx = x
+        for j, cell in enumerate(row):
+            font = 'SS3-SB' if i == 0 else 'SS3'
+            line1(cell, font, 12, lh, 0.0, cx + 2.0, rt + pad)
+            cx += cols[j]
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.2 * MM)
+    c.rect(x * MM, Y(tab_top + len(rows) * row_h), tw * MM, len(rows) * row_h * MM, stroke=1, fill=0)
+    c.setLineWidth(0.25 * MM)
+    c.line(x * MM, Y(tab_top + row_h), (x + tw) * MM, Y(tab_top + row_h))
+    c.setStrokeGray(0.6)
+    c.setLineWidth(0.15 * MM)
+    cx = x
+    for wcol in cols[:-1]:
+        cx += wcol
+        c.line(cx * MM, Y(tab_top), cx * MM, Y(tab_top + len(rows) * row_h))
+    for k in range(2, len(rows)):
+        c.line(x * MM, Y(tab_top + k * row_h), (x + tw) * MM, Y(tab_top + k * row_h))
+    return tab_top + len(rows) * row_h
+
+
+def bullets(items, x, y, maxw_mm=150.8, size=12, lh=LH_LIST, gap=0.02, indent=5.0):
+    for it in items:
+        lines = wrap('• ' + it, size, maxw_mm - indent)
+        for k, ln in enumerate(lines):
+            y = para([ln], 'SS3', size, lh, 0.0, x + (indent if k else 0), y)
+        y += gap
+    return y
+
+
+# =====================================================================
+# PAGE 1 — COUVERTURE (recto)
+# =====================================================================
+xr = 15.0
+y = 12.0
+y = para(['SOLUTIONS'], 'SS3-B', 20, 24, 0.015, xr, y)
+y += 2.5
+y = para(['DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 14, 17, 0.10, xr, y)
+y += 2.0
+c.setStrokeGray(0.4)
+c.setLineWidth(0.2 * MM)
+c.line(xr * MM, Y(y + 0.1), (xr + 150.8) * MM, Y(y + 0.1))
+y += 0.2 + 3.0
+y = para(['Escape Game Papier — Le Bureau des Heures Effacées'], 'SS3', 12, 16, 0.0, xr, y)
+y += 8.0
+y = para(['AVERTISSEMENT'], 'SS3-SB', 12, 14, 0.08, xr, y)
+y += 1.2
+box_top = y
+y += 2.5
+y = prose('Ce document révèle les réponses et le raisonnement des six énigmes du dossier 01.', xr + 2.5, y)
+y += 2.0
+y = prose('Consultez uniquement la solution dont vous avez besoin : les suivantes peuvent dévoiler des éléments que vous n’avez pas encore découverts.', xr + 2.5, y)
+y += 2.0
+y = prose('Ce corrigé est indépendant du livre de jeu. Aucun élément des dossiers suivants n’y est révélé.', xr + 2.5, y)
+y += 2.5
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25 * MM)
+c.rect(xr * MM, Y(y), 150.8 * MM, (y - box_top) * MM, stroke=1, fill=0)
+print(f'PAGE 1 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 2 — ÉNIGME 01 (verso)
+# =====================================================================
+xv = 12.0
+y = entete(xv, 'ÉNIGME 01', 'LE REGISTRE INCOMPLET')
+
+y = rubrique('RÉPONSE', y, xv)
+y = para(['Référence manquante : A-184.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Fiche à retenir : fiche 3.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y += 1.4
+
+y = rubrique('RAISONNEMENT', y, xv)
+y = para(['Le registre présente la suite suivante :'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y += 0.5
+for ln in ['A-168', 'A-172', 'A-176', 'A-180', '(référence manquante)', 'A-188']:
+    y = para([ln], 'SS3', 12, LH_LIST, 0.0, xv + 6.0, y)
+y += 0.7
+y = para(['Les références augmentent de quatre en quatre :'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y += 0.5
+for ln in ['168 + 4 = 172', '172 + 4 = 176', '176 + 4 = 180', '180 + 4 = 184', '184 + 4 = 188']:
+    y = para([ln], 'SS3', 12, LH_LIST, 0.0, xv + 6.0, y)
+y += 0.7
+y = para(['La référence manquante est donc A-184.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y += 0.8
+y = prose('Il faut ensuite sélectionner la fiche qui correspond à deux conditions :', xv, y)
+y = bullets(['porter cette référence ;', 'avoir le statut « À consulter ».'], xv, y)
+y += 0.5
+y = para(['Comparaison :'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y += 0.5
+for l1, l2 in [('Fiche 1 : A-180 — À consulter.', 'Le statut convient, mais pas la référence.'),
+               ('Fiche 2 : A-184 — Transféré.', 'La référence convient, mais pas le statut.'),
+               ('Fiche 3 : A-184 — À consulter.', 'Les deux conditions sont réunies.')]:
+    y = para([l1], 'SS3', 12, LH_LIST, 0.0, xv + 6.0, y)
+    y = para([l2], 'SS3', 12, LH_LIST, 0.0, xv + 6.0, y)
+    y += 0.8
+
+y += 0.6
+y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xv)
+y = para(['Référence : A-184.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = prose('Les deux fiches portant A-184 ne sont pas une erreur : elles correspondent à des demandes distinctes concernant une même chemise.', xv, y)
+print(f'PAGE 2 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 3 — ÉNIGME 02 (recto)
+# =====================================================================
+xr = 15.0
+y = entete(xr, 'ÉNIGME 02', 'LES BADGES ÉCHANGÉS')
+
+y = rubrique('RÉPONSE', y, xr)
+y = table(xr, y, [60.0, 90.8], [('Nom', 'Badge'),
+                                 ('Nora', '4172'),
+                                 ('Sami', '8624'),
+                                 ('Camille', '5831'),
+                                 ('Émile', '2965')])
+y += 1.4
+
+y = rubrique('RAISONNEMENT', y, xr)
+y = prose('Les quatre numéros disponibles sont : 5831, 2965, 8624 et 4172.', xr, y)
+y += 0.5
+y = prose('1. Le numéro de Nora commence par 4. Seul 4172 remplit cette condition. Nora possède donc le badge 4172.', xr, y)
+y += 0.5
+y = prose('2. Émile possède le badge portant le plus petit numéro. Parmi les quatre numéros, le plus petit est 2965. Émile possède donc le badge 2965.', xr, y)
+y += 0.5
+y = prose('3. Il reste les badges 5831 et 8624 pour Camille et Sami. Le numéro de Camille est inférieur à celui de Sami. Comme 5831 est inférieur à 8624 :', xr, y)
+y = bullets(['Camille possède le badge 5831 ;', 'Sami possède le badge 8624.'], xr + 6.0, y, maxw_mm=144.8)
+y += 0.3
+y = para(['Chaque personne possède bien un badge différent.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y += 1.4
+
+y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xr)
+y = prose('La correspondance complète entre les quatre personnes et leurs badges.', xr, y)
+y += 1.4
+
+y = rubrique('POINT DE VIGILANCE', y, xr)
+y = prose('Ce tableau établit l’attribution officielle des badges. Il ne prouve pas qui les portait lors de leur utilisation.', xr, y)
+print(f'PAGE 3 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 4 — ÉNIGME 03 (verso)
+# =====================================================================
+xv = 12.0
+y = entete(xv, 'ÉNIGME 03', 'LE PASSAGE DE TROP')
+
+y = rubrique('RÉPONSE', y, xv)
+y = para(['Badge utilisé pour entrer après la fermeture : 5831.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Propriétaire officiel : Camille.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Heure réelle de l’entrée : 22 h 06.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y += 1.4
+
+y = rubrique('RAISONNEMENT', y, xv)
+y = prose('Le lecteur de badges avance de huit minutes. Il affiche donc une heure plus tardive que l’heure réelle.', xv, y)
+y += 0.5
+y = prose('Pour retrouver l’heure réelle, il faut retirer huit minutes à chaque heure enregistrée.', xv, y)
+y += 0.8
+y = table(xv, y, [42.0, 38.0, 28.0, 42.8], [('Heure enregistrée', 'Heure réelle', 'Badge', 'Mouvement'),
+                                             ('21 h 50', '21 h 42', '8624', 'Sortie'),
+                                             ('21 h 59', '21 h 51', '4172', 'Sortie'),
+                                             ('22 h 05', '21 h 57', '2965', 'Sortie'),
+                                             ('22 h 14', '22 h 06', '5831', 'Entrée')])
+y += 1.0
+y = para(['La fermeture a lieu à 22 h 00, en heure réelle.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y += 0.5
+y = prose('Le passage enregistré à 22 h 05 correspond en réalité à 21 h 57 : il a eu lieu avant la fermeture. Il s’agit en outre d’une sortie.', xv, y)
+y += 0.5
+y = prose('L’entrée réalisée avec le badge 5831 a lieu à 22 h 06, soit six minutes après la fermeture.', xv, y)
+y += 0.5
+y = prose('L’énigme 02 indique que ce badge est officiellement attribué à Camille.', xv, y)
+y += 1.4
+
+y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xv)
+y = para(['Badge : 5831.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Propriétaire officiel : Camille.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Heure réelle : 22 h 06.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y += 1.4
+
+y = rubrique('POINT DE VIGILANCE', y, xv)
+y = prose('Le journal prouve l’utilisation du badge 5831. Il ne permet pas d’affirmer que Camille le portait.', xv, y)
+print(f'PAGE 4 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 5 — ÉNIGME 04 (recto)
+# =====================================================================
+xr = 15.0
+y = entete(xr, 'ÉNIGME 04', 'LE MESSAGE DE PERMANENCE')
+
+y = rubrique('RÉPONSE', y, xr)
+y = para(['PLAN.'], 'SS3-B', 12, LH_PROSE, 0.0, xr, y)
+y += 1.4
+
+y = rubrique('RAISONNEMENT', y, xr)
+y = prose('L’indication demande de lire les initiales des quatre consignes de haut en bas.', xr, y)
+y += 0.5
+y = prose('Voici les quatre consignes, avec leur première lettre en évidence :', xr, y)
+y += 0.5
+for letter, rest in [('P', 'réparez les dossiers demandés avant chaque relève.'),
+                     ('L', 'aissez les registres sur le bureau d’accueil.'),
+                     ('A', 'ssurez-vous que les documents restent dans leur chemise.'),
+                     ('N', 'otez toute anomalie dans le cahier de permanence.')]:
+    bold_start(letter, rest, xr, y)
+    y += LH_PROSE * MMp
+y += 0.7
+y = para(['Les initiales donnent :'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y = para(['P — L — A — N'], 'SS3-B', 12, LH_PROSE, 0.02, xr + 6.0, y)
+y += 0.7
+y = para(['Le document à récupérer est donc un plan.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y += 0.5
+y = prose('Le repère R-2 permet de reconnaître le document associé dans la suite du chapitre. Il ne fait pas partie du mot à extraire.', xr, y)
+y += 1.4
+
+y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xr)
+y = para(['Mot obtenu : PLAN.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y = prose('Il s’agit d’une indication pour poursuivre l’exploration, et non d’une preuve concernant l’identité d’un suspect.', xr, y)
+y += 1.4
+
+y = rubrique('POINT DE VIGILANCE', y, xr)
+y = prose('Il faut prendre une lettre par consigne, et non une lettre par ligne imprimée. Le titre et le repère R-2 ne comptent pas.', xr, y)
+print(f'PAGE 5 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 6 — ÉNIGME 05 (verso) — copie du plan, parcours marqué
+# =====================================================================
+xv = 12.0
+y = entete(xv, 'ÉNIGME 05', 'LE PLAN INTERDIT')
+
+y = rubrique('RÉPONSE', y, xv)
+y = para(['Accueil → Galerie → Reprographie → Sas intérieur.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y += 1.4
+
+y = rubrique('RAISONNEMENT', y, xv)
+y = para(['Depuis l’accueil, trois directions sont dessinées :'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y += 0.5
+y = prose('1. Vers la réserve. Le passage vers la réserve est ouvert. Toutefois, pour poursuivre par cette branche, il faudrait entrer dans la salle de tri, interdite au public. Cette branche ne permet donc pas d’atteindre la destination en respectant les règles.', xv, y)
+y += 0.5
+y = prose('2. Vers le vestiaire. Le passage entre le vestiaire et la reprographie est fermé. Cette branche est une impasse.', xv, y)
+y += 0.5
+y = para(['3. Vers la galerie. Ce passage est ouvert et autorisé.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y += 0.7
+y = para(['Depuis la galerie :'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = bullets(['le passage direct vers le sas intérieur est fermé ;',
+             'la salle de tri est interdite ;',
+             'le passage vers la reprographie est ouvert.'], xv, y)
+y += 0.3
+y = prose('Depuis la reprographie, un passage ouvert permet de rejoindre le sas intérieur.', xv, y)
+y += 0.7
+y = prose('Le parcours valide est donc : Accueil → Galerie → Reprographie → Sas intérieur.', xv, y)
+y += 1.4
+
+y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xv)
+y = prose('Les quatre pièces dans cet ordre, départ et arrivée inclus.', xv, y)
+y += 1.4
+
+y = rubrique('POINT DE VIGILANCE', y, xv)
+y = prose('Un passage ouvert ne rend pas une pièce interdite accessible au public. Il faut respecter à la fois le plan et l’avis de maintenance.', xv, y)
+y += 1.4
+
+# --- copie du plan avec le parcours marqué ---
+y = para(['PARCOURS VALIDÉ SUR LE PLAN'], 'SS3-SB', 11, 13, 0.12, xv, y)
+y += 0.8
+S = 0.92
+in_x = xv + (150.8 - 146.7 * S) / 2
+svg_top = y
+
+
+def sx(px):
+    return in_x + S * px
+
+
+def sy(py):
+    return svg_top + S * py
+
+
+BW, BH = 35.0, 8.5
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25 * MM)
+open_links = [(46.84, 33.0, 55.85, 33.0), (90.85, 33.0, 99.86, 33.0),
+              (73.35, 28.75, 73.35, 23.25), (29.34, 28.75, 29.34, 23.25),
+              (46.84, 19.0, 55.85, 19.0), (90.85, 19.0, 99.86, 19.0),
+              (103.99, 14.75, 86.71, 9.25)]
+for x1, y1, x2, y2 in open_links:
+    c.line(sx(x1) * MM, Y(sy(y1)), sx(x2) * MM, Y(sy(y2)))
+closed_links = [(73.35, 14.75, 73.35, 9.25, 73.35, 12.0),
+                (117.36, 28.75, 117.36, 23.25, 117.36, 26.0)]
+for x1, y1, x2, y2, mx, my in closed_links:
+    c.line(sx(x1) * MM, Y(sy(y1)), sx(x2) * MM, Y(sy(y2)))
+    c.setLineWidth(0.3 * MM)
+    c.line(sx(mx - 1.6) * MM, Y(sy(my - 1.6)), sx(mx + 1.6) * MM, Y(sy(my + 1.6)))
+    c.line(sx(mx - 1.6) * MM, Y(sy(my + 1.6)), sx(mx + 1.6) * MM, Y(sy(my - 1.6)))
+    c.setLineWidth(0.25 * MM)
+pieces = [('SAS INTÉRIEUR', 73.35, 5.0), ('SALLE DE TRI', 29.34, 19.0),
+          ('GALERIE', 73.35, 19.0), ('REPROGRAPHIE', 117.36, 19.0),
+          ('RÉSERVE', 29.34, 33.0), ('ACCUEIL', 73.35, 33.0), ('VESTIAIRE', 117.36, 33.0)]
+for name, x_c, y_c in pieces:
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.25 * MM)
+    c.rect(sx(x_c - BW / 2) * MM, Y(sy(y_c + BH / 2)), BW * S * MM, BH * S * MM, stroke=1, fill=0)
+for name, x_c, y_c in pieces:
+    vis = width_pt(name, 11.5 * S, 'SS3-SB')
+    stext(name, 'SS3-SB', 11.5 * S, 0.0, sx(x_c) - (vis * MMp) / 2, sy(y_c + 1.4))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25 * MM)
+stext('LÉGENDE', 'SS3-SB', 10 * S, 0.14, sx(1), sy(41.3))
+c.line(sx(1) * MM, Y(sy(44.5)), sx(13) * MM, Y(sy(44.5)))
+stext('Trait continu : passage ouvert.', 'SS3', 11.5 * S, 0.0, sx(16), sy(45.9))
+c.line(sx(1) * MM, Y(sy(48.7)), sx(13) * MM, Y(sy(48.7)))
+c.setLineWidth(0.3 * MM)
+c.line(sx(5.4) * MM, Y(sy(47.1)), sx(8.6) * MM, Y(sy(50.3)))
+c.line(sx(5.4) * MM, Y(sy(50.3)), sx(8.6) * MM, Y(sy(47.1)))
+stext('Trait barré d’un X : passage fermé.', 'SS3', 11.5 * S, 0.0, sx(16), sy(50.5))
+# parcours validé : trait noir épais + flèches
+c.setStrokeGray(0)
+c.setLineWidth(0.8 * MM)
+route = [(73.35, 28.75, 73.35, 23.25), (90.85, 19.0, 99.86, 19.0), (103.99, 14.75, 86.71, 9.25)]
+for x1, y1, x2, y2 in route:
+    c.line(sx(x1) * MM, Y(sy(y1)), sx(x2) * MM, Y(sy(y2)))
+    dx, dy = x2 - x1, y2 - y1
+    Lg = math.hypot(dx, dy)
+    ux, uy = dx / Lg, dy / Lg
+    px, py = -uy, ux
+    basex, basey = x2 - ux * 3.4, y2 - uy * 3.4
+    p = c.beginPath()
+    p.moveTo(sx(x2) * MM, Y(sy(y2)))
+    p.lineTo(sx(basex + px * 1.5) * MM, Y(sy(basey + py * 1.5)))
+    p.lineTo(sx(basex - px * 1.5) * MM, Y(sy(basey - py * 1.5)))
+    p.close()
+    c.drawPath(p, stroke=0, fill=1)
+y = svg_top + 51.8 * S
+print(f'PAGE 6 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 7 — ÉNIGME 06 + BILAN (recto)
+# =====================================================================
+xr = 15.0
+y = entete(xr, 'ÉNIGME 06', 'LA PORTE SANS NOM')
+
+y = rubrique('RÉPONSE', y, xr)
+y = para(['Porte IV.'], 'SS3', 12, 14.5, 0.0, xr, y)
+y += 0.2
+
+y = rubrique('RAISONNEMENT', y, xr)
+y = para(['Il faut croiser trois informations :'], 'SS3', 12, 14.5, 0.0, xr, y)
+y = bullets(['Référence obtenue dans l’énigme 01 : A-184.',
+             'Badge repéré dans l’énigme 03 : 5831.',
+             'Mouvement concerné après la fermeture : Entrée.'], xr, y)
+y += 0.2
+y = table(xr, y, [20.0, 32.0, 48.0, 50.8], [('Porte', 'Référence', 'Badge mentionné', 'Mouvement'),
+                                             ('I', 'A-180', '5831', 'Entrée'),
+                                             ('II', 'A-184', '8624', 'Entrée'),
+                                             ('III', 'A-184', '5831', 'Sortie'),
+                                             ('IV', 'A-184', '5831', 'Entrée')])
+y += 0.2
+y = bullets(['Porte I : la référence A-180 ne correspond pas à A-184.',
+             'Porte II : le badge 8624 ne correspond pas au badge 5831.',
+             'Porte III : la ligne concerne une sortie, pas une entrée.',
+             'Porte IV : les trois critères correspondent.'], xr, y)
+y += 0.15
+y = para(['Le dossier recherché se trouve donc derrière la porte IV.'], 'SS3', 12, 14.5, 0.0, xr, y)
+y += 0.2
+
+y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xr)
+y = para(['Porte : IV.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = para(['Badge utilisé : 5831.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = para(['Propriétaire officiel : Camille.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = para(['Heure réelle de l’entrée : 22 h 06.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y += 0.2
+
+y = rubrique('BILAN DU DOSSIER 01', y, xr)
+gut = 6.0
+col_w = (150.8 - gut) / 2
+y0 = y
+yA = para(['Ce qui est établi'], 'SS3-SB', 12, LH_LAB, 0.02, xr, y0)
+yA += 0.1
+yA = bullets(['Le badge 5831 a été utilisé pour entrer à 22 h 06, après la fermeture de 22 h 00.',
+              'Ce badge est officiellement attribué à Camille.',
+              'Le répertoire situe le dossier recherché derrière la porte IV.',
+              'La conclusion narrative révèle que l’intitulé « Salle des identités » a été effacé d’une ancienne liste d’orientation.'],
+             xr, yA, maxw_mm=col_w, gap=0.02)
+yB = para(['Ce qui reste inconnu'], 'SS3-SB', 12, LH_LAB, 0.02, xr + col_w + gut, y0)
+yB += 0.1
+yB = bullets(['L’identité de la personne qui portait le badge.',
+              'Le motif de cette entrée.',
+              'L’identité de l’auteur de la note.',
+              'L’auteur et la raison de l’effacement sur l’ancienne liste.',
+              'Les liens éventuels entre ces éléments.'],
+             xr + col_w + gut, yB, maxw_mm=col_w, gap=0.02)
+y = max(yA, yB)
+y += 0.3
+y = prose('Précision finale : L’intitulé effacé appartient à la conclusion narrative. Il ne constitue pas une septième énigme et ne demande aucune manipulation supplémentaire.', xr, y, lh=14.5)
+print(f'PAGE 7 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+c.save()
+print('PDF écrit :', OUT)
