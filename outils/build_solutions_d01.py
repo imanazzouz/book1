@@ -212,7 +212,7 @@ y += 0.5
 for ln in ['A-168', 'A-172', 'A-176', 'A-180', '(référence manquante)', 'A-188']:
     y = para([ln], 'SS3', 12, LH_LIST, 0.0, xv + 6.0, y)
 y += 0.7
-y = para(['Les références augmentent de quatre en quatre :'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = prose('En comparant les références successives, on découvre qu’elles augmentent de quatre en quatre : l’énoncé ne donne pas cet écart.', xv, y)
 y += 0.5
 for ln in ['168 + 4 = 172', '172 + 4 = 176', '176 + 4 = 180', '180 + 4 = 184', '184 + 4 = 188']:
     y = para([ln], 'SS3', 12, LH_LIST, 0.0, xv + 6.0, y)
@@ -331,7 +331,7 @@ y = para(['PLAN.'], 'SS3-B', 12, LH_PROSE, 0.0, xr, y)
 y += 1.4
 
 y = rubrique('RAISONNEMENT', y, xr)
-y = prose('L’indication demande de lire les initiales des quatre consignes de haut en bas.', xr, y)
+y = prose('La formulation « Le début de chaque consigne » oriente vers la première lettre de chaque consigne, lues dans l’ordre.', xr, y)
 y += 0.5
 y = prose('Voici les quatre consignes, avec leur première lettre en évidence :', xr, y)
 y += 0.5
@@ -578,7 +578,7 @@ y = para(['Dossier R-214 — Lucie Morel.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
 y += 1.4
 
 y = rubrique('RAISONNEMENT', y, xr)
-y = prose('La règle du service indique que, pour un même numéro permanent, l’adresse et la profession peuvent changer lors d’une mise à jour, alors que la date de naissance doit rester identique.', xr, y)
+y = prose('La règle du service indique que les mises à jour ordinaires peuvent modifier le domicile et l’activité professionnelle, tandis que les données de naissance sont des données fixes du dossier.', xr, y)
 y += 0.5
 y = prose('Les deux fiches portent le même numéro permanent R-214, le même nom et le même prénom. Trois rubriques diffèrent :', xr, y)
 y += 0.5
@@ -758,7 +758,7 @@ y = prose('Ce bordereau porte la mention « Remplace l’indication précédente
 y += 1.4
 
 y = rubrique('POINT DE VIGILANCE', y, xr)
-y = prose('Un paraphe incompatible avec le nom imprimé n’est pas une signature falsifiée : la comparaison montre un désaccord entre le paraphe et le nom, sans indiquer qui a tracé le paraphe, ni pourquoi. Dites « correspond au modèle de », jamais « a été signé par ».', xr, y)
+y = prose('Un paraphe incompatible avec le nom imprimé ne suffit pas à prouver une falsification. La comparaison établit un désaccord documentaire, sans identifier la personne qui a tracé le paraphe ni son intention. Dites « correspond au modèle de », jamais « a été signé par ».', xr, y)
 print(f'PAGE 13 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
 c.showPage()
@@ -773,14 +773,14 @@ y = rubrique('RÉPONSE', y, xv)
 y = para(['Version retenue : D.'], 'SS3-B', 12, LH_PROSE, 0.0, xv, y)
 y = para(['Premier dossier de la série documentée : R-214 — Lucie Morel.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
 y = para(['Double d’expédition : expéditrice Lucie Morel.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
-y += 0.8
+y += 0.5
 
 y = rubrique('RAISONNEMENT', y, xv)
-y = prose('Le relevé initial décrit l’état antérieur aux modifications : R-214, MOREL Lucie, 14 mars 1987, rue des Tilleuls, côté des numéros pairs.', xv, y)
+y = prose('Les deux extraits se rattachent au même dossier R-214 et décrivent l’état antérieur aux modifications : des repères à rapprocher, non deux sources indépendantes.', xv, y)
 y += 0.4
 y = bullets(['A — 21, rue des Tilleuls : numéro impair, contraire au relevé.',
              'B — 14 mars 1997 : la date ne correspond pas au relevé (14 mars 1987).',
-             'C — 12, rue des Horlogers : adresse absente du plan de l’énigme 09.',
+             'C — 12, rue des Horlogers : la voie ne correspond pas au relevé (rue des Tilleuls) ; le plan confirme ensuite que cette adresse n’existe pas.',
              'D — 14 mars 1987, 8, rue des Tilleuls : date, voie, côté pair et adresse existante concordent.'], xv, y)
 y += 0.3
 y = prose('La trace 001 : R-214 est le premier dossier modifié de cette série.', xv, y)
@@ -788,13 +788,8 @@ y += 0.4
 y = prose('Au dos du feuillet, le double d’expédition mentionne un pli « Enveloppe grise — invitation à consulter les archives » et, dans la case « Expéditrice », un nom : Lucie Morel.', xv, y)
 y += 0.8
 
-y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xv)
-y = para(['Version : D — premier dossier de la série : R-214 — Lucie Morel.'], 'SS3', 12, LH_LIST, 0.0, xv, y)
-y = para(['Expéditrice du double d’expédition : Lucie Morel.'], 'SS3', 12, LH_LIST, 0.0, xv, y)
-y += 0.8
-
 y = rubrique('POINT DE VIGILANCE', y, xv)
-y = prose('Version D : conforme au relevé initial, sans preuve définitive. Consigne : substitution volontaire et retrait du classement courant, pas une destruction. Plan de l’énigme 09 : contrôle complémentaire.', xv, y)
+y = prose('Version D : conforme aux pièces antérieures aux modifications, sans preuve définitive. Consigne : substitution volontaire et retrait du classement courant, jamais présentée comme une destruction. Plan de l’énigme 09 : vérification complémentaire, pas une étape obligatoire.', xv, y)
 y += 0.8
 
 y = rubrique('BILAN DU DOSSIER 02', y, xv)
@@ -808,11 +803,12 @@ yA = bullets(['R-214 : deux dates de naissance incompatibles : 14 mars 1987 / 14
               'Adresse « 12, rue des Horlogers » absente du plan.',
               'Portrait d’Élise Morand (R-308) absent de la planche.',
               'Bordereau C : paraphe Victor Lenoir, nom imprimé Salomé Rivet.',
-              'Version D conforme ; R-214 premier dossier ; invitation de Lucie Morel.'],
+              'Version D conforme ; R-214 premier dossier ; invitation de Lucie Morel.',
+              'La version antérieure documentée porte la date du 14 mars 1987.'],
              xv, yA, maxw_mm=col_w, gap=0.02)
 yB = para(['Ce qui reste inconnu'], 'SS3-SB', 12, LH_LAB, 0.02, xv + col_w + gut, y0)
 yB += 0.1
-yB = bullets(['La date de naissance exacte.',
+yB = bullets(['L’histoire complète des modifications reste à établir.',
               'Qui a déplacé la carte de classement, et depuis quand.',
               'Qui a apposé le tampon « Adresses vérifiées ».',
               'Ce qu’il en est d’Élise Morand.',
@@ -821,7 +817,7 @@ yB = bullets(['La date de naissance exacte.',
               'Où se trouve Lucie Morel.'],
              xv + col_w + gut, yB, maxw_mm=col_w, gap=0.02)
 y = max(yA, yB)
-y += 0.3
+y += 0.1
 y = prose('Précision finale : ces pièces relient Lucie Morel à l’invitation initiale, sans identifier l’auteur des modifications.', xv, y, lh=14.5)
 print(f'PAGE 14 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
