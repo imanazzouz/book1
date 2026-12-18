@@ -389,10 +389,10 @@ def stext_cx(text, font, size, track, cx_mm, baseline_mm):
     vis = pdfmetrics.stringWidth(text, font, size) + track*size*(len(text)-1)
     stext(text, font, size, track, cx_mm - (vis*MMp)/2, baseline_mm)
 
-def entete(x, titre, repere=None):
+def entete(x, titre, repere=None, mention='DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'):
     """En-tête commun des énigmes : repère, mention, titre, filet."""
     y = 12.0
-    y = para(['DOSSIER 01 — L’ACCUEIL DES OUBLIÉS'], 'SS3-SB', 11, 13, 0.12, x, y)
+    y = para([mention], 'SS3-SB', 11, 13, 0.12, x, y)
     y += 2.3
     y = para(['ÉNIGME ' + repere], 'SS3-SB', 11, 13, 0.14, x, y)
     y += 1.1
@@ -919,6 +919,94 @@ ytop = para(wrap("Vous avez retrouvé la salle.", 12), 'SS3', 12, 15, 0.0, xr, y
 ytop += 0.5
 ytop = para(wrap("Quelqu’un avait retiré son nom de la liste.", 12), 'SS3', 12, 15, 0.0, xr, ytop)
 print(f'ÉNIGME 06 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
+# ================= PAGE 12 : DOSSIER 02 — ÉNIGME 07 (verso) =================
+def vignette(x, y, w=13.0, h=12.0):
+    """Vignette de portrait : silhouette humaine neutre, identique sur les deux fiches."""
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.2*MM)
+    c.rect(x*MM, Y(y+h), w*MM, h*MM, stroke=1, fill=0)
+    c.setFillColorRGB(0, 0, 0)
+    cx = x + w/2
+    c.circle(cx*MM, Y(y+4.3), 2.0*MM, stroke=0, fill=1)
+    c.wedge((cx-4.2)*MM, Y(y+11.0+4.2), (cx+4.2)*MM, Y(y+11.0-4.2), 0, 180, stroke=0, fill=1)
+
+xv = 12.0
+ytop = entete(xv, 'DEUX FICHES POUR UN VISAGE', '07', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
+
+ytop = para(wrap("La porte IV s’ouvre sur des rangées de dossiers individuels. Sur une table, une chemise porte la référence A-184. Vous l’ouvrez : le journal des accès y accompagne deux fiches de population.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop += 0.9
+ytop = para(wrap("Le même visage apparaît sur les deux. Le nom aussi. Vous commencez par y voir deux mises à jour ordinaires.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop += 1.0
+
+# --- DOCUMENT A : règle du service ---
+in_x = xv + 2.25
+doc_top, cy = cadre(xv, 'DOCUMENT A — RÈGLE DU SERVICE', ytop, pad=1.4)
+cy = para(wrap("Pour un même numéro permanent, l’adresse et la profession peuvent changer lors d’une mise à jour.", 12, 146.3), 'SS3', 12, 16, 0.0, in_x, cy)
+cy += 0.4
+cy = para(wrap("La date de naissance, elle, doit rester identique.", 12, 146.3), 'SS3', 12, 16, 0.0, in_x, cy)
+ytop = fermer_cadre(xv, doc_top, cy, pad=1.4)
+
+# --- DOCUMENT B : les deux fiches ---
+ytop += 0.8
+doc_top, cy = cadre(xv, 'DOCUMENT B — LES DEUX FICHES', ytop)
+fy0 = cy
+FW, FGUT, FH = 71.5, 3.3, 47.0
+FICHES = [
+    ('FICHE A', ['Numéro permanent : R-214', 'Nom : MOREL', 'Prénom : Lucie',
+                 'Date de naissance : 14 mars 1987', 'Adresse : 8, rue des Tilleuls',
+                 'Profession : Relieuse']),
+    ('FICHE B', ['Numéro permanent : R-214', 'Nom : MOREL', 'Prénom : Lucie',
+                 'Date de naissance : 14 mars 1997', 'Adresse : 21, rue des Tilleuls',
+                 'Profession : Employée municipale']),
+]
+for k, (lbl, lignes) in enumerate(FICHES):
+    fx = in_x + k*(FW + FGUT)
+    c.setStrokeGray(0.55)
+    c.setLineWidth(0.2*MM)
+    c.rect(fx*MM, Y(fy0+FH), FW*MM, FH*MM, stroke=1, fill=0)
+    fy = fy0 + 1.0
+    fy = para([lbl], 'SS3-SB', 11, 13, 0.12, fx+1.6, fy)
+    vignette(fx+1.6, fy+0.35)
+    fr = para(wrap('REGISTRE DE LA POPULATION', 11.5, FW-3.2-13-2.5, ttf='ss3-600.ttf'), 'SS3-SB', 11.5, 13.2, 0.02, fx+1.6+13+2.5, fy+0.85)
+    fy = max(fy+0.35+12.0, fr) + 0.45
+    for ln in lignes:
+        assert width_pt(ln, 11.5) * MMp <= FW - 3.2, ln
+        fy = para([ln], 'SS3', 11.5, 13.2, 0.0, fx+1.6, fy)
+ytop = fermer_cadre(xv, doc_top, fy0+FH, pad=1.1)
+
+# --- à vous d’enquêter : question + zones de réponse ---
+ytop += 1.0
+ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
+ytop += 0.3
+ytop = para(['Les deux fiches présentent plusieurs différences.'], 'SS3', 12, 16, 0.0, xv, ytop)
+ytop = para(wrap("D’après la règle du service, quelle différence ne peut pas être expliquée par une mise à jour ordinaire ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xv, ytop)
+ytop += 0.3
+for lab in ['Rubrique en contradiction :', 'Valeur sur la fiche A :', 'Valeur sur la fiche B :']:
+    ytop = para([lab], 'SS3', 12, 13.5, 0.0, xv, ytop)
+    ytop = para(['_'*40], 'SS3', 12, 13.5, TRAIT, xv, ytop)
+    ytop += 0.05
+
+# --- à conserver ---
+ytop += 0.8
+ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
+ytop += 0.3
+ytop = para(wrap("Notez le numéro permanent du dossier et cette contradiction dans votre carnet d’enquête.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+
+# --- transition finale ---
+ytop += 0.6
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xv*MM, Y(ytop+0.125), (xv+150.8)*MM, Y(ytop+0.125))
+ytop += 0.25 + 0.5
+ytop = para(['CONCLUSION NARRATIVE'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
+ytop += 0.25
+ytop = para(['Vous laissez les deux fiches ouvertes côte à côte.'], 'SS3', 12, 14.5, 0.0, xv, ytop)
+ytop += 0.3
+ytop = para(['Aucune ne porte la mention “annulée”.'], 'SS3', 12, 14.5, 0.0, xv, ytop)
+print(f'ÉNIGME 07 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 

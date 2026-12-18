@@ -733,6 +733,31 @@ body {
   margin: 1.4mm 0 0;
 }
 
+/* --- énigme 07 : les deux fiches de population (page 12) --- */
+.page-enigme7 .fiche-card p {
+  font-size: 11.5pt;
+  line-height: 14.5pt;
+}
+.page-enigme7 .fiche-entete {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.5mm;
+  margin: 0 0 1mm;
+}
+.page-enigme7 .vignette {
+  flex: none;
+}
+.page-enigme7 .fiche-registre {
+  margin: 0.4mm 0 0;
+  font-size: 11.5pt;
+  font-weight: 600;
+  line-height: 13.5pt;
+  letter-spacing: 0.02em;
+}
+.page-enigme7 .champ-zone {
+  margin: 0;
+}
+
 </style>
 </head>
 <body>
@@ -1246,6 +1271,85 @@ body {
     <p class="consigne">Sous la lumière du sas, vous parvenez encore à lire les mots : “Salle des identités”. Le repère voisin est celui que vous venez de noter.</p>
     <p class="consigne">Vous avez retrouvé la salle.</p>
     <p class="consigne conclusion-phrase">Quelqu’un avait retiré son nom de la liste.</p>
+  </div>
+</div>
+
+<!-- ===== Page 12 (verso) : DOSSIER 02 — ÉNIGME 07 — DEUX FICHES POUR UN VISAGE ===== -->
+<div class="page page--verso page-enigme page-enigme7">
+  <div class="page-header">
+    <p class="repere-dossier">DOSSIER 02 — LA SALLE DES IDENTITÉS</p>
+    <p class="mention-enigme">ÉNIGME 07</p>
+    <h1 class="titre-puzzle">DEUX FICHES POUR UN VISAGE</h1>
+    <hr class="filet-page">
+  </div>
+  <p class="para-recit">La porte IV s’ouvre sur des rangées de dossiers individuels. Sur une table, une chemise porte la référence A-184. Vous l’ouvrez : le journal des accès y accompagne deux fiches de population.</p>
+  <p class="para-recit">Le même visage apparaît sur les deux. Le nom aussi. Vous commencez par y voir deux mises à jour ordinaires.</p>
+  <div class="doc">
+    <p class="doc-titre">DOCUMENT A — RÈGLE DU SERVICE</p>
+    <hr class="doc-filet">
+    <p class="para-doc">Pour un même numéro permanent, l’adresse et la profession peuvent changer lors d’une mise à jour.</p>
+    <p class="para-doc">La date de naissance, elle, doit rester identique.</p>
+  </div>
+  <div class="doc">
+    <p class="doc-titre">DOCUMENT B — LES DEUX FICHES</p>
+    <hr class="doc-filet">
+    <div class="fiches">
+      <div class="fiche-card">
+        <p class="fiche-titre">FICHE A</p>
+        <div class="fiche-entete">
+          <svg class="vignette" viewBox="0 0 13 12" width="13mm" height="12mm" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0.1" y="0.1" width="12.8" height="11.8" fill="none" stroke="#666666" stroke-width="0.2"/>
+            <circle cx="6.5" cy="4.3" r="2" fill="#000000"/>
+            <path d="M 2.3 11 A 4.2 4.2 0 0 1 10.7 11 Z" fill="#000000"/>
+          </svg>
+          <p class="fiche-registre">REGISTRE DE LA POPULATION</p>
+        </div>
+        <p>Numéro permanent : R-214</p>
+        <p>Nom : MOREL</p>
+        <p>Prénom : Lucie</p>
+        <p>Date de naissance : 14 mars 1987</p>
+        <p>Adresse : 8, rue des Tilleuls</p>
+        <p>Profession : Relieuse</p>
+      </div>
+      <div class="fiche-card">
+        <p class="fiche-titre">FICHE B</p>
+        <div class="fiche-entete">
+          <svg class="vignette" viewBox="0 0 13 12" width="13mm" height="12mm" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0.1" y="0.1" width="12.8" height="11.8" fill="none" stroke="#666666" stroke-width="0.2"/>
+            <circle cx="6.5" cy="4.3" r="2" fill="#000000"/>
+            <path d="M 2.3 11 A 4.2 4.2 0 0 1 10.7 11 Z" fill="#000000"/>
+          </svg>
+          <p class="fiche-registre">REGISTRE DE LA POPULATION</p>
+        </div>
+        <p>Numéro permanent : R-214</p>
+        <p>Nom : MOREL</p>
+        <p>Prénom : Lucie</p>
+        <p>Date de naissance : 14 mars 1997</p>
+        <p>Adresse : 21, rue des Tilleuls</p>
+        <p>Profession : Employée municipale</p>
+      </div>
+    </div>
+  </div>
+  <div class="mission-bloc">
+    <p class="mission-label">À VOUS D’ENQUÊTER</p>
+    <p class="consigne">Les deux fiches présentent plusieurs différences.</p>
+    <p class="question">D’après la règle du service, quelle différence ne peut pas être expliquée par une mise à jour ordinaire ?</p>
+    <p class="champ">Rubrique en contradiction :</p>
+    <p class="champ-zone"><span class="trait">________________________________________</span></p>
+    <p class="champ">Valeur sur la fiche A :</p>
+    <p class="champ-zone"><span class="trait">________________________________________</span></p>
+    <p class="champ">Valeur sur la fiche B :</p>
+    <p class="champ-zone"><span class="trait">________________________________________</span></p>
+  </div>
+  <div class="conservation">
+    <p class="mission-label">À CONSERVER</p>
+    <p class="consigne">Notez le numéro permanent du dossier et cette contradiction dans votre carnet d’enquête.</p>
+  </div>
+  <div class="conclusion-bloc">
+    <hr class="conclusion-filet">
+    <p class="mission-label">CONCLUSION NARRATIVE</p>
+    <p class="consigne">Vous laissez les deux fiches ouvertes côte à côte.</p>
+    <p class="consigne conclusion-phrase">Aucune ne porte la mention “annulée”.</p>
   </div>
 </div>
 
