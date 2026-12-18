@@ -889,6 +889,86 @@ body {
   margin-top: 0.6mm;
 }
 
+/* --- énigme 11 : les signatures témoins (page 16) --- */
+.page-enigme11 .zone-paire {
+  display: flex;
+  gap: 4mm;
+  align-items: flex-start;
+}
+.page-enigme11 .zone-paire > .col {
+  flex: 1;
+  min-width: 0;
+}
+.page-enigme11 .para-recit {
+  margin: 0 0 0.5mm;
+}
+.page-enigme11 .paraphe-svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+.page-enigme11 .modele-tab td {
+  vertical-align: middle;
+}
+.page-enigme11 .modele-ligne {
+  margin: 0;
+  font-size: 12pt;
+  line-height: 13pt;
+}
+.page-enigme11 .cartes-bordereaux {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2.5mm;
+  margin: 1mm 0 0;
+}
+.page-enigme11 .carte-bordereau {
+  margin: 0;
+  padding: 0.8mm 1.2mm;
+  border: 0.2mm solid #666666;
+}
+.page-enigme11 .carte-bordereau p {
+  margin: 0 0 0.3mm;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 13pt;
+}
+.page-enigme11 .carte-bordereau .fiche-titre {
+  margin: 0 0 0.2mm;
+}
+.page-enigme11 .paraphe-ligne {
+  display: flex;
+  align-items: center;
+  gap: 1.2mm;
+  margin: 0.3mm 0;
+}
+.page-enigme11 .paraphe-legende {
+  margin: 0;
+  font-size: 11.5pt;
+  font-weight: 400;
+  line-height: 11.5pt;
+}
+.page-enigme11 .mention-imprimee {
+  margin: 0.3mm 0 0;
+  font-size: 11.5pt;
+  font-weight: 400;
+  line-height: 11.5pt;
+}
+.page-enigme11 .colonnes2 {
+  display: flex;
+  gap: 4mm;
+  align-items: flex-start;
+}
+.page-enigme11 .colonnes2 > .col-gauche {
+  flex: 0 0 88mm;
+  min-width: 0;
+}
+.page-enigme11 .colonnes2 > .col-droite {
+  flex: 1;
+  min-width: 0;
+}
+.page-enigme11 .mission-bloc {
+  margin-top: 0.5mm;
+}
+
 </style>
 </head>
 <body>
@@ -1774,6 +1854,112 @@ body {
         <p class="consigne">Sous les quatre portraits restants, une mention imprimée indique : “Ensemble contrôlé — cinq pièces”.</p>
         <p class="consigne">Vous recomptez.</p>
         <p class="consigne conclusion-phrase">Il en manque toujours une.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page page--verso page-enigme page-enigme11">
+  <div class="page-header">
+    <p class="repere-dossier">DOSSIER 02 — LA SALLE DES IDENTITÉS</p>
+    <p class="mention-enigme">ÉNIGME 11</p>
+    <h1 class="titre-puzzle">LES SIGNATURES TÉMOINS</h1>
+    <hr class="filet-page">
+  </div>
+  <div class="zone-paire">
+    <div class="col">
+      <p class="para-recit">Trois bordereaux sont réunis derrière les fiches de Lucie Morel. Chacun porte un nom d’agent et un paraphe de validation.</p>
+      <p class="para-recit">Une fiche du service décrit les modèles enregistrés. Pour la première fois, vous pouvez comparer une validation à autre chose qu’une simple mention “vérifié”.</p>
+    </div>
+    <div class="col">
+      <div class="doc">
+        <p class="doc-titre">DOCUMENT A — CONVENTION DU SERVICE</p>
+        <hr class="doc-filet">
+        <p class="para-doc">Les paraphes de validation de ce service comportent trois repères fixes : un signe central, des traits placés dessous et un éventuel point final.</p>
+        <p class="para-doc">Pour être conforme, le paraphe doit correspondre aux trois repères du modèle associé au nom imprimé.</p>
+      </div>
+    </div>
+  </div>
+  <div class="doc">
+    <p class="doc-titre">DOCUMENT B — MODÈLES ENREGISTRÉS</p>
+    <hr class="doc-filet">
+    <table class="tab modele-tab">
+      <tr>
+        <th>MODÈLE 1<br><svg class="paraphe-svg" viewBox="0 0 9.5 8.5" width="9.5mm" height="8.5mm" xmlns="http://www.w3.org/2000/svg"><ellipse cx="3.2" cy="4.2" rx="2.4" ry="1.7" fill="none" stroke="#404040" stroke-width="0.4"/><line x1="1.2" y1="7.2" x2="5.2" y2="7.2" stroke="#404040" stroke-width="0.3"/><circle cx="8" cy="4.2" r="0.6" fill="#1a1a1a"/></svg></th>
+        <th>MODÈLE 2<br><svg class="paraphe-svg" viewBox="0 0 9.5 8.5" width="9.5mm" height="8.5mm" xmlns="http://www.w3.org/2000/svg"><ellipse cx="3.2" cy="4.2" rx="2.4" ry="1.7" fill="none" stroke="#404040" stroke-width="0.4"/><line x1="1.2" y1="6.9" x2="5.2" y2="6.9" stroke="#404040" stroke-width="0.3"/><line x1="1.2" y1="8.1" x2="5.2" y2="8.1" stroke="#404040" stroke-width="0.3"/></svg></th>
+        <th>MODÈLE 3<br><svg class="paraphe-svg" viewBox="0 0 9.5 8.5" width="9.5mm" height="8.5mm" xmlns="http://www.w3.org/2000/svg"><path d="M0 3 L3.2 6 L6.4 3" fill="none" stroke="#404040" stroke-width="0.4"/><line x1="1.2" y1="6.9" x2="5.2" y2="6.9" stroke="#404040" stroke-width="0.3"/><line x1="1.2" y1="8.1" x2="5.2" y2="8.1" stroke="#404040" stroke-width="0.3"/><circle cx="8" cy="4.2" r="0.6" fill="#1a1a1a"/></svg></th>
+      </tr>
+      <tr><td class="modele-ligne">Agent : Agnès Borel</td><td class="modele-ligne">Agent : Victor Lenoir</td><td class="modele-ligne">Agent : Salomé Rivet</td></tr>
+      <tr><td class="modele-ligne">Signe central : boucle fermée</td><td class="modele-ligne">Signe central : boucle fermée</td><td class="modele-ligne">Signe central : angle ouvert</td></tr>
+      <tr><td class="modele-ligne">Traits dessous : un</td><td class="modele-ligne">Traits dessous : deux</td><td class="modele-ligne">Traits dessous : deux</td></tr>
+      <tr><td class="modele-ligne">Point final : présent</td><td class="modele-ligne">Point final : absent</td><td class="modele-ligne">Point final : présent</td></tr>
+    </table>
+  </div>
+  <div class="doc">
+    <p class="doc-titre">DOCUMENT C — BORDEREAUX DU DOSSIER R-214</p>
+    <hr class="doc-filet">
+    <div class="cartes-bordereaux">
+      <div class="carte-bordereau">
+        <p class="fiche-titre">BORDEREAU A</p>
+        <p>Dossier : R-214</p>
+        <p>Objet : Consultation des pièces complémentaires</p>
+        <p>Agent indiqué : Agnès Borel</p>
+        <div class="paraphe-ligne">
+          <svg class="paraphe-svg" viewBox="0 0 9.5 8.5" width="9.5mm" height="8.5mm" xmlns="http://www.w3.org/2000/svg"><ellipse cx="3.2" cy="4.2" rx="2.4" ry="1.7" fill="none" stroke="#404040" stroke-width="0.4"/><line x1="1.2" y1="7.2" x2="5.2" y2="7.2" stroke="#404040" stroke-width="0.3"/><circle cx="8" cy="4.2" r="0.6" fill="#1a1a1a"/></svg>
+          <p class="paraphe-legende">Paraphe : boucle fermée ; un trait dessous ; point final présent.</p>
+        </div>
+      </div>
+      <div class="carte-bordereau">
+        <p class="fiche-titre">BORDEREAU B</p>
+        <p>Dossier : R-214</p>
+        <p>Objet : Transmission du relevé d’adresses</p>
+        <p>Agent indiqué : Victor Lenoir</p>
+        <div class="paraphe-ligne">
+          <svg class="paraphe-svg" viewBox="0 0 9.5 8.5" width="9.5mm" height="8.5mm" xmlns="http://www.w3.org/2000/svg"><ellipse cx="3.2" cy="4.2" rx="2.4" ry="1.7" fill="none" stroke="#404040" stroke-width="0.4"/><line x1="1.2" y1="6.9" x2="5.2" y2="6.9" stroke="#404040" stroke-width="0.3"/><line x1="1.2" y1="8.1" x2="5.2" y2="8.1" stroke="#404040" stroke-width="0.3"/></svg>
+          <p class="paraphe-legende">Paraphe : boucle fermée ; deux traits dessous ; point final absent.</p>
+        </div>
+      </div>
+      <div class="carte-bordereau">
+        <p class="fiche-titre">BORDEREAU C</p>
+        <p>Dossier : R-214</p>
+        <p>Objet : Rectification de la date de naissance</p>
+        <p>Agent indiqué : Salomé Rivet</p>
+        <div class="paraphe-ligne">
+          <svg class="paraphe-svg" viewBox="0 0 9.5 8.5" width="9.5mm" height="8.5mm" xmlns="http://www.w3.org/2000/svg"><ellipse cx="3.2" cy="4.2" rx="2.4" ry="1.7" fill="none" stroke="#404040" stroke-width="0.4"/><line x1="1.2" y1="6.9" x2="5.2" y2="6.9" stroke="#404040" stroke-width="0.3"/><line x1="1.2" y1="8.1" x2="5.2" y2="8.1" stroke="#404040" stroke-width="0.3"/></svg>
+          <p class="paraphe-legende">Paraphe : boucle fermée ; deux traits dessous ; point final absent.</p>
+        </div>
+        <p class="mention-imprimee">Remplace l’indication précédente</p>
+      </div>
+    </div>
+  </div>
+  <div class="colonnes2">
+    <div class="col-gauche">
+      <div class="mission-bloc">
+        <p class="mission-label">À VOUS D’ENQUÊTER</p>
+        <p class="consigne">À quel modèle chaque paraphe correspond-il ? Le nom imprimé est-il cohérent avec ce modèle ?</p>
+        <table class="tab">
+          <tr><th>Bordereau</th><th>Modèle de quel agent ?</th><th>Conforme : oui ou non</th></tr>
+          <tr><td>A</td><td><span class="trait">__________________</span></td><td><span class="trait">__________</span></td></tr>
+          <tr><td>B</td><td><span class="trait">__________________</span></td><td><span class="trait">__________</span></td></tr>
+          <tr><td>C</td><td><span class="trait">__________________</span></td><td><span class="trait">__________</span></td></tr>
+        </table>
+        <p class="consigne">Quel bordereau présente une incohérence ?</p>
+        <p class="champ">Bordereau : <span class="trait">__________________</span></p>
+        <p class="consigne">Quel est son objet ?</p>
+        <p class="champ-zone"><span class="trait">________________________________________</span></p>
+      </div>
+    </div>
+    <div class="col-droite">
+      <div class="conservation">
+        <p class="mission-label">À CONSERVER</p>
+        <p class="consigne">Notez le bordereau concerné, son objet et les deux noms qui ne concordent pas.</p>
+      </div>
+      <div class="conclusion-bloc">
+        <hr class="conclusion-filet">
+        <p class="mission-label">APRÈS COMPARAISON</p>
+        <p class="consigne">Vous replacez les trois bordereaux côte à côte.</p>
+        <p class="consigne">Celui qui concerne la date de naissance porte la mention : “Remplace l’indication précédente”.</p>
+        <p class="consigne conclusion-phrase">Mais cette indication précédente n’est pas jointe au bordereau.</p>
       </div>
     </div>
   </div>

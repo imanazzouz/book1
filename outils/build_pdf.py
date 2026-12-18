@@ -1437,4 +1437,198 @@ print(f'ÉNIGME 10 : document A à {tbl_top + 6*row_h:.1f} mm · document B à {
 assert y5 <= 238.5, y5
 c.showPage()
 
+# ================= PAGE 16 : DOSSIER 02 — ÉNIGME 11 (verso) =================
+xv = 12.0
+
+def paraphe(x, ytop, signe, traits, point):
+    """Paraphe vectoriel : signe central, traits dessous, point final."""
+    c.setStrokeGray(0.25)
+    c.setLineWidth(0.4*MM)
+    cx = x + 3.2
+    if signe == 'boucle':
+        c.ellipse((cx-2.4)*MM, Y(ytop+5.9), (cx+2.4)*MM, Y(ytop+2.5), stroke=1, fill=0)
+    else:
+        c.line(x*MM, Y(ytop+3.0), cx*MM, Y(ytop+6.0))
+        c.line(cx*MM, Y(ytop+6.0), (x+6.4)*MM, Y(ytop+3.0))
+    c.setLineWidth(0.3*MM)
+    for yy in ([7.2] if traits == 1 else [6.9, 8.1]):
+        c.line((x+1.2)*MM, Y(ytop+yy), (x+5.2)*MM, Y(ytop+yy))
+    if point:
+        c.setFillColorRGB(0.1, 0.1, 0.1)
+        c.circle((x+8.0)*MM, Y(ytop+4.2), 0.6*MM, stroke=0, fill=1)
+        c.setFillColorRGB(0, 0, 0)
+
+MODELES = [
+    ('MODÈLE 1', 'Agnès Borel', 'boucle fermée', 'un', 'présent', ('boucle', 1, True)),
+    ('MODÈLE 2', 'Victor Lenoir', 'boucle fermée', 'deux', 'absent', ('boucle', 2, False)),
+    ('MODÈLE 3', 'Salomé Rivet', 'angle ouvert', 'deux', 'présent', ('angle', 2, True)),
+]
+BORDEREAUX = [
+    ('A', 'Consultation des pièces complémentaires', 'Agnès Borel', ('boucle', 1, True)),
+    ('B', 'Transmission du relevé d’adresses', 'Victor Lenoir', ('boucle', 2, False)),
+    ('C', 'Rectification de la date de naissance', 'Salomé Rivet', ('boucle', 2, False)),
+]
+LEGEND = {
+    ('boucle', 1, True): "Paraphe : boucle fermée ; un trait dessous ; point final présent.",
+    ('boucle', 2, False): "Paraphe : boucle fermée ; deux traits dessous ; point final absent.",
+    ('angle', 2, True): "Paraphe : angle ouvert ; deux traits dessous ; point final présent.",
+}
+
+ytop = entete(xv, 'LES SIGNATURES TÉMOINS', '11', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
+LH2 = 13.0
+
+# --- zone A : [récit | document A] ---
+ZA_L, ZA_R = 74.0, 72.8
+yl = ytop
+for i, t in enumerate([
+    "Trois bordereaux sont réunis derrière les fiches de Lucie Morel. Chacun porte un nom d’agent et un paraphe de validation.",
+    "Une fiche du service décrit les modèles enregistrés. Pour la première fois, vous pouvez comparer une validation à autre chose qu’une simple mention “vérifié”.",
+]):
+    if i:
+        yl += 0.25
+    yl = para(wrap(t, 12, ZA_L), 'SS3', 12, LH2, 0.0, xv, yl)
+xr2 = xv + ZA_L + 4.0
+doc_top, cy = cadre(xr2, ['DOCUMENT A — CONVENTION', 'DU SERVICE'], ytop, pad=1.0, width=ZA_R)
+for i, t in enumerate([
+    "Les paraphes de validation de ce service comportent trois repères fixes : un signe central, des traits placés dessous et un éventuel point final.",
+    "Pour être conforme, le paraphe doit correspondre aux trois repères du modèle associé au nom imprimé.",
+]):
+    if i:
+        cy += 0.25
+    cy = para(wrap(t, 12, ZA_R - 4.5), 'SS3', 12, LH2, 0.0, xr2+2.25, cy)
+ytop = max(yl, fermer_cadre(xr2, doc_top, cy, pad=1.0, width=ZA_R))
+ytop += 0.2
+
+# --- document B : modèles enregistrés (tableau 3 colonnes + dessins) ---
+doc_top, cy = cadre(xv, 'DOCUMENT B — MODÈLES ENREGISTRÉS', ytop, pad=1.0)
+mb_x0 = xv + 2.25
+MB_COL = 146.3 / 3
+ROW_H = [8.3, 4.75, 9.27, 4.75, 4.75]
+tbl_top = cy
+yy = tbl_top
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+for h in ROW_H + [0]:
+    c.line(mb_x0*MM, Y(yy+0.075), (mb_x0+146.3)*MM, Y(yy+0.075))
+    yy += h
+for k in range(1, 3):
+    xx = mb_x0 + k*MB_COL
+    c.line(xx*MM, Y(tbl_top+0.075), xx*MM, Y(tbl_top + sum(ROW_H) + 0.075))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(mb_x0*MM, Y(tbl_top + ROW_H[0] + 0.125), (mb_x0+146.3)*MM, Y(tbl_top + ROW_H[0] + 0.125))
+for k, (titre, agent, signe_c, traits_c, point_c, dessin) in enumerate(MODELES):
+    xx = mb_x0 + k*MB_COL
+    para([titre], 'SS3-SB', 11, 11, 0.12, xx+1.5, tbl_top+0.6)
+    paraphe(xx + MB_COL - 1.5 - 9.5, tbl_top + 0.25, *dessin)
+    para([f'Agent : {agent}'], 'SS3', 12, 14, 0.0, xx+1.5, tbl_top+ROW_H[0]+0.3)
+    para(wrap(f'Signe central : {signe_c}', 12, MB_COL-3.0), 'SS3', 12, LH2, 0.0, xx+1.5, tbl_top+ROW_H[0]+ROW_H[1]+0.3)
+    para([f'Traits dessous : {traits_c}'], 'SS3', 12, 14, 0.0, xx+1.5, tbl_top+ROW_H[0]+ROW_H[1]+ROW_H[2]+0.3)
+    para([f'Point final : {point_c}'], 'SS3', 12, 14, 0.0, xx+1.5, tbl_top+ROW_H[0]+ROW_H[1]+ROW_H[2]+ROW_H[3]+0.3)
+ytop = fermer_cadre(xv, doc_top, tbl_top + sum(ROW_H), pad=1.0)
+ytop += 0.2
+
+# --- document C : bordereaux du dossier R-214 (3 cadres identiques) ---
+doc_top, cy = cadre(xv, 'DOCUMENT C — BORDEREAUX DU DOSSIER R-214', ytop, pad=1.0)
+BC_W, BC_GAP = 47.1, 2.5
+bc_h = 0.3 + 3.18 + 4.586 + 2*4.586 + 2*4.586 + 3*3.95 + 0.2 + 2*3.95 + 0.3
+for k, (lettre, objet, agent, dessin) in enumerate(BORDEREAUX):
+    bx = xv + 2.25 + k*(BC_W + BC_GAP)
+    c.setStrokeGray(0.55)
+    c.setLineWidth(0.2*MM)
+    c.rect(bx*MM, Y(cy+bc_h), BC_W*MM, bc_h*MM, stroke=1, fill=0)
+    ty = cy + 0.3
+    ty = para([f'BORDEREAU {lettre}'], 'SS3-SB', 11, 9, 0.12, bx+1.2, ty)
+    ty = para(['Dossier : R-214'], 'SS3', 12, 13, 0.0, bx+1.2, ty)
+    ty = para(wrap(f'Objet : {objet}', 12, BC_W-2.4), 'SS3', 12, 13, 0.0, bx+1.2, ty)
+    ty = para(wrap(f'Agent indiqué : {agent}', 12, BC_W-2.4), 'SS3', 12, 13, 0.0, bx+1.2, ty)
+    paraphe(bx + 1.2, ty + 0.4, *dessin)
+    para(wrap(LEGEND[dessin], 11.5, BC_W-2.4-10.7), 'SS3', 11.5, 11.2, 0.0, bx+1.2+10.7, ty + 0.4)
+    if lettre == 'C':
+        para(wrap("Remplace l’indication précédente", 11.5, BC_W-2.4), 'SS3', 11.5, 11.2, 0.0, bx+1.2, cy+bc_h-0.3-2*3.95)
+ytop = fermer_cadre(xv, doc_top, cy + bc_h, pad=1.0)
+ytop += 0.2
+
+# --- zone B : [à vous d’enquêter | à conserver + après comparaison] ---
+ZB_L, ZB_R = 88.0, 58.8
+lx, rx = xv, xv + ZB_L + 4.0
+yl = ytop
+yl = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 10, 0.12, lx, yl)
+yl += 0.2
+yl = para(wrap("À quel modèle chaque paraphe correspond-il ? Le nom imprimé est-il cohérent avec ce modèle ?", 12, ZB_L), 'SS3', 12, LH2, 0.0, lx, yl)
+RESP_COLS = [17.0, 47.0, 24.0]
+RESP_HEAD = ['Bordereau', 'Modèle de quel agent ?', 'Conforme : oui ou non']
+rtbl_top = yl
+HRH = 9.3
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+for off in [0, HRH, HRH+4.8, HRH+9.6, HRH+14.4]:
+    c.line(lx*MM, Y(rtbl_top + off + 0.075), (lx+ZB_L)*MM, Y(rtbl_top + off + 0.075))
+xx = lx
+for w in RESP_COLS[:-1]:
+    xx += w
+    c.line(xx*MM, Y(rtbl_top+0.075), xx*MM, Y(rtbl_top + HRH + 14.4 + 0.075))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(lx*MM, Y(rtbl_top + HRH + 0.125), (lx+ZB_L)*MM, Y(rtbl_top + HRH + 0.125))
+xx = lx
+for w, h in zip(RESP_COLS, RESP_HEAD):
+    para(wrap(h, 12, w-2.4, ttf='ss3-600.ttf'), 'SS3-SB', 12, 13, 0.02, xx+1.2, rtbl_top+0.25)
+    xx += w
+for r, lettre in enumerate(['A', 'B', 'C']):
+    yy = rtbl_top + HRH + r*4.8 + 0.3
+    para([lettre], 'SS3', 12, 14, 0.0, lx+1.2, yy)
+    para(['_'*18], 'SS3', 12, 14, TRAIT, lx+RESP_COLS[0]+1.2, yy)
+    para(['_'*10], 'SS3', 12, 14, TRAIT, lx+RESP_COLS[0]+RESP_COLS[1]+1.2, yy)
+yl = rtbl_top + HRH + 14.4
+yl += 0.2
+yl = para(wrap("Quel bordereau présente une incohérence ?", 12, ZB_L), 'SS3', 12, LH2, 0.0, lx, yl)
+champr([('Bordereau : ', 0.0), ('_'*18, TRAIT)], yl, lx)
+yl += 4.3
+yl = para(wrap("Quel est son objet ?", 12, ZB_L), 'SS3', 12, LH2, 0.0, lx, yl)
+para(['_'*40], 'SS3', 12, 14, TRAIT, lx, yl)
+yl += 4.3
+
+yr = ytop
+yr = para(['À CONSERVER'], 'SS3-SB', 11, 10, 0.12, rx, yr)
+yr += 0.15
+yr = para(wrap("Notez le bordereau concerné, son objet et les deux noms qui ne concordent pas.", 12, ZB_R), 'SS3', 12, LH2, 0.0, rx, yr)
+yr += 0.15
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(rx*MM, Y(yr+0.125), (rx+ZB_R)*MM, Y(yr+0.125))
+yr += 0.25 + 0.25
+yr = para(['APRÈS COMPARAISON'], 'SS3-SB', 11, 10, 0.12, rx, yr)
+yr += 0.15
+for i, t in enumerate([
+    "Vous replacez les trois bordereaux côte à côte.",
+    "Celui qui concerne la date de naissance porte la mention : “Remplace l’indication précédente”.",
+    "Mais cette indication précédente n’est pas jointe au bordereau.",
+]):
+    if i:
+        yr += 0.1
+    yr = para(wrap(t, 12, ZB_R), 'SS3', 12, LH2, 0.0, rx, yr)
+y6 = max(yl, yr)
+
+# contrôle interne (sans afficher les réponses)
+assert len({m[5] for m in MODELES}) == 3
+for b in BORDEREAUX:
+    assert sum(1 for m in MODELES if m[5] == b[3]) == 1
+_concord = [b for b in BORDEREAUX if any(m[1] == b[2] and m[5] == b[3] for m in MODELES)]
+_discord = [b for b in BORDEREAUX if not any(m[1] == b[2] and m[5] == b[3] for m in MODELES)]
+assert len(_concord) == 2 and len(_discord) == 1
+assert 'date de naissance' in _discord[0][1]
+def _coh(signe_c, traits_c, point_c, d):
+    return ((d[0] == 'boucle') == (signe_c == 'boucle fermée') and traits_c == ('un' if d[1] == 1 else 'deux')
+            and point_c == ('présent' if d[2] else 'absent'))
+assert all(_coh(m[2], m[3], m[4], m[5]) for m in MODELES)
+for b in BORDEREAUX:
+    assert LEGEND[b[3]] == "Paraphe : " + ('boucle fermée' if b[3][0] == 'boucle' else 'angle ouvert') + \
+        " ; " + ('un trait' if b[3][1] == 1 else 'deux traits') + " dessous ; point final " + \
+        ('présent' if b[3][2] else 'absent') + "."
+
+print(f'ÉNIGME 11 : document C à {cy + bc_h:.1f} mm · fin du contenu à {y6:.1f} mm (limite 239 mm)')
+assert y6 <= 238.5, y6
+c.showPage()
+
 c.save()
