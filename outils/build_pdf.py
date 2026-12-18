@@ -938,21 +938,21 @@ def vignette(x, y, w=13.0, h=12.0):
 xv = 12.0
 ytop = entete(xv, 'DEUX FICHES POUR UN VISAGE', '07', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
 
-ytop = para(wrap("La porte IV s’ouvre sur des rangées de dossiers individuels. Sur une table, une chemise porte la référence A-184. Vous l’ouvrez : le journal des accès y accompagne deux fiches de population.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
-ytop += 0.9
-ytop = para(wrap("Le même visage apparaît sur les deux. Le nom aussi. Vous commencez par y voir deux mises à jour ordinaires.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
-ytop += 1.0
+ytop = para(wrap("La porte IV s’ouvre sur des rangées de dossiers individuels. Sur une table, une chemise porte la référence A-184. Vous l’ouvrez : le journal des accès y accompagne deux fiches de population.", 12), 'SS3', 12, 14.5, 0.0, xv, ytop)
+ytop += 0.6
+ytop = para(wrap("Le même visage apparaît sur les deux. Le nom aussi. Vous commencez par y voir deux mises à jour ordinaires.", 12), 'SS3', 12, 14.5, 0.0, xv, ytop)
+ytop += 0.8
 
 # --- DOCUMENT A : règle du service ---
 in_x = xv + 2.25
 doc_top, cy = cadre(xv, 'DOCUMENT A — RÈGLE DU SERVICE', ytop, pad=1.4)
-cy = para(wrap("Pour un même numéro permanent, l’adresse et la profession peuvent changer lors d’une mise à jour.", 12, 146.3), 'SS3', 12, 16, 0.0, in_x, cy)
+cy = para(wrap("Pour un même numéro permanent, l’adresse et la profession peuvent changer lors d’une mise à jour.", 12, 146.3), 'SS3', 12, 14.5, 0.0, in_x, cy)
 cy += 0.4
-cy = para(wrap("La date de naissance, elle, doit rester identique.", 12, 146.3), 'SS3', 12, 16, 0.0, in_x, cy)
+cy = para(wrap("La date de naissance, elle, doit rester identique.", 12, 146.3), 'SS3', 12, 14.5, 0.0, in_x, cy)
 ytop = fermer_cadre(xv, doc_top, cy, pad=1.4)
 
 # --- DOCUMENT B : les deux fiches ---
-ytop += 0.8
+ytop += 0.6
 doc_top, cy = cadre(xv, 'DOCUMENT B — LES DEUX FICHES', ytop)
 fy0 = cy
 FW, FGUT, FH = 71.5, 3.3, 47.0
@@ -980,7 +980,7 @@ for k, (lbl, lignes) in enumerate(FICHES):
 ytop = fermer_cadre(xv, doc_top, fy0+FH, pad=1.1)
 
 # --- à vous d’enquêter : question + zones de réponse ---
-ytop += 1.0
+ytop += 0.8
 ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
 ytop += 0.3
 ytop = para(['Les deux fiches présentent plusieurs différences.'], 'SS3', 12, 16, 0.0, xv, ytop)
@@ -992,22 +992,22 @@ for lab in ['Rubrique en contradiction :', 'Valeur sur la fiche A :', 'Valeur su
     ytop += 0.05
 
 # --- à conserver ---
-ytop += 0.8
+ytop += 0.6
 ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
 ytop += 0.3
 ytop = para(wrap("Notez le numéro permanent du dossier et cette contradiction dans votre carnet d’enquête.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
 
 # --- transition finale ---
-ytop += 0.6
+ytop += 0.5
 c.setStrokeGray(0.4)
 c.setLineWidth(0.25*MM)
 c.line(xv*MM, Y(ytop+0.125), (xv+150.8)*MM, Y(ytop+0.125))
 ytop += 0.25 + 0.5
 ytop = para(['CONCLUSION NARRATIVE'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
 ytop += 0.25
-ytop = para(['Vous laissez les deux fiches ouvertes côte à côte.'], 'SS3', 12, 14.5, 0.0, xv, ytop)
+ytop = para(wrap("Vous laissez les deux fiches ouvertes côte à côte : deux données censées rester identiques ne concordent pas.", 12, 150.8), 'SS3', 12, 13.5, 0.0, xv, ytop)
 ytop += 0.3
-ytop = para(['Aucune ne porte la mention “annulée”.'], 'SS3', 12, 14.5, 0.0, xv, ytop)
+ytop = para(['Rien, à ce stade, ne permet de choisir laquelle croire.'], 'SS3', 12, 13.5, 0.0, xv, ytop)
 print(f'ÉNIGME 07 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
@@ -1117,8 +1117,7 @@ y3 = para(['APRÈS LE CLASSEMENT'], 'SS3-SB', 11, 13, 0.12, xr, y3)
 y3 += 0.25
 for i, t in enumerate([
     "Vous repérez la case prévue pour Lucie Morel. À l’intérieur, une enveloppe porte le numéro R-214.",
-    "Les pièces complémentaires sont donc toujours là.",
-    "La carte qui permettait de les retrouver, elle, était sur la tablette.",
+    "L’enveloppe R-214 est toujours dans la case prévue. La carte qui permet de la retrouver, elle, était sur la tablette. Vous ne savez pas depuis quand.",
 ]):
     if i:
         y3 += 0.35
@@ -1237,9 +1236,9 @@ y4 += 0.25 + 0.5
 y4 = para(['APRÈS VÉRIFICATION'], 'SS3-SB', 11, 13, 0.12, xv, y4)
 y4 += 0.2
 for i, t in enumerate([
-    "Vous avez contrôlé les quatre lignes. Un tampon au bas du relevé porte pourtant la mention : “Adresses vérifiées”.",
-    "Le tampon est bien là.",
-    "L’écart aussi.",
+    "Un tampon au bas du relevé porte pourtant la mention : “Adresses vérifiées”.",
+    "Le contrôle est annoncé.",
+    "Le plan ne le confirme pas.",
 ]):
     if i:
         y4 += 0.3
@@ -1337,13 +1336,12 @@ for k, (lbl, lignes) in enumerate(CARTES_P):
         ty = para([ln], 'SS3', 12, 13.5, 0.0, cx+1.5, ty)
 cy = cy + 2*CARDH + 1.0
 cy += 0.3
-# emplacement vide (sans lettre, sans nom) + mention imprimée
+# emplacement vide (sans lettre, sans nom) — pas de mention « Ensemble contrôlé »
 esp_w, esp_h = 35.5, 5.5
 c.setStrokeGray(0.55)
 c.setLineWidth(0.2*MM)
 c.rect((xr+2.25)*MM, Y(cy+esp_h), esp_w*MM, esp_h*MM, stroke=1, fill=0)
 stext_cx('Emplacement vide', 'SS3', 11.5, 0.0, xr+2.25+esp_w/2, cy + 3.8)
-stext('Ensemble contrôlé — cinq pièces', 'SS3', 11.5, 0.0, xr+2.25+esp_w+3.0, cy + 3.8)
 cy += esp_h
 ytop = fermer_cadre(xr, doc_top, cy, pad=1.0)
 ytop += 0.25
@@ -1405,9 +1403,7 @@ yr = para(['APRÈS COMPARAISON'], 'SS3-SB', 11, 13, 0.12, rx, yr)
 yr += 0.2
 for i, t in enumerate([
     "Vous pouvez maintenant mettre un nom sur l’emplacement vide.",
-    "Sous les quatre portraits restants, une mention imprimée indique : “Ensemble contrôlé — cinq pièces”.",
-    "Vous recomptez.",
-    "Il en manque toujours une.",
+    "Vous le notez à part, avec le numéro du dossier. Vous ignorez encore ce que cette absence change à l’histoire de Lucie Morel.",
 ]):
     if i:
         yr += 0.25
@@ -1639,7 +1635,7 @@ LH3 = 13.0
 # --- récit (pleine largeur) ---
 for i, t in enumerate([
     "Derrière les bordereaux, un feuillet est resté plié contre le fond de la chemise. Il décrit l’état du dossier avant les rectifications.",
-    "Quatre versions sont conservées. Vous pouvez enfin les comparer à autre chose qu’une correction contestable.",
+    "Quatre versions sont conservées. Vous pouvez enfin les comparer.",
 ]):
     if i:
         ytop += 0.25
@@ -1653,7 +1649,7 @@ for ligne in ['Dossier : R-214', 'Nom : MOREL', 'Prénom : Lucie', 'Date de nais
     cy_data = para([ligne], 'SS3', 12, LH3, 0.0, xq+2.25, cy_data)
 cy_data = para(wrap('Domicile : rue des Tilleuls, côté des numéros pairs', 12, 88.0), 'SS3', 12, LH3, 0.0, xq+2.25, cy_data)
 cy_note = cy
-cy_note = para(wrap("Ce relevé décrit l’état du dossier avant la série de modifications mentionnée ci-dessous. Le numéro exact du domicile doit être vérifié sur le plan du secteur.", 12, 54.3), 'SS3', 12, LH3, 0.0, xq+2.25+92.0, cy_note)
+cy_note = para(wrap("Ce relevé décrit l’état antérieur aux modifications mentionnées ci-dessous.", 12, 54.3), 'SS3', 12, LH3, 0.0, xq+2.25+92.0, cy_note)
 ytop = fermer_cadre(xq, doc_top, max(cy_data, cy_note), pad=1.0)
 ytop += 0.15
 
@@ -1697,12 +1693,12 @@ ytop = fermer_cadre(xq, doc_top, vb_top + 5*rowh, pad=1.0)
 ytop += 0.15
 
 # --- zone 5 : [à vous d’enquêter | document C — cadre] ---
-Z5_L, Z5_R = 83.0, 63.8
+Z5_L, Z5_R = 105.0, 41.8
 lx, rx = xq, xq + Z5_L + 4.0
 yl = ytop
 yl = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 11, 0.12, lx, yl)
 yl += 0.15
-yl = para(wrap("Quelle version respecte toutes les indications du relevé initial et du plan de l’énigme 09 ?", 12, Z5_L), 'SS3', 12, LH3, 0.0, lx, yl)
+yl = para(wrap("Quelle version respecte toutes les indications du relevé initial ? Vous pouvez consulter le plan de l’énigme 09 pour vérifier l’existence des adresses.", 12, Z5_L), 'SS3', 12, LH3, 0.0, lx, yl)
 yl += 0.15
 champr([('Version : ', 0.0), ('_'*10, TRAIT)], yl, lx)
 yl += 4.6
@@ -1714,28 +1710,31 @@ yl += 4.6
 para(['_'*40], 'SS3', 12, 13, TRAIT, lx, yl)
 yl += 4.6
 
-doc_top, cy = cadre(rx, ['DOCUMENT C — TRACE DES', 'MODIFICATIONS'], ytop, pad=1.0, width=Z5_R)
-TR_COLS = [34.0, 25.3]
+doc_top, cy = cadre(rx, ['DOCUMENT C —', 'TRACE DES', 'MODIFICATIONS'], ytop, pad=1.0, width=Z5_R)
+TR_COLS = [19.0, 18.3]
 TR_HEAD = ['Ordre d’exécution', 'Dossier']
 TR_ROWS = [('001', 'R-214'), ('002', 'R-162'), ('003', 'R-275')]
 tr_top = cy
+hh = 9.6
+rowh2 = 4.75
+tr_total = hh + 3*rowh2
 c.setStrokeGray(0.6)
 c.setLineWidth(0.15*MM)
-for r in range(4):
-    c.line(rx*MM, Y(tr_top + r*rowh + 0.075), (rx+Z5_R)*MM, Y(tr_top + r*rowh + 0.075))
-c.line((rx+TR_COLS[0])*MM, Y(tr_top+0.075), (rx+TR_COLS[0])*MM, Y(tr_top + 4*rowh + 0.075))
+for yy in [0.0, hh, hh+rowh2, hh+2*rowh2, hh+3*rowh2]:
+    c.line(rx*MM, Y(tr_top + yy + 0.075), (rx+Z5_R)*MM, Y(tr_top + yy + 0.075))
+c.line((rx+TR_COLS[0])*MM, Y(tr_top+0.075), (rx+TR_COLS[0])*MM, Y(tr_top + tr_total + 0.075))
 c.setStrokeGray(0.4)
 c.setLineWidth(0.25*MM)
-c.line(rx*MM, Y(tr_top + rowh + 0.125), (rx+Z5_R)*MM, Y(tr_top + rowh + 0.125))
+c.line(rx*MM, Y(tr_top + hh + 0.125), (rx+Z5_R)*MM, Y(tr_top + hh + 0.125))
 xx = rx
 for w, h in zip(TR_COLS, TR_HEAD):
-    para([h], 'SS3-SB', 12, 13, 0.02, xx+1.2, tr_top+0.25)
+    para(wrap(h, 12, w-2.4, ttf='ss3-600.ttf'), 'SS3-SB', 12, 13, 0.02, xx+1.2, tr_top+0.25)
     xx += w
 for r, (ordre, dossier) in enumerate(TR_ROWS):
-    yy = tr_top + (r+1)*rowh + 0.25
+    yy = tr_top + hh + r*rowh2 + 0.25
     para([ordre], 'SS3', 12, 13, 0.0, rx+1.2, yy)
     para([dossier], 'SS3', 12, 13, 0.0, rx+TR_COLS[0]+1.2, yy)
-yr = fermer_cadre(rx, doc_top, tr_top + 4*rowh, pad=1.0, width=Z5_R)
+yr = fermer_cadre(rx, doc_top, tr_top + tr_total, pad=1.0, width=Z5_R)
 ytop = max(yl, yr)
 ytop += 0.15
 
@@ -1758,6 +1757,8 @@ yr = ytop
 yr = para(['À CONSERVER'], 'SS3-SB', 11, 11, 0.12, rx, yr)
 yr += 0.15
 yr = para(wrap("Notez la version retenue, l’identité correspondante et la consigne de substitution dans votre carnet.", 12, Z6_R), 'SS3', 12, LH3, 0.0, rx, yr)
+yr += 0.2
+yr = para(wrap("Gardez également la note concernant le portrait absent : cette piste reste ouverte.", 12, Z6_R), 'SS3', 12, LH3, 0.0, rx, yr)
 ytop = max(yl, yr)
 ytop += 0.15
 
@@ -1772,7 +1773,7 @@ _revelation = [
     "Au dos du feuillet, un double d’expédition mentionne un pli : “Enveloppe grise — invitation à consulter les archives”.",
     "Dans la case “Expéditrice”, un nom :",
     "Lucie Morel.",
-    "Celle dont vous cherchez l’identité d’origine vous avait demandé de venir.",
+    "Celle dont vous cherchez à reconstituer le dossier vous avait demandé de venir.",
     "Son dossier était le premier sur la liste.",
 ]
 for i, t in enumerate(_revelation):
