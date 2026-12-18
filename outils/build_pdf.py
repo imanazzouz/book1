@@ -1134,4 +1134,132 @@ print(f'ÉNIGME 08 : colonne 1 à {y1:.1f} mm · colonne 2 à {y2:.1f} mm · fin
 assert y3 <= 238.5, y3
 c.showPage()
 
+# ================= PAGE 14 : DOSSIER 02 — ÉNIGME 09 (verso) =================
+xv = 12.0
+ytop = entete(xv, 'L’ADRESSE IMPOSSIBLE', '09', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
+COLW = 73.4
+c1x, c2x = xv, xv + COLW + 4.0
+
+# --- zone 1 : récit (colonne 1) | document A (colonne 2) ---
+y1 = ytop
+for i, t in enumerate([
+    "Dans l’enveloppe R-214, quatre adresses ont été recopiées sur un relevé. Aucun nom ne figure à côté. Une mention les rattache pourtant au dossier de Lucie Morel.",
+    "Un plan de contrôle accompagne la feuille. Avant de chercher ce qui relie ces lieux à Lucie, vous pouvez vérifier s’ils existent.",
+]):
+    if i:
+        y1 += 0.4
+    y1 = para(wrap(t, 12, COLW), 'SS3', 12, 14, 0.0, c1x, y1)
+
+ADRESSES = ['A — 8, rue des Tilleuls', 'B — 21, rue des Tilleuls',
+            'C — 12, rue des Horlogers', 'D — 7, passage des Verriers']
+y2 = ytop
+doc_top, cy = cadre(c2x, ['DOCUMENT A — ADRESSES', 'ASSOCIÉES AU DOSSIER R-214'], y2, pad=1.3, width=COLW)
+for a in ADRESSES:
+    cy = para([a], 'SS3', 12, 14, 0.0, c2x+2.25, cy)
+cy += 0.4
+tp_w, tp_h = 42.0, 7.6
+tp_x, tp_y = c2x + 2.25, cy
+c.setStrokeGray(0.3)
+c.setLineWidth(0.4*MM)
+c.rect(tp_x*MM, Y(tp_y+tp_h), tp_w*MM, tp_h*MM, stroke=1, fill=0)
+stext_cx('Adresses vérifiées', 'SS3-SB', 12, 0.0, tp_x+tp_w/2, tp_y + 5.2)
+y2 = fermer_cadre(c2x, doc_top, tp_y+tp_h, pad=1.3, width=COLW)
+yz1 = max(y1, y2)
+
+# --- zone 2 : document B pleine largeur (notice + plan + légende) ---
+yz = yz1 + 0.4
+doc_top, cy = cadre(xv, 'DOCUMENT B — PLAN DE CONTRÔLE DU SECTEUR', yz, pad=1.3)
+cy = para(['Notice :'], 'SS3-SB', 11, 13, 0.12, xv+2.25, cy)
+cy += 0.2
+cy = para(wrap("Ce plan représente l’intégralité des adresses des trois voies au moment de l’établissement du relevé. Chaque rectangle numéroté correspond à une adresse existante. Il n’existe aucune adresse supplémentaire sur ces voies.", 12, 146.3), 'SS3', 12, 14, 0.0, xv+2.25, cy)
+cy += 0.4
+
+BANDS = [
+    ('RUE DES TILLEULS', ['2', '4', '6', '8'], ['15', '17', '19', '21']),
+    ('RUE DES HORLOGERS', ['2', '4', '6', '8', '10'], ['1', '3', '5', '7', '9']),
+    ('PASSAGE DES VERRIERS', ['1', '3'], ['5', '7']),
+]
+plan_x, plan_w = xv + 2.25, 146.3
+for bi, (nom, haut, bas) in enumerate(BANDS):
+    if bi:
+        cy += 1.8
+    line_y = cy + 5.4
+    nw = width_pt(nom, 11.5, 'ss3-600.ttf') * MMp
+    stext(nom, 'SS3-SB', 11.5, 0.02, plan_x, line_y + 1.55)
+    lx0, lx1 = plan_x + nw + 2.5, plan_x + plan_w
+    c.setStrokeGray(0.3)
+    c.setLineWidth(0.45*MM)
+    c.line(lx0*MM, Y(line_y), lx1*MM, Y(line_y))
+    span = lx1 - lx0
+    for nums, sens in ((haut, -1), (bas, 1)):
+        n = len(nums)
+        for k, num in enumerate(nums):
+            cxm = lx0 + span*(k+0.5)/n
+            ry = line_y + sens*0.4 - (5.0 if sens < 0 else 0.0)
+            c.setStrokeGray(0.4)
+            c.setLineWidth(0.2*MM)
+            c.rect((cxm-6.5)*MM, Y(ry+5.0), 13.0*MM, 5.0*MM, stroke=1, fill=0)
+            stext_cx(num, 'SS3', 11.5, 0.0, cxm, ry + 3.55)
+    cy = line_y + 5.4
+cy += 0.4
+cy = para(['Rectangle numéroté : adresse existante.'], 'SS3', 11.5, 13.5, 0.0, xv+2.25, cy)
+yz2 = fermer_cadre(xv, doc_top, cy, pad=1.3)
+
+# --- zone 3 : question (large) | à conserver (étroit) ---
+QW, CONSW = 105.0, 41.8
+qx, consx = xv, xv + QW + 4.0
+yq = yz2 + 0.4
+yq = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, qx, yq)
+yq += 0.2
+yq = para(wrap('Une seule adresse du relevé ne correspond à aucune adresse du plan.', 12, QW), 'SS3', 12, 14, 0.0, qx, yq)
+yq = para(['Laquelle ?'], 'SS3-SB', 12, 14, 0.0, qx, yq)
+champr([('Lettre : ', 0.0), ('______', TRAIT)], yq, qx)
+yq += 4.94
+yq = para(['Adresse :'], 'SS3', 12, 14, 0.0, qx, yq)
+yq = para(['_'*40], 'SS3', 12, 14, TRAIT, qx, yq)
+yq += 0.2
+yq = para(wrap('Quel élément du plan permet de l’exclure ?', 12, QW, ttf='ss3-600.ttf'), 'SS3-SB', 12, 14, 0.0, qx, yq)
+yq = para(['_'*40], 'SS3', 12, 14, TRAIT, qx, yq)
+yq = para(['_'*40], 'SS3', 12, 14, TRAIT, qx, yq)
+
+yc = yz2 + 0.4
+yc = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, consx, yc)
+yc += 0.2
+yc = para(wrap("Notez l’adresse exclue et votre justification dans le carnet d’enquête.", 12, CONSW), 'SS3', 12, 14, 0.0, consx, yc)
+yz3 = max(yq, yc)
+
+# --- zone 4 : transition narrative pleine largeur ---
+y4 = yz3 + 0.5
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xv*MM, Y(y4+0.125), (xv+150.8)*MM, Y(y4+0.125))
+y4 += 0.25 + 0.5
+y4 = para(['APRÈS VÉRIFICATION'], 'SS3-SB', 11, 13, 0.12, xv, y4)
+y4 += 0.2
+for i, t in enumerate([
+    "Vous avez contrôlé les quatre lignes. Un tampon au bas du relevé porte pourtant la mention : “Adresses vérifiées”.",
+    "Le tampon est bien là.",
+    "L’écart aussi.",
+]):
+    if i:
+        y4 += 0.3
+    y4 = para(wrap(t, 12, 150.8), 'SS3', 12, 14, 0.0, xv, y4)
+
+# contrôle interne (sans afficher la réponse)
+assert sum(len(h)+len(b) for _, h, b in BANDS) == 22
+for nom, haut, bas in BANDS:
+    assert len(set(haut) & set(bas)) == 0 and len(set(haut)) == len(haut) and len(set(bas)) == len(bas)
+_exist, _abs = 0, 0
+for a in ADRESSES:
+    num = int(a.split('— ')[1].split(',')[0])
+    voie = a.split(', ')[1].upper()
+    ok = any(voie in nom and str(num) in set(haut) | set(bas) for nom, haut, bas in BANDS)
+    _exist += 1 if ok else 0
+    _abs += 0 if ok else 1
+assert _exist == 3 and _abs == 1
+
+print(f'ÉNIGME 09 : zone 1 à {yz1:.1f} mm · document B à {yz2:.1f} mm · zone 3 à {yz3:.1f} mm · fin du contenu à {y4:.1f} mm (limite 239 mm)')
+assert y4 <= 238.5, y4
+c.showPage()
+
 c.save()
