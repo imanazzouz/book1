@@ -816,6 +816,79 @@ body {
   line-height: 13.5pt;
 }
 
+/* --- énigme 10 : le portrait absent (page 15) --- */
+.page-enigme10 .para-recit {
+  margin: 0 0 0.5mm;
+}
+.page-enigme10 .doc {
+  margin-top: 0.8mm;
+  padding: 1mm 2.25mm;
+}
+.page-enigme10 .tab th,
+.page-enigme10 .tab td {
+  padding: 0.5mm 2mm;
+  line-height: 14pt;
+}
+.page-enigme10 .cartes-portraits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3mm;
+  margin: 1mm 0 0;
+}
+.page-enigme10 .carte-portrait {
+  margin: 0;
+  padding: 0.8mm 1.5mm;
+  border: 0.2mm solid #666666;
+}
+.page-enigme10 .carte-portrait p {
+  margin: 0;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 13.5pt;
+}
+.page-enigme10 .carte-portrait .fiche-titre {
+  margin: 0 0 0.2mm;
+}
+.page-enigme10 .emplacement-vide {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  margin: 1mm 0 0;
+}
+.page-enigme10 .vide-boite {
+  margin: 0;
+  padding: 1mm 2mm;
+  border: 0.2mm solid #666666;
+  font-size: 11.5pt;
+  font-weight: 400;
+  line-height: 13.5pt;
+}
+.page-enigme10 .mention-imprimee {
+  margin: 0;
+  font-size: 11.5pt;
+  font-weight: 400;
+  line-height: 13.5pt;
+}
+.page-enigme10 .colonnes2 {
+  display: flex;
+  gap: 4mm;
+  align-items: flex-start;
+}
+.page-enigme10 .colonnes2 > .col-gauche {
+  flex: 0 0 102mm;
+  min-width: 0;
+}
+.page-enigme10 .colonnes2 > .col-droite {
+  flex: 1;
+  min-width: 0;
+}
+.page-enigme10 .regle-bloc {
+  margin: 0 0 0.6mm;
+}
+.page-enigme10 .mission-bloc {
+  margin-top: 0.6mm;
+}
+
 </style>
 </head>
 <body>
@@ -1608,6 +1681,101 @@ body {
     <p class="consigne">Vous avez contrôlé les quatre lignes. Un tampon au bas du relevé porte pourtant la mention : “Adresses vérifiées”.</p>
     <p class="consigne">Le tampon est bien là.</p>
     <p class="consigne conclusion-phrase">L’écart aussi.</p>
+  </div>
+</div>
+
+<div class="page page--recto page-enigme page-enigme10">
+  <div class="page-header">
+    <p class="repere-dossier">DOSSIER 02 — LA SALLE DES IDENTITÉS</p>
+    <p class="mention-enigme">ÉNIGME 10</p>
+    <h1 class="titre-puzzle">LE PORTRAIT ABSENT</h1>
+    <hr class="filet-page">
+  </div>
+  <p class="para-recit">Au fond de l’enveloppe, une liste de signalements accompagne une planche de portraits. Vous reconnaissez plusieurs noms du meuble de classement.</p>
+  <p class="para-recit">Cinq personnes sont répertoriées. Quatre images seulement sont encore fixées sur le support. À côté des autres, un emplacement conserve les traces de deux coins adhésifs.</p>
+  <div class="doc">
+    <p class="doc-titre">DOCUMENT A — LISTE DES SIGNALEMENTS</p>
+    <hr class="doc-filet">
+    <table class="tab">
+      <tr><th>Personne / N° permanent</th><th>Lunettes</th><th>Au cou</th><th>Raie des cheveux</th></tr>
+      <tr><td>MOREAU Nadia — R-162</td><td>Rondes</td><td>Col à revers</td><td>À gauche sur l’image</td></tr>
+      <tr><td>MOREAU Nadir — R-196</td><td>Aucune</td><td>Foulard</td><td>À droite sur l’image</td></tr>
+      <tr><td>MOREL Adrien — R-137</td><td>Rondes</td><td>Foulard</td><td>À gauche sur l’image</td></tr>
+      <tr><td>MOREL Lucien — R-275</td><td>Rectangulaires</td><td>Col à revers</td><td>À droite sur l’image</td></tr>
+      <tr><td>MORAND Élise — R-308</td><td>Aucune</td><td>Col à revers</td><td>À droite sur l’image</td></tr>
+    </table>
+  </div>
+  <div class="doc">
+    <p class="doc-titre">DOCUMENT B — PORTRAITS DE CONTRÔLE</p>
+    <hr class="doc-filet">
+    <div class="cartes-portraits">
+      <div class="carte-portrait">
+        <p class="fiche-titre">CARTE A</p>
+        <p>Lunettes rondes</p>
+        <p>Foulard</p>
+        <p>Raie à gauche sur l’image</p>
+      </div>
+      <div class="carte-portrait">
+        <p class="fiche-titre">CARTE B</p>
+        <p>Lunettes rectangulaires</p>
+        <p>Col à revers</p>
+        <p>Raie à droite sur l’image</p>
+      </div>
+      <div class="carte-portrait">
+        <p class="fiche-titre">CARTE C</p>
+        <p>Sans lunettes</p>
+        <p>Foulard</p>
+        <p>Raie à droite sur l’image</p>
+      </div>
+      <div class="carte-portrait">
+        <p class="fiche-titre">CARTE D</p>
+        <p>Lunettes rondes</p>
+        <p>Col à revers</p>
+        <p>Raie à gauche sur l’image</p>
+      </div>
+    </div>
+    <div class="emplacement-vide">
+      <p class="vide-boite">Emplacement vide</p>
+      <p class="mention-imprimee">Ensemble contrôlé — cinq pièces</p>
+    </div>
+  </div>
+  <div class="colonnes2">
+    <div class="col-gauche">
+      <div class="regle-bloc">
+        <p class="mission-label">RÈGLE DE CONTRÔLE</p>
+        <p class="consigne">Un portrait correspond à une personne uniquement si les trois caractéristiques concordent.</p>
+        <p class="consigne">Chaque portrait ne peut être attribué qu’une seule fois.</p>
+      </div>
+      <div class="mission-bloc">
+        <p class="mission-label">À VOUS D’ENQUÊTER</p>
+        <p class="consigne">Associez chaque personne à son portrait. Écrivez “absent” lorsqu’aucune carte ne correspond.</p>
+        <table class="tab">
+          <tr><th>Personne</th><th>Portrait A, B, C, D ou “absent”</th></tr>
+          <tr><td>Nadia Moreau</td><td><span class="trait">____________________</span></td></tr>
+          <tr><td>Nadir Moreau</td><td><span class="trait">____________________</span></td></tr>
+          <tr><td>Adrien Morel</td><td><span class="trait">____________________</span></td></tr>
+          <tr><td>Lucien Morel</td><td><span class="trait">____________________</span></td></tr>
+          <tr><td>Élise Morand</td><td><span class="trait">____________________</span></td></tr>
+        </table>
+        <p class="question">De qui manque-t-il le portrait ?</p>
+        <p class="champ">Nom : <span class="trait">__________________________________</span></p>
+        <p class="champ">Numéro permanent : <span class="trait">_____________________</span></p>
+      </div>
+    </div>
+    <div class="col-droite">
+      <div class="conservation">
+        <p class="mission-label">À CONSERVER</p>
+        <p class="consigne">Notez le nom et le numéro permanent de cette personne dans votre carnet d’enquête.</p>
+      </div>
+      <div class="conclusion-bloc">
+        <hr class="conclusion-filet">
+        <p class="mission-label">APRÈS COMPARAISON</p>
+        <p class="consigne">Vous pouvez maintenant mettre un nom sur l’emplacement vide.</p>
+        <p class="consigne">Sous les quatre portraits restants, une mention imprimée indique : “Ensemble contrôlé — cinq pièces”.</p>
+        <p class="consigne">Vous recomptez.</p>
+        <p class="consigne conclusion-phrase">Il en manque toujours une.</p>
+      </div>
+    </div>
   </div>
 </div>
 

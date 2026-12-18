@@ -1262,4 +1262,179 @@ print(f'ÉNIGME 09 : zone 1 à {yz1:.1f} mm · document B à {yz2:.1f} mm · zon
 assert y4 <= 238.5, y4
 c.showPage()
 
+# ================= PAGE 15 : DOSSIER 02 — ÉNIGME 10 (recto) =================
+xr = 15.0
+ytop = entete(xr, 'LE PORTRAIT ABSENT', '10', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
+LH = 13.5
+
+# --- récit (pleine largeur) ---
+for i, t in enumerate([
+    "Au fond de l’enveloppe, une liste de signalements accompagne une planche de portraits. Vous reconnaissez plusieurs noms du meuble de classement.",
+    "Cinq personnes sont répertoriées. Quatre images seulement sont encore fixées sur le support. À côté des autres, un emplacement conserve les traces de deux coins adhésifs.",
+]):
+    if i:
+        ytop += 0.25
+    ytop = para(wrap(t, 12, 150.8), 'SS3', 12, LH, 0.0, xr, ytop)
+ytop += 0.25
+
+# --- document A : liste des signalements (tableau 4 colonnes) ---
+doc_top, cy = cadre(xr, 'DOCUMENT A — LISTE DES SIGNALEMENTS', ytop, pad=1.0)
+SIG_COLS = [48.0, 29.0, 23.0, 46.3]
+SIG_HEAD = ['Personne / N° permanent', 'Lunettes', 'Au cou', 'Raie des cheveux']
+SIG_ROWS = [
+    ('MOREAU Nadia — R-162', 'Rondes', 'Col à revers', 'À gauche sur l’image'),
+    ('MOREAU Nadir — R-196', 'Aucune', 'Foulard', 'À droite sur l’image'),
+    ('MOREL Adrien — R-137', 'Rondes', 'Foulard', 'À gauche sur l’image'),
+    ('MOREL Lucien — R-275', 'Rectangulaires', 'Col à revers', 'À droite sur l’image'),
+    ('MORAND Élise — R-308', 'Aucune', 'Col à revers', 'À droite sur l’image'),
+]
+tbl_top = cy
+row_h = 5.0
+sig_x0 = xr + 2.25
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+for r in range(7):
+    c.line(sig_x0*MM, Y(tbl_top + r*row_h + 0.075), (sig_x0+146.3)*MM, Y(tbl_top + r*row_h + 0.075))
+xx = sig_x0
+for w in SIG_COLS[:-1]:
+    xx += w
+    c.line(xx*MM, Y(tbl_top+0.075), xx*MM, Y(tbl_top + 6*row_h + 0.075))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(sig_x0*MM, Y(tbl_top + row_h + 0.125), (sig_x0+146.3)*MM, Y(tbl_top + row_h + 0.125))
+xx = sig_x0
+for w, h in zip(SIG_COLS, SIG_HEAD):
+    para([h], 'SS3-SB', 12, 14, 0.02, xx+1.2, tbl_top+0.25)
+    xx += w
+for r, row in enumerate(SIG_ROWS):
+    xx = sig_x0
+    yy = tbl_top + (r+1)*row_h + 0.25
+    for w, cell in zip(SIG_COLS, row):
+        para([cell], 'SS3', 12, 14, 0.0, xx+1.2, yy)
+        xx += w
+ytop = fermer_cadre(xr, doc_top, tbl_top + 6*row_h, pad=1.0)
+ytop += 0.25
+
+# --- document B : portraits de contrôle (4 cartes + emplacement vide + mention) ---
+doc_top, cy = cadre(xr, 'DOCUMENT B — PORTRAITS DE CONTRÔLE', ytop, pad=1.0)
+CARTES_P = [
+    ('CARTE A', ['Lunettes rondes', 'Foulard', 'Raie à gauche sur l’image']),
+    ('CARTE B', ['Lunettes rectangulaires', 'Col à revers', 'Raie à droite sur l’image']),
+    ('CARTE C', ['Sans lunettes', 'Foulard', 'Raie à droite sur l’image']),
+    ('CARTE D', ['Lunettes rondes', 'Col à revers', 'Raie à gauche sur l’image']),
+]
+CARDW, CARDH, CARDG = 71.65, 19.2, 3.0
+for k, (lbl, lignes) in enumerate(CARTES_P):
+    cx = xr + 2.25 + (k % 2) * (CARDW + CARDG)
+    cyk = cy + (k // 2) * (CARDH + 1.0)
+    c.setStrokeGray(0.55)
+    c.setLineWidth(0.2*MM)
+    c.rect(cx*MM, Y(cyk+CARDH), CARDW*MM, CARDH*MM, stroke=1, fill=0)
+    ty = cyk + 0.6
+    ty = para([lbl], 'SS3-SB', 11, 11, 0.12, cx+1.5, ty)
+    ty += 0.15
+    for ln in lignes:
+        ty = para([ln], 'SS3', 12, 13.5, 0.0, cx+1.5, ty)
+cy = cy + 2*CARDH + 1.0
+cy += 0.3
+# emplacement vide (sans lettre, sans nom) + mention imprimée
+esp_w, esp_h = 35.5, 5.5
+c.setStrokeGray(0.55)
+c.setLineWidth(0.2*MM)
+c.rect((xr+2.25)*MM, Y(cy+esp_h), esp_w*MM, esp_h*MM, stroke=1, fill=0)
+stext_cx('Emplacement vide', 'SS3', 11.5, 0.0, xr+2.25+esp_w/2, cy + 3.8)
+stext('Ensemble contrôlé — cinq pièces', 'SS3', 11.5, 0.0, xr+2.25+esp_w+3.0, cy + 3.8)
+cy += esp_h
+ytop = fermer_cadre(xr, doc_top, cy, pad=1.0)
+ytop += 0.25
+
+# --- zone à deux colonnes : [règle + question] | [à conserver + transition] ---
+LW, RW = 102.0, 44.8
+lx, rx = xr, xr + LW + 4.0
+yl = ytop
+yl = para(['RÈGLE DE CONTRÔLE'], 'SS3-SB', 11, 13, 0.12, lx, yl)
+yl += 0.2
+for t in [
+    "Un portrait correspond à une personne uniquement si les trois caractéristiques concordent.",
+    "Chaque portrait ne peut être attribué qu’une seule fois.",
+]:
+    yl = para(wrap(t, 12, LW), 'SS3', 12, LH, 0.0, lx, yl)
+yl += 0.2
+yl = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, lx, yl)
+yl += 0.2
+yl = para(wrap("Associez chaque personne à son portrait. Écrivez “absent” lorsqu’aucune carte ne correspond.", 12, LW), 'SS3', 12, LH, 0.0, lx, yl)
+
+RESP_COLS = [28.0, 74.0]
+RESP_HEAD = ['Personne', 'Portrait A, B, C, D ou “absent”']
+RESP_ROWS = ['Nadia Moreau', 'Nadir Moreau', 'Adrien Morel', 'Lucien Morel', 'Élise Morand']
+rtbl_top = yl
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+for r in range(7):
+    c.line(lx*MM, Y(rtbl_top + r*row_h + 0.075), (lx+LW)*MM, Y(rtbl_top + r*row_h + 0.075))
+c.line((lx+RESP_COLS[0])*MM, Y(rtbl_top+0.075), (lx+RESP_COLS[0])*MM, Y(rtbl_top + 6*row_h + 0.075))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(lx*MM, Y(rtbl_top + row_h + 0.125), (lx+LW)*MM, Y(rtbl_top + row_h + 0.125))
+xx = lx
+for w, h in zip(RESP_COLS, RESP_HEAD):
+    para([h], 'SS3-SB', 12, 14, 0.02, xx+1.2, rtbl_top+0.25)
+    xx += w
+for r, nom in enumerate(RESP_ROWS):
+    yy = rtbl_top + (r+1)*row_h + 0.25
+    para([nom], 'SS3', 12, 14, 0.0, lx+1.2, yy)
+    para(['_'*20], 'SS3', 12, 14, TRAIT, lx+RESP_COLS[0]+1.2, yy)
+yl = rtbl_top + 6*row_h
+yl += 0.2
+yl = para(wrap("De qui manque-t-il le portrait ?", 12, LW, ttf='ss3-600.ttf'), 'SS3-SB', 12, LH, 0.0, lx, yl)
+champr([('Nom : ', 0.0), ('_'*34, TRAIT)], yl, lx)
+yl += 5.0
+champr([('Numéro permanent : ', 0.0), ('_'*21, TRAIT)], yl, lx)
+yl += 5.0
+
+yr = ytop
+yr = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, rx, yr)
+yr += 0.2
+yr = para(wrap("Notez le nom et le numéro permanent de cette personne dans votre carnet d’enquête.", 12, RW), 'SS3', 12, LH, 0.0, rx, yr)
+yr += 0.2
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(rx*MM, Y(yr+0.125), (rx+RW)*MM, Y(yr+0.125))
+yr += 0.25 + 0.3
+yr = para(['APRÈS COMPARAISON'], 'SS3-SB', 11, 13, 0.12, rx, yr)
+yr += 0.2
+for i, t in enumerate([
+    "Vous pouvez maintenant mettre un nom sur l’emplacement vide.",
+    "Sous les quatre portraits restants, une mention imprimée indique : “Ensemble contrôlé — cinq pièces”.",
+    "Vous recomptez.",
+    "Il en manque toujours une.",
+]):
+    if i:
+        yr += 0.25
+    yr = para(wrap(t, 12, RW), 'SS3', 12, LH, 0.0, rx, yr)
+y5 = max(yl, yr)
+
+# contrôle interne (sans afficher les réponses)
+_CARTES_CTRL = [
+    ('A', 'Rondes', 'Foulard', 'À gauche'), ('B', 'Rectangulaires', 'Col à revers', 'À droite'),
+    ('C', 'Aucune', 'Foulard', 'À droite'), ('D', 'Rondes', 'Col à revers', 'À gauche'),
+]
+_ok, _absent = 0, []
+for s in SIG_ROWS:
+    traits = (s[1], s[2], s[3].replace(' sur l’image', ''))
+    hits = [c[0] for c in _CARTES_CTRL if c[1:] == traits]
+    assert len(hits) <= 1
+    if hits:
+        _ok += 1
+    else:
+        _absent.append(traits)
+assert _ok == 4 and len(_absent) == 1
+u = _absent[0]
+assert any(sum(1 for k in range(3) if c[1+k] == u[k]) == 2 for c in _CARTES_CTRL)
+assert {s[0].split('— ')[1] for s in SIG_ROWS} == {c[2] for c in CARTES if c[2] != 'R-214'}
+
+print(f'ÉNIGME 10 : document A à {tbl_top + 6*row_h:.1f} mm · document B à {cy:.1f} mm · fin du contenu à {y5:.1f} mm (limite 239 mm)')
+assert y5 <= 238.5, y5
+c.showPage()
+
 c.save()
