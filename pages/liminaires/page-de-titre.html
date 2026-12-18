@@ -969,6 +969,69 @@ body {
   margin-top: 0.5mm;
 }
 
+/* --- énigme 12 : l’identité d’origine (page 17) --- */
+.page-enigme12 .para-recit {
+  margin: 0 0 0.5mm;
+}
+.page-enigme12 .zone-paire {
+  display: flex;
+  gap: 4mm;
+  align-items: flex-start;
+}
+.page-enigme12 .zone-paire > .col {
+  flex: 1;
+  min-width: 0;
+}
+.page-enigme12 .zone-paire > .col-large {
+  flex: 0 0 83mm;
+  min-width: 0;
+}
+.page-enigme12 .zone-paire > .col-droite {
+  flex: 1;
+  min-width: 0;
+}
+.page-enigme12 .data-note {
+  display: flex;
+  gap: 4mm;
+  align-items: flex-start;
+}
+.page-enigme12 .data-note > .col-data {
+  flex: 0 0 88mm;
+  min-width: 0;
+}
+.page-enigme12 .data-note > .col-note {
+  flex: 1;
+  min-width: 0;
+}
+.page-enigme12 .para-doc {
+  margin: 0 0 0.2mm;
+}
+.page-enigme12 .tab td {
+  line-height: 13pt;
+}
+.page-enigme12 .mission-bloc {
+  margin-top: 0.5mm;
+}
+.page-enigme12 .revelation {
+  margin: 1.2mm 0 0;
+}
+.page-enigme12 .revelation-filet {
+  height: 0;
+  margin: 0 0 1.2mm;
+  border: 0;
+  border-top: 0.25mm solid #666666;
+}
+.page-enigme12 .revelation-titre {
+  margin: 0 0 0.4mm;
+  font-size: 11pt;
+  font-weight: 600;
+  line-height: 13pt;
+  letter-spacing: 0.12em;
+}
+.page-enigme12 .revelation p {
+  margin: 0 0 0.2mm;
+}
+
 </style>
 </head>
 <body>
@@ -1962,6 +2025,95 @@ body {
         <p class="consigne conclusion-phrase">Mais cette indication précédente n’est pas jointe au bordereau.</p>
       </div>
     </div>
+  </div>
+</div>
+
+<div class="page page--recto page-enigme page-enigme12">
+  <div class="page-header">
+    <p class="repere-dossier">DOSSIER 02 — LA SALLE DES IDENTITÉS</p>
+    <p class="mention-enigme">ÉNIGME 12</p>
+    <h1 class="titre-puzzle">L’IDENTITÉ D’ORIGINE</h1>
+    <hr class="filet-page">
+  </div>
+  <p class="para-recit">Derrière les bordereaux, un feuillet est resté plié contre le fond de la chemise. Il décrit l’état du dossier avant les rectifications.</p>
+  <p class="para-recit">Quatre versions sont conservées. Vous pouvez enfin les comparer à autre chose qu’une correction contestable.</p>
+  <div class="doc">
+    <p class="doc-titre">DOCUMENT A — RELEVÉ INITIAL</p>
+    <hr class="doc-filet">
+    <div class="data-note">
+      <div class="col-data">
+        <p class="para-doc">Dossier : R-214</p>
+        <p class="para-doc">Nom : MOREL</p>
+        <p class="para-doc">Prénom : Lucie</p>
+        <p class="para-doc">Date de naissance : 14 mars 1987</p>
+        <p class="para-doc">Domicile : rue des Tilleuls, côté des numéros pairs</p>
+      </div>
+      <div class="col-note">
+        <p class="para-doc">Ce relevé décrit l’état du dossier avant la série de modifications mentionnée ci-dessous. Le numéro exact du domicile doit être vérifié sur le plan du secteur.</p>
+      </div>
+    </div>
+  </div>
+  <div class="doc">
+    <p class="doc-titre">DOCUMENT B — VERSIONS CONSERVÉES</p>
+    <hr class="doc-filet">
+    <p class="para-doc">Toutes les versions portent : R-214 — Lucie MOREL</p>
+    <table class="tab">
+      <tr><th>Version</th><th>Date de naissance</th><th>Adresse</th></tr>
+      <tr><td>A</td><td>14 mars 1987</td><td>21, rue des Tilleuls</td></tr>
+      <tr><td>B</td><td>14 mars 1997</td><td>8, rue des Tilleuls</td></tr>
+      <tr><td>C</td><td>14 mars 1987</td><td>12, rue des Horlogers</td></tr>
+      <tr><td>D</td><td>14 mars 1987</td><td>8, rue des Tilleuls</td></tr>
+    </table>
+  </div>
+  <div class="zone-paire">
+    <div class="col-large">
+      <div class="mission-bloc">
+        <p class="mission-label">À VOUS D’ENQUÊTER</p>
+        <p class="consigne">Quelle version respecte toutes les indications du relevé initial et du plan de l’énigme 09 ?</p>
+        <p class="champ">Version : <span class="trait">__________</span></p>
+        <p class="consigne">Pour justifier votre choix, indiquez ce qui exclut chacune des trois autres versions :</p>
+        <p class="champ-zone"><span class="trait">________________________________________</span></p>
+        <p class="champ-zone"><span class="trait">________________________________________</span></p>
+      </div>
+    </div>
+    <div class="col-droite">
+      <div class="doc">
+        <p class="doc-titre">DOCUMENT C — TRACE DES MODIFICATIONS</p>
+        <hr class="doc-filet">
+        <table class="tab">
+          <tr><th>Ordre d’exécution</th><th>Dossier</th></tr>
+          <tr><td>001</td><td>R-214</td></tr>
+          <tr><td>002</td><td>R-162</td></tr>
+          <tr><td>003</td><td>R-275</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="zone-paire">
+    <div class="col-large">
+      <div class="mission-bloc">
+        <p class="mission-label">Consigne jointe :</p>
+        <p class="consigne">Substituer les nouvelles données aux anciennes. Retirer les états précédents du classement courant avant le prochain inventaire.</p>
+        <p class="consigne">Quel dossier a été modifié en premier dans cette série ?</p>
+        <p class="champ">Numéro : <span class="trait">__________</span></p>
+        <p class="champ">Nom de la personne : <span class="trait">______________________</span></p>
+      </div>
+    </div>
+    <div class="col-droite">
+      <div class="conservation">
+        <p class="mission-label">À CONSERVER</p>
+        <p class="consigne">Notez la version retenue, l’identité correspondante et la consigne de substitution dans votre carnet.</p>
+      </div>
+    </div>
+  </div>
+  <div class="revelation">
+    <hr class="revelation-filet">
+    <p class="revelation-titre">LE DOUBLE D’EXPÉDITION</p>
+    <p class="para-recit">Au dos du feuillet, un double d’expédition mentionne un pli : “Enveloppe grise — invitation à consulter les archives”.</p>
+    <p class="para-recit">Dans la case “Expéditrice”, un nom :</p>
+    <p class="para-recit">Lucie Morel.</p>
+    <p class="para-recit">Celle dont vous cherchez l’identité d’origine vous avait demandé de venir.</p>
+    <p class="para-recit">Son dossier était le premier sur la liste.</p>
   </div>
 </div>
 

@@ -1631,4 +1631,194 @@ print(f'ÉNIGME 11 : document C à {cy + bc_h:.1f} mm · fin du contenu à {y6:.
 assert y6 <= 238.5, y6
 c.showPage()
 
+# ================= PAGE 17 : DOSSIER 02 — ÉNIGME 12 (recto) =================
+xq = 15.0
+ytop = entete(xq, 'L’IDENTITÉ D’ORIGINE', '12', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
+LH3 = 13.0
+
+# --- récit (pleine largeur) ---
+for i, t in enumerate([
+    "Derrière les bordereaux, un feuillet est resté plié contre le fond de la chemise. Il décrit l’état du dossier avant les rectifications.",
+    "Quatre versions sont conservées. Vous pouvez enfin les comparer à autre chose qu’une correction contestable.",
+]):
+    if i:
+        ytop += 0.25
+    ytop = para(wrap(t, 12, 150.8), 'SS3', 12, 13.5, 0.0, xq, ytop)
+ytop += 0.15
+
+# --- document A : relevé initial (données | note) ---
+doc_top, cy = cadre(xq, 'DOCUMENT A — RELEVÉ INITIAL', ytop, pad=1.0)
+cy_data = cy
+for ligne in ['Dossier : R-214', 'Nom : MOREL', 'Prénom : Lucie', 'Date de naissance : 14 mars 1987']:
+    cy_data = para([ligne], 'SS3', 12, LH3, 0.0, xq+2.25, cy_data)
+cy_data = para(wrap('Domicile : rue des Tilleuls, côté des numéros pairs', 12, 88.0), 'SS3', 12, LH3, 0.0, xq+2.25, cy_data)
+cy_note = cy
+cy_note = para(wrap("Ce relevé décrit l’état du dossier avant la série de modifications mentionnée ci-dessous. Le numéro exact du domicile doit être vérifié sur le plan du secteur.", 12, 54.3), 'SS3', 12, LH3, 0.0, xq+2.25+92.0, cy_note)
+ytop = fermer_cadre(xq, doc_top, max(cy_data, cy_note), pad=1.0)
+ytop += 0.15
+
+# --- document B : versions conservées (tableau exact) ---
+doc_top, cy = cadre(xq, 'DOCUMENT B — VERSIONS CONSERVÉES', ytop, pad=1.0)
+cy = para(['Toutes les versions portent : R-214 — Lucie MOREL'], 'SS3', 12, LH3, 0.0, xq+2.25, cy)
+cy += 0.15
+VB_COLS = [22.0, 42.0, 82.3]
+VB_HEAD = ['Version', 'Date de naissance', 'Adresse']
+VB_ROWS = [
+    ('A', '14 mars 1987', '21, rue des Tilleuls'),
+    ('B', '14 mars 1997', '8, rue des Tilleuls'),
+    ('C', '14 mars 1987', '12, rue des Horlogers'),
+    ('D', '14 mars 1987', '8, rue des Tilleuls'),
+]
+vb_top = cy
+rowh = 4.75
+vb_x0 = xq + 2.25
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+for r in range(6):
+    c.line(vb_x0*MM, Y(vb_top + r*rowh + 0.075), (vb_x0+146.3)*MM, Y(vb_top + r*rowh + 0.075))
+xx = vb_x0
+for w in VB_COLS[:-1]:
+    xx += w
+    c.line(xx*MM, Y(vb_top+0.075), xx*MM, Y(vb_top + 5*rowh + 0.075))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(vb_x0*MM, Y(vb_top + rowh + 0.125), (vb_x0+146.3)*MM, Y(vb_top + rowh + 0.125))
+xx = vb_x0
+for w, h in zip(VB_COLS, VB_HEAD):
+    para([h], 'SS3-SB', 12, 13, 0.02, xx+1.2, vb_top+0.25)
+    xx += w
+for r, row in enumerate(VB_ROWS):
+    xx = vb_x0
+    yy = vb_top + (r+1)*rowh + 0.25
+    for w, cell in zip(VB_COLS, row):
+        para([cell], 'SS3', 12, 13, 0.0, xx+1.2, yy)
+        xx += w
+ytop = fermer_cadre(xq, doc_top, vb_top + 5*rowh, pad=1.0)
+ytop += 0.15
+
+# --- zone 5 : [à vous d’enquêter | document C — cadre] ---
+Z5_L, Z5_R = 83.0, 63.8
+lx, rx = xq, xq + Z5_L + 4.0
+yl = ytop
+yl = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 11, 0.12, lx, yl)
+yl += 0.15
+yl = para(wrap("Quelle version respecte toutes les indications du relevé initial et du plan de l’énigme 09 ?", 12, Z5_L), 'SS3', 12, LH3, 0.0, lx, yl)
+yl += 0.15
+champr([('Version : ', 0.0), ('_'*10, TRAIT)], yl, lx)
+yl += 4.6
+yl += 0.15
+yl = para(wrap("Pour justifier votre choix, indiquez ce qui exclut chacune des trois autres versions :", 12, Z5_L), 'SS3', 12, LH3, 0.0, lx, yl)
+yl += 0.15
+para(['_'*40], 'SS3', 12, 13, TRAIT, lx, yl)
+yl += 4.6
+para(['_'*40], 'SS3', 12, 13, TRAIT, lx, yl)
+yl += 4.6
+
+doc_top, cy = cadre(rx, ['DOCUMENT C — TRACE DES', 'MODIFICATIONS'], ytop, pad=1.0, width=Z5_R)
+TR_COLS = [34.0, 25.3]
+TR_HEAD = ['Ordre d’exécution', 'Dossier']
+TR_ROWS = [('001', 'R-214'), ('002', 'R-162'), ('003', 'R-275')]
+tr_top = cy
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+for r in range(4):
+    c.line(rx*MM, Y(tr_top + r*rowh + 0.075), (rx+Z5_R)*MM, Y(tr_top + r*rowh + 0.075))
+c.line((rx+TR_COLS[0])*MM, Y(tr_top+0.075), (rx+TR_COLS[0])*MM, Y(tr_top + 4*rowh + 0.075))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(rx*MM, Y(tr_top + rowh + 0.125), (rx+Z5_R)*MM, Y(tr_top + rowh + 0.125))
+xx = rx
+for w, h in zip(TR_COLS, TR_HEAD):
+    para([h], 'SS3-SB', 12, 13, 0.02, xx+1.2, tr_top+0.25)
+    xx += w
+for r, (ordre, dossier) in enumerate(TR_ROWS):
+    yy = tr_top + (r+1)*rowh + 0.25
+    para([ordre], 'SS3', 12, 13, 0.0, rx+1.2, yy)
+    para([dossier], 'SS3', 12, 13, 0.0, rx+TR_COLS[0]+1.2, yy)
+yr = fermer_cadre(rx, doc_top, tr_top + 4*rowh, pad=1.0, width=Z5_R)
+ytop = max(yl, yr)
+ytop += 0.15
+
+# --- zone 6 : [consigne + questions | à conserver] ---
+Z6_L, Z6_R = 88.0, 58.8
+lx, rx = xq, xq + Z6_L + 4.0
+yl = ytop
+yl = para(['Consigne jointe :'], 'SS3-SB', 11, 11, 0.12, lx, yl)
+yl += 0.15
+yl = para(wrap("Substituer les nouvelles données aux anciennes. Retirer les états précédents du classement courant avant le prochain inventaire.", 12, Z6_L), 'SS3', 12, LH3, 0.0, lx, yl)
+yl += 0.15
+yl = para(wrap("Quel dossier a été modifié en premier dans cette série ?", 12, Z6_L), 'SS3', 12, LH3, 0.0, lx, yl)
+yl += 0.15
+champr([('Numéro : ', 0.0), ('_'*10, TRAIT)], yl, lx)
+yl += 4.6
+champr([('Nom de la personne : ', 0.0), ('_'*22, TRAIT)], yl, lx)
+yl += 4.6
+
+yr = ytop
+yr = para(['À CONSERVER'], 'SS3-SB', 11, 11, 0.12, rx, yr)
+yr += 0.15
+yr = para(wrap("Notez la version retenue, l’identité correspondante et la consigne de substitution dans votre carnet.", 12, Z6_R), 'SS3', 12, LH3, 0.0, rx, yr)
+ytop = max(yl, yr)
+ytop += 0.15
+
+# --- révélation finale : LE DOUBLE D’EXPÉDITION ---
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xq*MM, Y(ytop+0.125), (xq+150.8)*MM, Y(ytop+0.125))
+ytop += 0.25 + 0.25
+ytop = para(['LE DOUBLE D’EXPÉDITION'], 'SS3-SB', 11, 11, 0.12, xq, ytop)
+ytop += 0.15
+_revelation = [
+    "Au dos du feuillet, un double d’expédition mentionne un pli : “Enveloppe grise — invitation à consulter les archives”.",
+    "Dans la case “Expéditrice”, un nom :",
+    "Lucie Morel.",
+    "Celle dont vous cherchez l’identité d’origine vous avait demandé de venir.",
+    "Son dossier était le premier sur la liste.",
+]
+for i, t in enumerate(_revelation):
+    if i:
+        ytop += 0.15
+    ytop = para(wrap(t, 12, 150.8), 'SS3', 12, 13.5, 0.0, xq, ytop)
+y7 = ytop
+
+# contrôle interne (sans afficher les solutions)
+PLAN_TILLEULS = [2, 4, 6, 8, 15, 17, 19, 21]
+PLAN_HORLOGERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+_V = [
+    ('A', '14 mars 1987', 'Tilleuls', 21), ('B', '14 mars 1997', 'Tilleuls', 8),
+    ('C', '14 mars 1987', 'Horlogers', 12), ('D', '14 mars 1987', 'Tilleuls', 8),
+]
+def _conforme(v):
+    plan = PLAN_TILLEULS if v[2] == 'Tilleuls' else PLAN_HORLOGERS
+    return v[1] == '14 mars 1987' and v[2] == 'Tilleuls' and v[3] in plan and v[3] % 2 == 0
+assert sum(1 for v in _V if _conforme(v)) == 1
+_excl = {}
+for v in _V:
+    motifs = []
+    if v[1] != '14 mars 1987':
+        motifs.append('date')
+    if v[2] != 'Tilleuls':
+        motifs.append('voie')
+    else:
+        if v[3] % 2 != 0:
+            motifs.append('côté')
+        if v[3] not in PLAN_TILLEULS:
+            motifs.append('plan')
+    if v[2] == 'Horlogers' and v[3] not in PLAN_HORLOGERS:
+        motifs.append('plan')
+    _excl[v[0]] = motifs
+for v in _V:
+    if _conforme(v):
+        assert not _excl[v[0]]
+    else:
+        assert _excl[v[0]]
+_ret = [v for v in _V if _conforme(v)][0]
+assert _ret[3] in PLAN_TILLEULS and 'plan' in _excl['C']
+assert TR_ROWS[0][1] == 'R-214'
+assert any(c[2] == 'R-214' and c[1] == 'Lucie' for c in CARTES)
+
+print(f'ÉNIGME 12 : fin du contenu à {y7:.1f} mm (limite 239 mm)')
+assert y7 <= 238.5, y7
+c.showPage()
+
 c.save()
