@@ -758,6 +758,29 @@ body {
   margin: 0;
 }
 
+/* --- énigme 08 : les noms déplacés (page 13) --- */
+.page-enigme8 .colonnes {
+  display: flex;
+  gap: 4mm;
+  align-items: flex-start;
+}
+.page-enigme8 .colonne {
+  flex: 1;
+  min-width: 0;
+}
+.page-enigme8 .fiches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5mm;
+}
+.page-enigme8 .fiche-card p {
+  font-size: 11.5pt;
+  line-height: 13.5pt;
+}
+.page-enigme8 .mission-bloc {
+  margin-top: 1.5mm;
+}
+
 </style>
 </head>
 <body>
@@ -1350,6 +1373,101 @@ body {
     <p class="mission-label">CONCLUSION NARRATIVE</p>
     <p class="consigne">Vous laissez les deux fiches ouvertes côte à côte.</p>
     <p class="consigne conclusion-phrase">Aucune ne porte la mention “annulée”.</p>
+  </div>
+</div>
+
+<!-- ===== Page 13 (recto) : DOSSIER 02 — ÉNIGME 08 — LES NOMS DÉPLACÉS ===== -->
+<div class="page page--recto page-enigme page-enigme8">
+  <div class="page-header">
+    <p class="repere-dossier">DOSSIER 02 — LA SALLE DES IDENTITÉS</p>
+    <p class="mention-enigme">ÉNIGME 08</p>
+    <h1 class="titre-puzzle">LES NOMS DÉPLACÉS</h1>
+    <hr class="filet-page">
+  </div>
+  <div class="colonnes">
+    <div class="colonne">
+      <p class="para-recit">Le meuble voisin porte une étiquette : “Pièces complémentaires”. Six cartes de renvoi ont été retirées de leurs cases et déposées sur une tablette.</p>
+      <p class="para-recit">Vous reconnaissez le nom de Lucie Morel.</p>
+      <p class="para-recit">Une consigne fixée au meuble permet de retrouver la place de chaque carte. Il reste à vérifier où la sienne devrait se trouver.</p>
+      <div class="doc">
+        <p class="doc-titre">DOCUMENT A — CONSIGNE DE CLASSEMENT</p>
+        <hr class="doc-filet">
+        <p class="para-doc">Ce groupe de six cartes occupe les cases 01 à 06.</p>
+        <p class="para-doc">Classez d’abord les personnes par nom de famille, dans l’ordre alphabétique.</p>
+        <p class="para-doc">Lorsque plusieurs personnes portent le même nom, classez-les par prénom, toujours dans l’ordre alphabétique.</p>
+        <p class="para-doc">Comparez les lettres de gauche à droite. Si un nom ou un prénom est le début exact d’un autre, le plus court vient en premier.</p>
+        <p class="para-doc">Les numéros permanents servent à identifier les dossiers. Ils ne déterminent pas l’ordre de classement.</p>
+        <p class="para-doc">Repère alphabétique :</p>
+        <p class="para-doc">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>
+      </div>
+    </div>
+    <div class="colonne">
+      <div class="doc">
+        <p class="doc-titre">DOCUMENT B — CARTES DE RENVOI</p>
+        <hr class="doc-filet">
+        <div class="fiches">
+          <div class="fiche-card">
+            <p>MOREL</p>
+            <p>Lucien</p>
+            <p>R-275</p>
+          </div>
+          <div class="fiche-card">
+            <p>MOREAU</p>
+            <p>Nadia</p>
+            <p>R-162</p>
+          </div>
+          <div class="fiche-card">
+            <p>MOREL</p>
+            <p>Lucie</p>
+            <p>R-214</p>
+          </div>
+          <div class="fiche-card">
+            <p>MORAND</p>
+            <p>Élise</p>
+            <p>R-308</p>
+          </div>
+          <div class="fiche-card">
+            <p>MOREL</p>
+            <p>Adrien</p>
+            <p>R-137</p>
+          </div>
+          <div class="fiche-card">
+            <p>MOREAU</p>
+            <p>Nadir</p>
+            <p>R-196</p>
+          </div>
+        </div>
+      </div>
+      <div class="mission-bloc">
+        <p class="mission-label">À VOUS D’ENQUÊTER</p>
+        <p class="consigne">Remettez les six cartes dans l’ordre prévu par la consigne.</p>
+        <p class="consigne">Écrivez le numéro permanent de chaque dossier dans sa case. La case 01 reçoit la première carte du classement, la case 06 la dernière.</p>
+        <table class="tab">
+          <colgroup><col style="width:15%"><col></colgroup>
+          <tr><th>Case</th><th>Numéro permanent</th></tr>
+          <tr><td>01</td><td><span class="trait">____________________</span></td></tr>
+          <tr><td>02</td><td><span class="trait">____________________</span></td></tr>
+          <tr><td>03</td><td><span class="trait">____________________</span></td></tr>
+          <tr><td>04</td><td><span class="trait">____________________</span></td></tr>
+          <tr><td>05</td><td><span class="trait">____________________</span></td></tr>
+          <tr><td>06</td><td><span class="trait">____________________</span></td></tr>
+        </table>
+        <p class="question">Dans quelle case la carte de Lucie Morel doit-elle être rangée ?</p>
+        <p class="champ">Case : <span class="trait">____________________</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="conservation">
+    <p class="mission-label">À CONSERVER</p>
+    <p class="consigne">Notez dans votre carnet :</p>
+    <p class="consigne">“R-214 — Pièces complémentaires — Case <span class="trait">______</span>”.</p>
+  </div>
+  <div class="conclusion-bloc">
+    <hr class="conclusion-filet">
+    <p class="mission-label">APRÈS LE CLASSEMENT</p>
+    <p class="consigne">Vous repérez la case prévue pour Lucie Morel. À l’intérieur, une enveloppe porte le numéro R-214.</p>
+    <p class="consigne">Les pièces complémentaires sont donc toujours là.</p>
+    <p class="consigne conclusion-phrase">La carte qui permettait de les retrouver, elle, était sur la tablette.</p>
   </div>
 </div>
 

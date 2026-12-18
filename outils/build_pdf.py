@@ -404,23 +404,25 @@ def entete(x, titre, repere=None, mention='DOSSIER 01 — L’ACCUEIL DES OUBLI�
     y += 0.25 + 2.2
     return y
 
-def cadre(x, doc_titre, cy, pad=1.8):
+def cadre(x, doc_titre, cy, pad=1.8, width=150.8):
     """Début d'un document encadré : bordure haute invisible, titre + filet."""
     top = cy
     cy = top + 0.25 + pad
-    cy = para([doc_titre], 'SS3-SB', 11, 13, 0.12, x+2.25, cy)
+    titres = doc_titre if isinstance(doc_titre, (list, tuple)) else [doc_titre]
+    lh_t = 12 if len(titres) > 1 else 13
+    cy = para(list(titres), 'SS3-SB', 11, lh_t, 0.12, x+2.25, cy)
     cy += 0.8
     c.setStrokeGray(0.4)
     c.setLineWidth(0.2*MM)
-    c.line((x+2.25)*MM, Y(cy+0.1), (x+2.25+146.3)*MM, Y(cy+0.1))
+    c.line((x+2.25)*MM, Y(cy+0.1), (x+2.25+width-4.5)*MM, Y(cy+0.1))
     cy += 0.2 + 0.8
     return top, cy
 
-def fermer_cadre(x, top, cy, pad=1.8):
+def fermer_cadre(x, top, cy, pad=1.8, width=150.8):
     bottom = cy + pad + 0.25
     c.setStrokeGray(0.4)
     c.setLineWidth(0.25*MM)
-    c.rect(x*MM, Y(bottom), 150.8*MM, (bottom-top)*MM, stroke=1, fill=0)
+    c.rect(x*MM, Y(bottom), width*MM, (bottom-top)*MM, stroke=1, fill=0)
     return bottom
 
 # ================= PAGE 6 : ÉNIGME 01 — LE REGISTRE INCOMPLET (verso) =================
@@ -1008,6 +1010,128 @@ ytop += 0.3
 ytop = para(['Aucune ne porte la mention “annulée”.'], 'SS3', 12, 14.5, 0.0, xv, ytop)
 print(f'ÉNIGME 07 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
+c.showPage()
+
+# ================= PAGE 13 : DOSSIER 02 — ÉNIGME 08 (recto) =================
+xr = 15.0
+ytop = entete(xr, 'LES NOMS DÉPLACÉS', '08', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
+COLW = 73.4
+c1x, c2x = xr, xr + COLW + 4.0
+INNERW = COLW - 4.5
+
+# --- colonne 1 : récit + document A (consigne de classement) ---
+y1 = ytop
+for i, t in enumerate([
+    "Le meuble voisin porte une étiquette : “Pièces complémentaires”. Six cartes de renvoi ont été retirées de leurs cases et déposées sur une tablette.",
+    "Vous reconnaissez le nom de Lucie Morel.",
+    "Une consigne fixée au meuble permet de retrouver la place de chaque carte. Il reste à vérifier où la sienne devrait se trouver.",
+]):
+    if i:
+        y1 += 0.5
+    y1 = para(wrap(t, 12, COLW), 'SS3', 12, 14.5, 0.0, c1x, y1)
+y1 += 0.8
+doc_top, cy = cadre(c1x, ['DOCUMENT A —', 'CONSIGNE DE CLASSEMENT'], y1, pad=1.3, width=COLW)
+for i, t in enumerate([
+    "Ce groupe de six cartes occupe les cases 01 à 06.",
+    "Classez d’abord les personnes par nom de famille, dans l’ordre alphabétique.",
+    "Lorsque plusieurs personnes portent le même nom, classez-les par prénom, toujours dans l’ordre alphabétique.",
+    "Comparez les lettres de gauche à droite. Si un nom ou un prénom est le début exact d’un autre, le plus court vient en premier.",
+    "Les numéros permanents servent à identifier les dossiers. Ils ne déterminent pas l’ordre de classement.",
+    "Repère alphabétique :",
+    "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z",
+]):
+    if i:
+        cy += 0.25
+    cy = para(wrap(t, 12, INNERW), 'SS3', 12, 14.5, 0.0, c1x+2.25, cy)
+y1 = fermer_cadre(c1x, doc_top, cy, pad=1.3, width=COLW)
+
+# --- colonne 2 : document B (six cartes) + à vous d’enquêter ---
+y2 = ytop
+doc_top, cy = cadre(c2x, ['DOCUMENT B —', 'CARTES DE RENVOI'], y2, pad=1.3, width=COLW)
+CARTES = [
+    ('MOREL', 'Lucien', 'R-275'), ('MOREAU', 'Nadia', 'R-162'),
+    ('MOREL', 'Lucie', 'R-214'), ('MORAND', 'Élise', 'R-308'),
+    ('MOREL', 'Adrien', 'R-137'), ('MOREAU', 'Nadir', 'R-196'),
+]
+CARD_W, CARD_H, CARD_G = 33.2, 15.0, 2.5
+for k, (nom, pren, num) in enumerate(CARTES):
+    cx = c2x + 2.25 + (k % 2) * (CARD_W + CARD_G)
+    cyk = cy + (k // 2) * (CARD_H + 1.0)
+    c.setStrokeGray(0.55)
+    c.setLineWidth(0.2*MM)
+    c.rect(cx*MM, Y(cyk+CARD_H), CARD_W*MM, CARD_H*MM, stroke=1, fill=0)
+    ty = cyk + 0.4
+    for ln in (nom, pren, num):
+        ty = para([ln], 'SS3', 11.5, 13.5, 0.0, cx+1.5, ty)
+cy = cy + 3*CARD_H + 2*1.0
+y2 = fermer_cadre(c2x, doc_top, cy, pad=1.3, width=COLW)
+
+y2 += 0.8
+y2 = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, c2x, y2)
+y2 += 0.25
+for t in [
+    "Remettez les six cartes dans l’ordre prévu par la consigne.",
+    "Écrivez le numéro permanent de chaque dossier dans sa case. La case 01 reçoit la première carte du classement, la case 06 la dernière.",
+]:
+    y2 = para(wrap(t, 12, COLW), 'SS3', 12, 14.5, 0.0, c2x, y2)
+y2 += 0.25
+
+# tableau de rangement : case | numéro permanent
+CASE_W = 11.0
+row_h = 5.1
+tbl_top = y2
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+for r in range(8):
+    c.line(c2x*MM, Y(tbl_top + r*row_h + 0.075), (c2x+COLW)*MM, Y(tbl_top + r*row_h + 0.075))
+c.line((c2x+CASE_W)*MM, Y(tbl_top+0.075), (c2x+CASE_W)*MM, Y(tbl_top + 7*row_h + 0.075))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(c2x*MM, Y(tbl_top + row_h + 0.125), (c2x+COLW)*MM, Y(tbl_top + row_h + 0.125))
+para(['Case'], 'SS3-SB', 12, 14, 0.02, c2x+1.4, tbl_top+0.35)
+para(['Numéro permanent'], 'SS3-SB', 12, 14, 0.02, c2x+CASE_W+1.4, tbl_top+0.35)
+for r in range(6):
+    yy = tbl_top + (r+1)*row_h + 0.35
+    para([f'{r+1:02d}'], 'SS3', 12, 14, 0.0, c2x+1.4, yy)
+    para(['_'*20], 'SS3', 12, 14, TRAIT, c2x+CASE_W+1.4, yy)
+y2 = tbl_top + 7*row_h
+
+y2 += 0.55
+y2 = para(wrap("Dans quelle case la carte de Lucie Morel doit-elle être rangée ?", 12, COLW, ttf='ss3-600.ttf'), 'SS3-SB', 12, 14.5, 0.0, c2x, y2)
+champr([('Case : ', 0.0), ('_'*20, TRAIT)], y2, c2x)
+y2 += 5.65
+
+# --- bas de page pleine largeur : à conserver + transition ---
+y3 = max(y1, y2) + 0.6
+y3 = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xr, y3)
+y3 += 0.25
+y3 = para(['Notez dans votre carnet :'], 'SS3', 12, 14.5, 0.0, xr, y3)
+champr([('“R-214 — Pièces complémentaires — Case ', 0.0), ('______', TRAIT), ('”.', 0.0)], y3, xr)
+y3 += 5.65
+y3 += 0.6
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xr*MM, Y(y3+0.125), (xr+150.8)*MM, Y(y3+0.125))
+y3 += 0.25 + 0.5
+y3 = para(['APRÈS LE CLASSEMENT'], 'SS3-SB', 11, 13, 0.12, xr, y3)
+y3 += 0.25
+for i, t in enumerate([
+    "Vous repérez la case prévue pour Lucie Morel. À l’intérieur, une enveloppe porte le numéro R-214.",
+    "Les pièces complémentaires sont donc toujours là.",
+    "La carte qui permettait de les retrouver, elle, était sur la tablette.",
+]):
+    if i:
+        y3 += 0.35
+    y3 = para(wrap(t, 12, 150.8), 'SS3', 12, 14.5, 0.0, xr, y3)
+
+# contrôle interne (sans afficher le classement) : unicité de la séquence
+_ordre = sorted(CARTES, key=lambda t: (t[0], t[1]))
+assert len({(t[0], t[1]) for t in CARTES}) == 6
+assert [t[2] for t in _ordre].count('R-214') == 1
+assert sorted(t[0] for t in CARTES) == sorted(['MOREL', 'MOREAU', 'MORAND'] + ['MOREL', 'MOREL', 'MOREAU'])
+
+print(f'ÉNIGME 08 : colonne 1 à {y1:.1f} mm · colonne 2 à {y2:.1f} mm · fin du contenu à {y3:.1f} mm (limite 239 mm)')
+assert y3 <= 238.5, y3
 c.showPage()
 
 c.save()
