@@ -202,40 +202,40 @@ xv = 12.0
 y = entete(xv, 'ÉNIGME 01', 'LE REGISTRE INCOMPLET')
 
 y = rubrique('RÉPONSE', y, xv)
-y = para(['Référence manquante : A-184.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
-y = para(['Fiche à retenir : fiche 3.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Référence manquante : A-184.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Fiche à retenir : fiche 3.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
 y += 1.4
 
 y = rubrique('RAISONNEMENT', y, xv)
-y = para(['Le registre présente la suite suivante :'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Le registre présente la suite suivante :'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
 y += 0.5
 for ln in ['A-168', 'A-172', 'A-176', 'A-180', '(référence manquante)', 'A-188']:
     y = para([ln], 'SS3', 12, LH_LIST, 0.0, xv + 6.0, y)
 y += 0.7
-y = prose('En comparant les références successives, on découvre qu’elles augmentent de quatre en quatre : l’énoncé ne donne pas cet écart.', xv, y)
+y = prose('L’écart entre deux références successives est toujours de quatre.', xv, y)
 y += 0.5
 for ln in ['168 + 4 = 172', '172 + 4 = 176', '176 + 4 = 180', '180 + 4 = 184', '184 + 4 = 188']:
     y = para([ln], 'SS3', 12, LH_LIST, 0.0, xv + 6.0, y)
 y += 0.7
 y = para(['La référence manquante est donc A-184.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
 y += 0.8
-y = prose('Il faut ensuite sélectionner la fiche qui correspond à deux conditions :', xv, y)
-y = bullets(['porter cette référence ;', 'avoir le statut « À consulter ».'], xv, y)
+y = prose('Il faut ensuite sélectionner la fiche qui correspond à deux conditions :', xv, y)
+y = bullets(['porter cette référence ;', 'avoir le statut « À consulter ».'], xv, y)
 y += 0.5
-y = para(['Comparaison :'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Comparaison :'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
 y += 0.5
-for l1, l2 in [('Fiche 1 : A-180 — À consulter.', 'Le statut convient, mais pas la référence.'),
-               ('Fiche 2 : A-184 — Transféré.', 'La référence convient, mais pas le statut.'),
-               ('Fiche 3 : A-184 — À consulter.', 'Les deux conditions sont réunies.')]:
+for l1, l2 in [('Fiche 1 : A-180 — À consulter.', 'Le statut convient, mais pas la référence.'),
+               ('Fiche 2 : A-184 — Transféré.', 'La référence convient, mais pas le statut.'),
+               ('Fiche 3 : A-184 — À consulter.', 'Les deux conditions sont réunies.')]:
     y = para([l1], 'SS3', 12, LH_LIST, 0.0, xv + 6.0, y)
     y = para([l2], 'SS3', 12, LH_LIST, 0.0, xv + 6.0, y)
     y += 0.8
 
 y += 0.6
 y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xv)
-y = para(['Référence : A-184.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
-y = prose('Les deux fiches portant A-184 ne sont pas une erreur : elles correspondent à des demandes distinctes concernant une même chemise.', xv, y)
-print(f'PAGE 2 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+y = para(['Référence : A-184.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = prose('Les deux fiches portant A-184 ne sont pas une erreur : elles correspondent à des demandes distinctes concernant une même chemise.', xv, y)
+print(f'PAGE 2 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
 c.showPage()
 
@@ -254,14 +254,14 @@ y = table(xr, y, [60.0, 90.8], [('Nom', 'Badge'),
 y += 1.4
 
 y = rubrique('RAISONNEMENT', y, xr)
-y = prose('Les quatre numéros disponibles sont : 5831, 2965, 8624 et 4172.', xr, y)
+y = prose('Les quatre numéros disponibles sont : 5831, 2965, 8624 et 4172.', xr, y)
 y += 0.5
 y = prose('1. Le numéro de Nora commence par 4. Seul 4172 remplit cette condition. Nora possède donc le badge 4172.', xr, y)
 y += 0.5
 y = prose('2. Émile possède le badge portant le plus petit numéro. Parmi les quatre numéros, le plus petit est 2965. Émile possède donc le badge 2965.', xr, y)
 y += 0.5
-y = prose('3. Il reste les badges 5831 et 8624 pour Camille et Sami. Le numéro de Camille est inférieur à celui de Sami. Comme 5831 est inférieur à 8624 :', xr, y)
-y = bullets(['Camille possède le badge 5831 ;', 'Sami possède le badge 8624.'], xr + 6.0, y, maxw_mm=144.8)
+y = prose('3. Il reste les badges 5831 et 8624 pour Camille et Sami. Le numéro de Camille est inférieur à celui de Sami. Comme 5831 est inférieur à 8624 :', xr, y)
+y = bullets(['Camille possède le badge 5831 ;', 'Sami possède le badge 8624.'], xr + 6.0, y, maxw_mm=144.8)
 y += 0.3
 y = para(['Chaque personne possède bien un badge différent.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
 y += 1.4
@@ -272,7 +272,7 @@ y += 1.4
 
 y = rubrique('POINT DE VIGILANCE', y, xr)
 y = prose('Ce tableau établit l’attribution officielle des badges. Il ne prouve pas qui les portait lors de leur utilisation.', xr, y)
-print(f'PAGE 3 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+print(f'PAGE 3 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
 c.showPage()
 
@@ -283,9 +283,9 @@ xv = 12.0
 y = entete(xv, 'ÉNIGME 03', 'LE PASSAGE DE TROP')
 
 y = rubrique('RÉPONSE', y, xv)
-y = para(['Badge utilisé pour entrer après la fermeture : 5831.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
-y = para(['Propriétaire officiel : Camille.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
-y = para(['Heure réelle de l’entrée : 22 h 06.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Badge utilisé pour entrer après la fermeture : 5831.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Propriétaire officiel : Camille.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Heure réelle de l’entrée : 22 h 06.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
 y += 1.4
 
 y = rubrique('RAISONNEMENT', y, xv)
@@ -294,29 +294,29 @@ y += 0.5
 y = prose('Pour retrouver l’heure réelle, il faut retirer huit minutes à chaque heure enregistrée.', xv, y)
 y += 0.8
 y = table(xv, y, [42.0, 38.0, 28.0, 42.8], [('Heure enregistrée', 'Heure réelle', 'Badge', 'Mouvement'),
-                                             ('21 h 50', '21 h 42', '8624', 'Sortie'),
-                                             ('21 h 59', '21 h 51', '4172', 'Sortie'),
-                                             ('22 h 05', '21 h 57', '2965', 'Sortie'),
-                                             ('22 h 14', '22 h 06', '5831', 'Entrée')])
+                                             ('21 h 50', '21 h 42', '8624', 'Sortie'),
+                                             ('21 h 59', '21 h 51', '4172', 'Sortie'),
+                                             ('22 h 05', '21 h 57', '2965', 'Sortie'),
+                                             ('22 h 14', '22 h 06', '5831', 'Entrée')])
 y += 1.0
-y = para(['La fermeture a lieu à 22 h 00, en heure réelle.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['La fermeture a lieu à 22 h 00, en heure réelle.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
 y += 0.5
-y = prose('Le passage enregistré à 22 h 05 correspond en réalité à 21 h 57 : il a eu lieu avant la fermeture. Il s’agit en outre d’une sortie.', xv, y)
+y = prose('Le passage enregistré à 22 h 05 correspond en réalité à 21 h 57 : il a eu lieu avant la fermeture. Il s’agit en outre d’une sortie.', xv, y)
 y += 0.5
-y = prose('L’entrée réalisée avec le badge 5831 a lieu à 22 h 06, soit six minutes après la fermeture.', xv, y)
+y = prose('L’entrée réalisée avec le badge 5831 a lieu à 22 h 06, soit six minutes après la fermeture.', xv, y)
 y += 0.5
 y = prose('L’énigme 02 indique que ce badge est officiellement attribué à Camille.', xv, y)
 y += 1.4
 
 y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xv)
-y = para(['Badge : 5831.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
-y = para(['Propriétaire officiel : Camille.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
-y = para(['Heure réelle : 22 h 06.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Badge : 5831.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Propriétaire officiel : Camille.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Heure réelle : 22 h 06.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
 y += 1.4
 
 y = rubrique('POINT DE VIGILANCE', y, xv)
 y = prose('Le journal prouve l’utilisation du badge 5831. Il ne permet pas d’affirmer que Camille le portait.', xv, y)
-print(f'PAGE 4 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+print(f'PAGE 4 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
 c.showPage()
 
@@ -331,9 +331,9 @@ y = para(['PLAN.'], 'SS3-B', 12, LH_PROSE, 0.0, xr, y)
 y += 1.4
 
 y = rubrique('RAISONNEMENT', y, xr)
-y = prose('La formulation « Le début de chaque consigne » oriente vers la première lettre de chaque consigne, lues dans l’ordre.', xr, y)
+y = prose('La formulation « Le début de chaque consigne » oriente vers la première lettre de chaque consigne, à lire dans l’ordre.', xr, y)
 y += 0.5
-y = prose('Voici les quatre consignes, avec leur première lettre en évidence :', xr, y)
+y = prose('Voici les quatre consignes, avec leur première lettre en évidence :', xr, y)
 y += 0.5
 for letter, rest in [('P', 'réparez les dossiers demandés avant chaque relève.'),
                      ('L', 'aissez les registres sur le bureau d’accueil.'),
@@ -342,8 +342,8 @@ for letter, rest in [('P', 'réparez les dossiers demandés avant chaque relève
     bold_start(letter, rest, xr, y)
     y += LH_PROSE * MMp
 y += 0.7
-y = para(['Les initiales donnent :'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
-y = para(['P — L — A — N'], 'SS3-B', 12, LH_PROSE, 0.02, xr + 6.0, y)
+y = para(['Les initiales donnent :'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y = para(['P — L — A — N'], 'SS3-B', 12, LH_PROSE, 0.02, xr + 6.0, y)
 y += 0.7
 y = para(['Le document à récupérer est donc un plan.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
 y += 0.5
@@ -351,13 +351,13 @@ y = prose('Le repère R-2 permet de reconnaître le document associé dans la su
 y += 1.4
 
 y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xr)
-y = para(['Mot obtenu : PLAN.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
-y = prose('Il s’agit d’une indication pour poursuivre l’exploration, et non d’une preuve concernant l’identité d’un suspect.', xr, y)
+y = para(['Mot obtenu : PLAN.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y = prose('Il s’agit d’une indication pour poursuivre l’exploration, et non d’une preuve d’identité.', xr, y)
 y += 1.4
 
 y = rubrique('POINT DE VIGILANCE', y, xr)
 y = prose('Il faut prendre une lettre par consigne, et non une lettre par ligne imprimée. Le titre et le repère R-2 ne comptent pas.', xr, y)
-print(f'PAGE 5 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+print(f'PAGE 5 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
 c.showPage()
 
@@ -368,11 +368,11 @@ xv = 12.0
 y = entete(xv, 'ÉNIGME 05', 'LE PLAN INTERDIT')
 
 y = rubrique('RÉPONSE', y, xv)
-y = para(['Accueil → Galerie → Reprographie → Sas intérieur.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Accueil → Galerie → Reprographie → Sas intérieur.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
 y += 1.4
 
 y = rubrique('RAISONNEMENT', y, xv)
-y = para(['Depuis l’accueil, trois directions sont dessinées :'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Depuis l’accueil, trois directions sont dessinées :'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
 y += 0.5
 y = prose('1. Vers la réserve. Le passage vers la réserve est ouvert. Toutefois, pour poursuivre par cette branche, il faudrait entrer dans la salle de tri, interdite au public. Cette branche ne permet donc pas d’atteindre la destination en respectant les règles.', xv, y)
 y += 0.5
@@ -380,14 +380,14 @@ y = prose('2. Vers le vestiaire. Le passage entre le vestiaire et la reprographi
 y += 0.5
 y = para(['3. Vers la galerie. Ce passage est ouvert et autorisé.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
 y += 0.7
-y = para(['Depuis la galerie :'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
-y = bullets(['le passage direct vers le sas intérieur est fermé ;',
-             'la salle de tri est interdite ;',
+y = para(['Depuis la galerie :'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = bullets(['le passage direct vers le sas intérieur est fermé ;',
+             'la salle de tri est interdite ;',
              'le passage vers la reprographie est ouvert.'], xv, y)
 y += 0.3
 y = prose('Depuis la reprographie, un passage ouvert permet de rejoindre le sas intérieur.', xv, y)
 y += 0.7
-y = prose('Le parcours valide est donc : Accueil → Galerie → Reprographie → Sas intérieur.', xv, y)
+y = prose('Le parcours valide est donc : Accueil → Galerie → Reprographie → Sas intérieur.', xv, y)
 y += 1.4
 
 y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xv)
@@ -445,12 +445,12 @@ c.setStrokeGray(0.4)
 c.setLineWidth(0.25 * MM)
 stext('LÉGENDE', 'SS3-SB', 10 * S, 0.14, sx(1), sy(41.3))
 c.line(sx(1) * MM, Y(sy(44.5)), sx(13) * MM, Y(sy(44.5)))
-stext('Trait continu : passage ouvert.', 'SS3', 11.5 * S, 0.0, sx(16), sy(45.9))
+stext('Trait continu : passage ouvert.', 'SS3', 11.5 * S, 0.0, sx(16), sy(45.9))
 c.line(sx(1) * MM, Y(sy(48.7)), sx(13) * MM, Y(sy(48.7)))
 c.setLineWidth(0.3 * MM)
 c.line(sx(5.4) * MM, Y(sy(47.1)), sx(8.6) * MM, Y(sy(50.3)))
 c.line(sx(5.4) * MM, Y(sy(50.3)), sx(8.6) * MM, Y(sy(47.1)))
-stext('Trait barré d’un X : passage fermé.', 'SS3', 11.5 * S, 0.0, sx(16), sy(50.5))
+stext('Trait barré d’un X : passage fermé.', 'SS3', 11.5 * S, 0.0, sx(16), sy(50.5))
 # parcours validé : trait noir épais + flèches
 c.setStrokeGray(0)
 c.setLineWidth(0.8 * MM)
@@ -469,7 +469,7 @@ for x1, y1, x2, y2 in route:
     p.close()
     c.drawPath(p, stroke=0, fill=1)
 y = svg_top + 51.8 * S
-print(f'PAGE 6 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+print(f'PAGE 6 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
 c.showPage()
 
@@ -484,10 +484,10 @@ y = para(['Porte IV.'], 'SS3', 12, 14.5, 0.0, xr, y)
 y += 0.2
 
 y = rubrique('RAISONNEMENT', y, xr)
-y = para(['Il faut croiser trois informations :'], 'SS3', 12, 14.5, 0.0, xr, y)
-y = bullets(['Référence obtenue dans l’énigme 01 : A-184.',
-             'Badge repéré dans l’énigme 03 : 5831.',
-             'Mouvement concerné après la fermeture : Entrée.'], xr, y)
+y = para(['Il faut croiser trois informations :'], 'SS3', 12, 14.5, 0.0, xr, y)
+y = bullets(['Référence obtenue dans l’énigme 01 : A-184.',
+             'Badge repéré dans l’énigme 03 : 5831.',
+             'Mouvement concerné après la fermeture : Entrée.'], xr, y)
 y += 0.2
 y = table(xr, y, [20.0, 32.0, 48.0, 50.8], [('Porte', 'Référence', 'Badge mentionné', 'Mouvement'),
                                              ('I', 'A-180', '5831', 'Entrée'),
@@ -495,19 +495,19 @@ y = table(xr, y, [20.0, 32.0, 48.0, 50.8], [('Porte', 'Référence', 'Badge ment
                                              ('III', 'A-184', '5831', 'Sortie'),
                                              ('IV', 'A-184', '5831', 'Entrée')])
 y += 0.2
-y = bullets(['Porte I : la référence A-180 ne correspond pas à A-184.',
-             'Porte II : le badge 8624 ne correspond pas au badge 5831.',
-             'Porte III : la ligne concerne une sortie, pas une entrée.',
-             'Porte IV : les trois critères correspondent.'], xr, y)
+y = bullets(['Porte I : la référence A-180 ne correspond pas à A-184.',
+             'Porte II : le badge 8624 ne correspond pas au badge 5831.',
+             'Porte III : la ligne concerne une sortie, pas une entrée.',
+             'Porte IV : les trois critères correspondent.'], xr, y)
 y += 0.15
 y = para(['Le dossier recherché se trouve donc derrière la porte IV.'], 'SS3', 12, 14.5, 0.0, xr, y)
 y += 0.2
 
 y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xr)
-y = para(['Porte : IV.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
-y = para(['Badge utilisé : 5831.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
-y = para(['Propriétaire officiel : Camille.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
-y = para(['Heure réelle de l’entrée : 22 h 06.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = para(['Porte : IV.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = para(['Badge utilisé : 5831.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = para(['Propriétaire officiel : Camille.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = para(['Heure réelle de l’entrée : 22 h 06.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
 y += 0.2
 
 y = rubrique('BILAN DU DOSSIER 01', y, xr)
@@ -516,10 +516,10 @@ col_w = (150.8 - gut) / 2
 y0 = y
 yA = para(['Ce qui est établi'], 'SS3-SB', 12, LH_LAB, 0.02, xr, y0)
 yA += 0.1
-yA = bullets(['Le badge 5831 a été utilisé pour entrer à 22 h 06, après la fermeture de 22 h 00.',
+yA = bullets(['Le badge 5831 a été utilisé pour entrer à 22 h 06, après la fermeture de 22 h 00.',
               'Ce badge est officiellement attribué à Camille.',
               'Le répertoire situe le dossier recherché derrière la porte IV.',
-              'La conclusion narrative révèle que l’intitulé « Salle des identités » a été effacé d’une ancienne liste d’orientation.'],
+              'Le récit final montre que l’intitulé « Salle des identités » a été effacé d’une ancienne liste d’orientation.'],
              xr, yA, maxw_mm=col_w, gap=0.02)
 yB = para(['Ce qui reste inconnu'], 'SS3-SB', 12, LH_LAB, 0.02, xr + col_w + gut, y0)
 yB += 0.1
@@ -531,8 +531,8 @@ yB = bullets(['L’identité de la personne qui portait le badge.',
              xr + col_w + gut, yB, maxw_mm=col_w, gap=0.02)
 y = max(yA, yB)
 y += 0.3
-y = prose('Précision finale : L’intitulé effacé appartient à la conclusion narrative. Il ne constitue pas une septième énigme et ne demande aucune manipulation supplémentaire.', xr, y, lh=14.5)
-print(f'PAGE 7 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+y = prose('Précision finale : L’intitulé effacé est un élément du récit ; il ne demande aucune recherche supplémentaire.', xr, y, lh=14.5)
+print(f'PAGE 7 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
 c.showPage()
 
@@ -571,38 +571,38 @@ xr = 15.0
 y = entete(xr, 'ÉNIGME 07', 'DEUX FICHES POUR UN VISAGE', head=D2HEAD)
 
 y = rubrique('RÉPONSE', y, xr)
-y = para(['Rubrique en contradiction : date de naissance.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
-y = para(['Fiche A : 14 mars 1987.'], 'SS3', 12, LH_PROSE, 0.0, xr + 6.0, y)
-y = para(['Fiche B : 14 mars 1997.'], 'SS3', 12, LH_PROSE, 0.0, xr + 6.0, y)
-y = para(['Dossier R-214 — Lucie Morel.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y = para(['Rubrique en contradiction : date de naissance.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y = para(['Fiche A : 14 mars 1987.'], 'SS3', 12, LH_PROSE, 0.0, xr + 6.0, y)
+y = para(['Fiche B : 14 mars 1997.'], 'SS3', 12, LH_PROSE, 0.0, xr + 6.0, y)
+y = para(['Dossier R-214 — Lucie Morel.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
 y += 1.4
 
 y = rubrique('RAISONNEMENT', y, xr)
 y = prose('La règle du service indique que les mises à jour ordinaires peuvent modifier le domicile et l’activité professionnelle, tandis que les données de naissance sont des données fixes du dossier.', xr, y)
 y += 0.5
-y = prose('Les deux fiches portent le même numéro permanent R-214, le même nom et le même prénom. Trois rubriques diffèrent :', xr, y)
+y = prose('Les deux fiches portent le même numéro permanent R-214, le même nom et le même prénom. Trois rubriques diffèrent :', xr, y)
 y += 0.5
 y = table(xr, y, [42.0, 54.0, 54.8], [('Rubrique', 'Fiche A', 'Fiche B'),
-                                      ('Date de naissance', '14 mars 1987', '14 mars 1997'),
+                                      ('Date de naissance', '14 mars 1987', '14 mars 1997'),
                                       ('Adresse', '8, rue des Tilleuls', '21, rue des Tilleuls'),
                                       ('Profession', 'Relieuse', 'Employée municipale')])
 y += 0.8
 y = bullets(['L’écart d’adresse peut résulter d’une mise à jour ordinaire.',
              'L’écart de profession peut résulter d’une mise à jour ordinaire.',
-             'L’écart de date de naissance, lui, contredit la règle : les deux valeurs sont censées rester identiques.'], xr, y)
+             'L’écart de date de naissance, lui, contredit la règle : les deux valeurs sont censées rester identiques.'], xr, y)
 y += 0.3
-y = prose('La contradiction porte donc sur la date de naissance : 14 mars 1987 contre 14 mars 1997.', xr, y)
+y = prose('La contradiction porte donc sur la date de naissance : 14 mars 1987 contre 14 mars 1997.', xr, y)
 y += 1.4
 
 y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xr)
-y = para(['Numéro permanent : R-214.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
-y = para(['Date sur la fiche A : 14 mars 1987.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
-y = para(['Date sur la fiche B : 14 mars 1997.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = para(['Numéro permanent : R-214.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = para(['Date sur la fiche A : 14 mars 1987.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = para(['Date sur la fiche B : 14 mars 1997.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
 y += 1.4
 
 y = rubrique('POINT DE VIGILANCE', y, xr)
-y = prose('Aucune des deux fiches n’est marquée « annulée ». La contradiction ne permet pas de choisir laquelle croire : elle signale un écart à vérifier, sans accuser personne ni conclure à une falsification.', xr, y)
-print(f'PAGE 9 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+y = prose('Aucune des deux fiches n’est marquée « annulée ». La contradiction ne permet pas de choisir laquelle croire : elle signale un écart à vérifier, sans accuser personne ni conclure à une falsification.', xr, y)
+print(f'PAGE 9 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
 c.showPage()
 
@@ -625,26 +625,26 @@ y = para(['L’enveloppe R-214 se trouve donc dans la case 05.'], 'SS3', 12, LH_
 y += 1.4
 
 y = rubrique('RAISONNEMENT', y, xv)
-y = prose('Les six cartes portent un nom, un prénom et un numéro permanent ; elles ont été déposées dans le désordre. La consigne demande de les classer dans l’ordre alphabétique du meuble.', xv, y)
+y = prose('Les six cartes portent un nom, un prénom et un numéro permanent ; elles ont été déposées dans le désordre. La consigne demande de les classer dans l’ordre alphabétique du meuble.', xv, y)
 y += 0.5
-y = prose('Le tri s’effectue d’abord sur le nom, puis sur le prénom :', xv, y)
+y = prose('Le tri s’effectue d’abord sur le nom, puis sur le prénom :', xv, y)
 y += 0.5
 for ln in ['MORAND Élise', 'MOREAU Nadia', 'MOREAU Nadir', 'MOREL Adrien', 'MOREL Lucie', 'MOREL Lucien']:
     y = para([ln], 'SS3', 12, LH_LIST, 0.0, xv + 6.0, y)
 y += 0.7
-y = prose('Plusieurs noms sont identiques : il faut alors départager par le prénom — Nadia avant Nadir, Adrien avant Lucie avant Lucien. Cet ordre remplit les cases 01 à 06 sans ambiguïté.', xv, y)
+y = prose('Plusieurs noms sont identiques : il faut alors départager par le prénom — Nadia avant Nadir, Adrien avant Lucie avant Lucien. Cet ordre remplit les cases 01 à 06 sans ambiguïté.', xv, y)
 y += 0.5
-y = prose('Lucie Morel arrive en cinquième position : la case 05 lui revient, et l’enveloppe du dossier R-214 est rangée à la place prévue pour son nom.', xv, y)
+y = prose('Lucie Morel arrive en cinquième position : la case 05 lui revient, et l’enveloppe du dossier R-214 est rangée à la place prévue pour son nom.', xv, y)
 y += 1.4
 
 y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xv)
 y = prose('La correspondance complète entre les cases 01 à 06, les six noms et leurs numéros permanents.', xv, y)
-y = para(['Case de l’enveloppe R-214 : 05.'], 'SS3', 12, LH_LIST, 0.0, xv, y)
+y = para(['Case de l’enveloppe R-214 : 05.'], 'SS3', 12, LH_LIST, 0.0, xv, y)
 y += 1.4
 
 y = rubrique('POINT DE VIGILANCE', y, xv)
 y = prose('L’enveloppe R-214 était bien dans sa case prévue. C’est la carte qui permet de la retrouver qui était posée sur la tablette, et l’on ne sait pas depuis quand. Cet écart ne prouve ni remplacement de l’enveloppe, ni sabotage.', xv, y)
-print(f'PAGE 10 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+print(f'PAGE 10 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
 c.showPage()
 
@@ -655,33 +655,33 @@ xr = 15.0
 y = entete(xr, 'ÉNIGME 09', 'L’ADRESSE IMPOSSIBLE', head=D2HEAD)
 
 y = rubrique('RÉPONSE', y, xr)
-y = para(['Adresse exclue : C — 12, rue des Horlogers.'], 'SS3-B', 12, LH_PROSE, 0.0, xr, y)
+y = para(['Adresse exclue : C — 12, rue des Horlogers.'], 'SS3-B', 12, LH_PROSE, 0.0, xr, y)
 y += 1.4
 
 y = rubrique('RAISONNEMENT', y, xr)
-y = prose('Le plan de contrôle donne l’intégralité des adresses des trois voies au moment de l’établissement du relevé :', xr, y)
+y = prose('Le plan de contrôle donne l’intégralité des adresses des trois voies au moment de l’établissement du relevé :', xr, y)
 y += 0.5
-for ln in ['Rue des Tilleuls : côtés pairs 2 à 8, côtés impairs 15 à 21.',
-           'Rue des Horlogers : côtés pairs 2 à 10, côtés impairs 1 à 9.',
-           'Passage des Verriers : côtés impairs 1 à 7.']:
+for ln in ['Rue des Tilleuls : côtés pairs 2 à 8, côtés impairs 15 à 21.',
+           'Rue des Horlogers : côtés pairs 2 à 10, côtés impairs 1 à 9.',
+           'Passage des Verriers : côtés impairs 1 à 7.']:
     y = para([ln], 'SS3', 12, LH_LIST, 0.0, xr + 6.0, y)
 y += 0.7
-y = bullets(['A — 8, rue des Tilleuls : le rectangle 8 figure au côté pair.',
-             'B — 21, rue des Tilleuls : le rectangle 21 figure au côté impair.',
-             'C — 12, rue des Horlogers : aucun rectangle 12 n’existe ; le côté pair s’arrête au numéro 10.',
-             'D — 7, passage des Verriers : le rectangle 7 figure au côté impair.'], xr, y)
+y = bullets(['A — 8, rue des Tilleuls : le rectangle 8 figure au côté pair.',
+             'B — 21, rue des Tilleuls : le rectangle 21 figure au côté impair.',
+             'C — 12, rue des Horlogers : aucun rectangle 12 n’existe ; le côté pair s’arrête au numéro 10.',
+             'D — 7, passage des Verriers : le rectangle 7 figure au côté impair.'], xr, y)
 y += 0.3
-y = prose('Une seule adresse du relevé ne correspond à aucune adresse du plan : C — 12, rue des Horlogers.', xr, y)
+y = prose('Une seule adresse du relevé ne correspond à aucune adresse du plan : C — 12, rue des Horlogers.', xr, y)
 y += 1.4
 
 y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xr)
-y = para(['Adresse : C — 12, rue des Horlogers.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
-y = prose('Justification : la rue des Horlogers côté pair s’arrête au numéro 10 ; l’adresse 12 n’est pas au plan.', xr, y)
+y = para(['Adresse : C — 12, rue des Horlogers.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = prose('Justification : la rue des Horlogers côté pair s’arrête au numéro 10 ; l’adresse 12 n’est pas au plan.', xr, y)
 y += 1.4
 
 y = rubrique('POINT DE VIGILANCE', y, xr)
-y = prose('Le relevé porte le tampon « Adresses vérifiées » : le contrôle est annoncé, mais le plan ne le confirme pas. Le tampon ne prouve pas la vérification, et l’absence d’une adresse sur le plan ne prouve pas que Lucie Morel n’a jamais vécu ailleurs. Les deux adresses des Tilleuls restent possibles.', xr, y)
-print(f'PAGE 11 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+y = prose('Le relevé porte le tampon « Adresses vérifiées » : le contrôle est annoncé, mais le plan ne le confirme pas. Le tampon ne prouve pas la vérification, et l’absence d’une adresse sur le plan ne prouve pas que Lucie Morel n’a jamais vécu ailleurs. Les deux adresses des Tilleuls restent possibles.', xr, y)
+print(f'PAGE 11 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
 c.showPage()
 
@@ -692,35 +692,35 @@ xv = 12.0
 y = entete(xv, 'ÉNIGME 10', 'LE PORTRAIT ABSENT', head=D2HEAD)
 
 y = rubrique('RÉPONSE', y, xv)
-y = table(xv, y, [55.0, 45.0, 50.8], [('Personne', 'N° permanent', 'Portrait'),
+y = table(xv, y, [55.0, 45.0, 50.8], [('Personne', 'N° permanent', 'Portrait'),
                                       ('Nadia Moreau', 'R-162', 'D'),
                                       ('Nadir Moreau', 'R-196', 'C'),
                                       ('Adrien Morel', 'R-137', 'A'),
                                       ('Lucien Morel', 'R-275', 'B'),
                                       ('Élise Morand', 'R-308', 'absent')])
 y += 0.8
-y = para(['De qui manque-t-il le portrait ? Élise Morand — R-308.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['De qui manque-t-il le portrait ? Élise Morand — R-308.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
 y += 1.4
 
 y = rubrique('RAISONNEMENT', y, xv)
-y = prose('La règle de contrôle impose que les trois caractéristiques du portrait — lunettes, col, raie — concordent avec le signalement, et qu’un portrait ne soit attribué qu’une seule fois.', xv, y)
+y = prose('La règle de contrôle impose que les trois caractéristiques du portrait — lunettes, col, raie — concordent avec le signalement, et qu’un portrait ne soit attribué qu’une seule fois.', xv, y)
 y += 0.5
-y = bullets(['Nadia Moreau : lunettes rondes, col à revers, raie à gauche → carte D.',
-             'Nadir Moreau : sans lunettes, foulard, raie à droite → carte C.',
-             'Adrien Morel : lunettes rondes, foulard, raie à gauche → carte A.',
-             'Lucien Morel : lunettes rectangulaires, col à revers, raie à droite → carte B.'], xv, y)
+y = bullets(['Nadia Moreau : lunettes rondes, col à revers, raie à gauche → carte D.',
+             'Nadir Moreau : sans lunettes, foulard, raie à droite → carte C.',
+             'Adrien Morel : lunettes rondes, foulard, raie à gauche → carte A.',
+             'Lucien Morel : lunettes rectangulaires, col à revers, raie à droite → carte B.'], xv, y)
 y += 0.3
-y = prose('Élise Morand est signalée sans lunettes, col à revers, raie à droite. Aucune carte ne réunit ces trois traits : la carte C a un foulard, pas un col à revers. Son emplacement reste vide.', xv, y)
+y = prose('Élise Morand est signalée sans lunettes, col à revers, raie à droite. Aucune carte ne réunit ces trois traits : la carte C a un foulard, pas un col à revers. Son emplacement reste vide.', xv, y)
 y += 1.4
 
 y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xv)
-y = prose('La correspondance complète entre les cinq personnes et les quatre portraits, avec la mention « absent » pour la cinquième.', xv, y)
-y = para(['Portrait absent : Élise Morand — R-308.'], 'SS3', 12, LH_LIST, 0.0, xv, y)
+y = prose('La correspondance complète entre les cinq personnes et les quatre portraits, avec la mention « absent » pour la cinquième.', xv, y)
+y = para(['Portrait absent : Élise Morand — R-308.'], 'SS3', 12, LH_LIST, 0.0, xv, y)
 y += 1.4
 
 y = rubrique('POINT DE VIGILANCE', y, xv)
-y = prose('Un portrait absent n’est pas une disparition de personne : c’est une pièce manquante dans la planche de contrôle. Aucune conclusion sur ce qu’est devenue Élise Morand ne peut être tirée de cette seule absence.', xv, y)
-print(f'PAGE 12 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+y = prose('Un portrait absent n’est pas une personne disparue : c’est une pièce manquante dans la planche de contrôle. Aucune conclusion sur ce qu’est devenue Élise Morand ne peut être tirée de cette seule absence.', xv, y)
+print(f'PAGE 12 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
 c.showPage()
 
@@ -731,35 +731,35 @@ xr = 15.0
 y = entete(xr, 'ÉNIGME 11', 'LES SIGNATURES TÉMOINS', head=D2HEAD)
 
 y = rubrique('RÉPONSE', y, xr)
-y = para(['Bordereau en incohérence : C — Rectification de la date de naissance.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
-y = para(['Nom imprimé : Salomé Rivet.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
-y = para(['Paraphe : il correspond au modèle de Victor Lenoir.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y = para(['Bordereau en incohérence : C — Rectification de la date de naissance.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y = para(['Nom imprimé : Salomé Rivet.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
+y = para(['Paraphe : il correspond au modèle de Victor Lenoir.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
 y = para(['Cela ne prouve pas qui l’a tracé.'], 'SS3', 12, LH_PROSE, 0.0, xr, y)
 y += 1.4
 
 y = rubrique('RAISONNEMENT', y, xr)
-y = prose('La convention du service décrit trois repères fixes : un signe central, des traits placés dessous et un éventuel point final. Pour être conforme, le paraphe doit correspondre aux trois repères du modèle associé au nom imprimé.', xr, y)
+y = prose('La convention du service décrit trois repères fixes : un signe central, des traits placés dessous et un éventuel point final. Pour être conforme, le paraphe doit correspondre aux trois repères du modèle associé au nom imprimé.', xr, y)
 y += 0.5
 y = table(xr, y, [20.0, 33.0, 37.0, 22.0, 38.8], [('Modèle', 'Agent', 'Signe central', 'Traits', 'Point final'),
                                                   ('1', 'Agnès Borel', 'boucle fermée', 'un', 'présent'),
                                                   ('2', 'Victor Lenoir', 'boucle fermée', 'deux', 'absent'),
                                                   ('3', 'Salomé Rivet', 'angle ouvert', 'deux', 'présent')])
 y += 0.8
-y = bullets(['Bordereau A, imprimé Agnès Borel : boucle fermée, un trait, point présent — conforme au modèle 1.',
-             'Bordereau B, imprimé Victor Lenoir : boucle fermée, deux traits, point absent — conforme au modèle 2.',
-             'Bordereau C, imprimé Salomé Rivet : boucle fermée, deux traits, point absent — ce paraphe correspond au modèle de Victor Lenoir, incompatible avec le nom imprimé (le modèle 3 attend un angle ouvert et un point présent).'], xr, y)
+y = bullets(['Bordereau A, imprimé Agnès Borel : boucle fermée, un trait, point présent — conforme au modèle 1.',
+             'Bordereau B, imprimé Victor Lenoir : boucle fermée, deux traits, point absent — conforme au modèle 2.',
+             'Bordereau C, imprimé Salomé Rivet : boucle fermée, deux traits, point absent — ce paraphe correspond au modèle de Victor Lenoir, incompatible avec le nom imprimé (le modèle 3 attend un angle ouvert et un point présent).'], xr, y)
 y += 1.4
 
 y = rubrique('CE QUE VOUS DEVIEZ NOTER', y, xr)
-y = para(['Bordereau : C.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
-y = para(['Objet : Rectification de la date de naissance.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
-y = para(['Les deux noms : Salomé Rivet (imprimé), Victor Lenoir (modèle du paraphe).'], 'SS3', 12, LH_LIST, 0.0, xr, y)
-y = prose('Ce bordereau porte la mention « Remplace l’indication précédente » : l’indication précédente n’est pas jointe. Cette pièce manquante donne une raison de chercher un état antérieur de la date de naissance.', xr, y)
+y = para(['Bordereau : C.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = para(['Objet : Rectification de la date de naissance.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = para(['Les deux noms : Salomé Rivet (imprimé), Victor Lenoir (modèle du paraphe).'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+y = prose('Ce bordereau porte la mention « Remplace l’indication précédente » : l’indication précédente n’est pas jointe. Cette pièce manquante donne une raison de chercher un état antérieur de la date de naissance.', xr, y)
 y += 1.4
 
 y = rubrique('POINT DE VIGILANCE', y, xr)
-y = prose('Un paraphe incompatible avec le nom imprimé ne suffit pas à prouver une falsification. La comparaison établit un désaccord documentaire, sans identifier la personne qui a tracé le paraphe ni son intention. Dites « correspond au modèle de », jamais « a été signé par ».', xr, y)
-print(f'PAGE 13 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+y = prose('Un paraphe incompatible avec le nom imprimé ne suffit pas à prouver une falsification : la comparaison établit un désaccord documentaire. Le paraphe correspond au modèle de Victor Lenoir ; cela ne permet pas d’affirmer que Victor Lenoir l’a tracé, ni de connaître son intention.', xr, y)
+print(f'PAGE 13 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
 c.showPage()
 
@@ -770,27 +770,27 @@ xv = 12.0
 y = entete(xv, 'ÉNIGME 12', 'L’IDENTITÉ D’ORIGINE', head=D2HEAD)
 
 y = rubrique('RÉPONSE', y, xv)
-y = para(['Version retenue : D.'], 'SS3-B', 12, LH_PROSE, 0.0, xv, y)
-y = para(['Premier dossier de la série documentée : R-214 — Lucie Morel.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
-y = para(['Double d’expédition : expéditrice Lucie Morel.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Version retenue : D.'], 'SS3-B', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Premier dossier de la série documentée : R-214 — Lucie Morel.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
+y = para(['Double d’expédition : expéditrice Lucie Morel.'], 'SS3', 12, LH_PROSE, 0.0, xv, y)
 y += 0.5
 
 y = rubrique('RAISONNEMENT', y, xv)
-y = prose('Les deux extraits se rattachent au même dossier R-214 et décrivent l’état antérieur aux modifications : des repères à rapprocher, non deux sources indépendantes.', xv, y)
+y = prose('Les deux extraits se rattachent au même dossier R-214 et décrivent l’état antérieur aux modifications : des repères à rapprocher, et non deux sources indépendantes.', xv, y)
 y += 0.4
-y = bullets(['A — 21, rue des Tilleuls : numéro impair, contraire au relevé.',
-             'B — 14 mars 1997 : la date ne correspond pas au relevé (14 mars 1987).',
-             'C — 12, rue des Horlogers : la voie ne correspond pas au relevé (rue des Tilleuls) ; le plan confirme ensuite que cette adresse n’existe pas.',
-             'D — 14 mars 1987, 8, rue des Tilleuls : date, voie, côté pair et adresse existante concordent.'], xv, y)
+y = bullets(['A — 21, rue des Tilleuls : numéro impair, contraire au relevé.',
+             'B — 14 mars 1997 : la date ne correspond pas au relevé (14 mars 1987).',
+             'C — 12, rue des Horlogers : la voie ne correspond pas au relevé (rue des Tilleuls) ; le plan confirme ensuite que cette adresse n’existe pas.',
+             'D — 14 mars 1987, 8, rue des Tilleuls : date, voie, côté pair et adresse existante concordent.'], xv, y)
 y += 0.3
-y = prose('La trace 001 : R-214 est le premier dossier modifié de cette série.', xv, y)
+y = prose('La trace 001 : R-214 est le premier dossier modifié de cette série.', xv, y)
 y += 0.4
-y = prose('Au dos du feuillet, le double d’expédition mentionne un pli « Enveloppe grise — invitation à consulter les archives » et, dans la case « Expéditrice », un nom : Lucie Morel.', xv, y)
-y += 0.8
+y = prose('Au dos du feuillet, le double d’expédition mentionne un pli « Enveloppe grise — invitation à consulter les archives » et, dans la case « Expéditrice », un nom : Lucie Morel.', xv, y)
+y += 0.5
 
 y = rubrique('POINT DE VIGILANCE', y, xv)
-y = prose('Version D : conforme aux pièces antérieures aux modifications, sans preuve définitive. Consigne : substitution volontaire et retrait du classement courant, jamais présentée comme une destruction. Plan de l’énigme 09 : vérification complémentaire, pas une étape obligatoire.', xv, y)
-y += 0.8
+y = prose('Version D : conforme aux pièces antérieures aux modifications, sans preuve définitive. Consigne : substitution volontaire et retrait du classement courant, et non une destruction. Plan de l’énigme 09 : vérification complémentaire, pas une étape obligatoire.', xv, y)
+y += 0.5
 
 y = rubrique('BILAN DU DOSSIER 02', y, xv)
 gut = 6.0
@@ -798,19 +798,19 @@ col_w = (150.8 - gut) / 2
 y0 = y
 yA = para(['Ce qui est établi'], 'SS3-SB', 12, LH_LAB, 0.02, xv, y0)
 yA += 0.1
-yA = bullets(['R-214 : deux dates de naissance incompatibles : 14 mars 1987 / 14 mars 1997.',
-              'Enveloppe R-214 dans la case 05 ; carte de classement déplacée.',
-              'Adresse « 12, rue des Horlogers » absente du plan.',
+yA = bullets(['Dates de naissance incompatibles : 14 mars 1987 / 14 mars 1997.',
+              'Enveloppe R-214 dans la case 05 ; carte de renvoi déplacée.',
+              'Adresse « 12, rue des Horlogers » absente du plan.',
               'Portrait d’Élise Morand (R-308) absent de la planche.',
-              'Bordereau C : paraphe Victor Lenoir, nom imprimé Salomé Rivet.',
-              'Version D conforme ; R-214 premier dossier ; invitation de Lucie Morel.',
-              'La version antérieure documentée porte la date du 14 mars 1987.'],
+              'Bordereau C : paraphe conforme au modèle de Victor Lenoir, mais nom imprimé Salomé Rivet.',
+              'Version D conforme aux pièces antérieures ; R-214 premier dossier.',
+              'La version antérieure documentée porte la date du 14 mars 1987.'],
              xv, yA, maxw_mm=col_w, gap=0.02)
 yB = para(['Ce qui reste inconnu'], 'SS3-SB', 12, LH_LAB, 0.02, xv + col_w + gut, y0)
 yB += 0.1
 yB = bullets(['L’histoire complète des modifications reste à établir.',
-              'Qui a déplacé la carte de classement, et depuis quand.',
-              'Qui a apposé le tampon « Adresses vérifiées ».',
+              'Qui a déplacé la carte de renvoi, et depuis quand.',
+              'Qui a apposé le tampon « Adresses vérifiées ».',
               'Ce qu’il en est d’Élise Morand.',
               'Qui a tracé le paraphe du bordereau C, et pourquoi.',
               'Qui a réalisé les substitutions, et pour quel motif.',
@@ -818,10 +818,10 @@ yB = bullets(['L’histoire complète des modifications reste à établir.',
              xv + col_w + gut, yB, maxw_mm=col_w, gap=0.02)
 y = max(yA, yB)
 y += 0.1
-y = prose('Précision finale : ces pièces relient Lucie Morel à l’invitation initiale, sans identifier l’auteur des modifications.', xv, y, lh=14.5)
-print(f'PAGE 14 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+y = prose('Précision finale : ces pièces relient Lucie Morel à l’invitation initiale, sans identifier l’auteur des modifications.', xv, y, lh=14.5)
+print(f'PAGE 14 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
 c.showPage()
 
 c.save()
-print('PDF écrit :', OUT)
+print('PDF écrit :', OUT)

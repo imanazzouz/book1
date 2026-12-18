@@ -434,7 +434,7 @@ ytop += 1.2
 
 # --- DOCUMENT A : registre de préparation ---
 in_x = xv + 2.25
-doc_top, cy = cadre(xv, 'DOCUMENT A — REGISTRE DE PRÉPARATION', ytop)
+doc_top, cy = cadre(xv, 'DOCUMENT A — REGISTRE DE PRÉPARATION', ytop)
 cy = para(wrap("Une référence manque dans cette série de préparation.", 12, 146.3), 'SS3', 12, 16, 0.0, in_x, cy)
 cy += 1.0
 row_h = 7.2
@@ -471,12 +471,12 @@ ytop = fermer_cadre(xv, doc_top, cy)
 
 # --- DOCUMENT B : fiches de demande ---
 ytop += 1.4
-doc_top, cy = cadre(xv, 'DOCUMENT B — FICHES DE DEMANDE', ytop)
+doc_top, cy = cadre(xv, 'DOCUMENT B — FICHES DE DEMANDE', ytop)
 FW = (146.3 - 2*4.0)/3
 FH = 18.9
-fiches = [('Fiche 1', 'Référence : A-180', 'Statut : À consulter'),
-          ('Fiche 2', 'Référence : A-184', 'Statut : Transféré'),
-          ('Fiche 3', 'Référence : A-184', 'Statut : À consulter')]
+fiches = [('Fiche 1', 'Référence : A-180', 'Statut : À consulter'),
+          ('Fiche 2', 'Référence : A-184', 'Statut : Transféré'),
+          ('Fiche 3', 'Référence : A-184', 'Statut : À consulter')]
 for k, (t1, t2, t3) in enumerate(fiches):
     fx = in_x + k*(FW+4.0)
     c.setStrokeGray(0.4)
@@ -496,9 +496,9 @@ ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
 ytop += 0.5
 ytop = para(wrap("Complétez la référence manquante, puis retrouvez la fiche correspondante encore disponible à la consultation.", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xv, ytop)
 ytop += 0.5
-champr([('Référence complétée : ', 0.0), ('_'*20, TRAIT)], ytop, xv)
+champr([('Référence complétée : ', 0.0), ('_'*20, TRAIT)], ytop, xv)
 ytop += 16*MMp + 1.0
-champr([('Fiche retenue : ', 0.0), ('_'*20, TRAIT)], ytop, xv)
+champr([('Fiche retenue : ', 0.0), ('_'*20, TRAIT)], ytop, xv)
 ytop += 16*MMp
 
 # --- conservation ---
@@ -506,7 +506,7 @@ ytop += 1.2
 ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
 ytop += 0.4
 ytop = para(['Notez cette référence dans votre carnet d’enquête.'], 'SS3', 12, 16, 0.0, xv, ytop)
-print(f'ÉNIGME 01 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+print(f'ÉNIGME 01 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
@@ -519,7 +519,7 @@ ytop += 1.2
 
 # --- DOCUMENT A : badges retrouvés ---
 in_x = xr + 2.25
-doc_top, cy = cadre(xr, 'DOCUMENT A — BADGES RETROUVÉS', ytop)
+doc_top, cy = cadre(xr, 'DOCUMENT A — BADGES RETROUVÉS', ytop)
 BADGE_W, BADGE_H = 58.0, 12.0
 BADGE_HGAP, BADGE_VGAP = 10.0, 2.0
 bx0 = in_x + (146.3 - (2*BADGE_W + BADGE_HGAP))/2
@@ -538,7 +538,7 @@ ytop = fermer_cadre(xr, doc_top, cy)
 
 # --- DOCUMENT B : fiche d’attribution ---
 ytop += 1.4
-doc_top, cy = cadre(xr, 'DOCUMENT B — FICHE D’ATTRIBUTION', ytop)
+doc_top, cy = cadre(xr, 'DOCUMENT B — FICHE D’ATTRIBUTION', ytop)
 cy = para(['Nora, Sami, Camille et Émile'], 'SS3', 12, 16, 0.0, in_x, cy)
 cy += 0.8
 cy = para(['RÈGLE'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
@@ -559,7 +559,7 @@ ytop = fermer_cadre(xr, doc_top, cy)
 ytop += 1.4
 ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
 ytop += 0.5
-ytop = para(wrap("À qui appartient officiellement chaque badge ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xr, ytop)
+ytop = para(wrap("À qui appartient officiellement chaque badge ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xr, ytop)
 ytop += 1.0
 TAB_LH = 16.0
 row_h = TAB_LH*MMp + 2*0.78
@@ -595,7 +595,7 @@ ytop += 1.2
 ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
 ytop += 0.4
 ytop = para(['Conservez ce tableau complété dans votre carnet d’enquête.'], 'SS3', 12, 16, 0.0, xr, ytop)
-print(f'ÉNIGME 02 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+print(f'ÉNIGME 02 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
@@ -608,28 +608,28 @@ ytop += 1.2
 
 # --- DOCUMENT A : note de maintenance ---
 in_x = xv + 2.25
-doc_top, cy = cadre(xv, 'DOCUMENT A — NOTE DE MAINTENANCE', ytop)
+doc_top, cy = cadre(xv, 'DOCUMENT A — NOTE DE MAINTENANCE', ytop)
 cy = para(['L’horloge du lecteur de badges avance de huit minutes.'], 'SS3', 12, 16, 0.0, in_x, cy)
 cy += 0.6
 cy = para(['L’heure de fermeture indiquée ci-dessous est donnée en heure réelle.'], 'SS3', 12, 16, 0.0, in_x, cy)
 cy += 1.0
 cy = para(['HEURE DE FERMETURE'], 'SS3-SB', 11, 13, 0.12, in_x, cy)
 cy += 0.3
-cy = para(['22 h 00'], 'SS3', 12, 16, 0.0, in_x, cy)
+cy = para(['22 h 00'], 'SS3', 12, 16, 0.0, in_x, cy)
 ytop = fermer_cadre(xv, doc_top, cy)
 
 # --- DOCUMENT B : journal des accès ---
 ytop += 1.4
-doc_top, cy = cadre(xv, 'DOCUMENT B — JOURNAL DES ACCÈS', ytop)
+doc_top, cy = cadre(xv, 'DOCUMENT B — JOURNAL DES ACCÈS', ytop)
 row_h = 7.2
 pad = (row_h - 16*MMp)/2
 tab_x, tab_w = in_x, 146.3
 c1, c2 = 42.0, 28.0
 trows = [('Heure enregistrée', 'SS3-SB', 'Badge', 'SS3-SB', 'Mouvement', 'SS3-SB'),
-         ('21 h 50', 'SS3', '8624', 'SS3', 'Sortie', 'SS3'),
-         ('21 h 59', 'SS3', '4172', 'SS3', 'Sortie', 'SS3'),
-         ('22 h 05', 'SS3', '2965', 'SS3', 'Sortie', 'SS3'),
-         ('22 h 14', 'SS3', '5831', 'SS3', 'Entrée', 'SS3')]
+         ('21 h 50', 'SS3', '8624', 'SS3', 'Sortie', 'SS3'),
+         ('21 h 59', 'SS3', '4172', 'SS3', 'Sortie', 'SS3'),
+         ('22 h 05', 'SS3', '2965', 'SS3', 'Sortie', 'SS3'),
+         ('22 h 14', 'SS3', '5831', 'SS3', 'Entrée', 'SS3')]
 tab_top = cy
 for i, row in enumerate(trows):
     rt = tab_top + i*row_h
@@ -655,13 +655,13 @@ ytop = fermer_cadre(xv, doc_top, cy)
 ytop += 1.4
 ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
 ytop += 0.5
-ytop = para(wrap("Quel badge a servi à entrer après la fermeture ? Retrouvez également son propriétaire officiel et l’heure réelle de cette entrée.", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xv, ytop)
+ytop = para(wrap("Quel badge a servi à entrer après la fermeture ? Retrouvez également son propriétaire officiel et l’heure réelle de cette entrée.", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xv, ytop)
 ytop += 0.5
-champr([('Badge : ', 0.0), ('_'*20, TRAIT)], ytop, xv)
+champr([('Badge : ', 0.0), ('_'*20, TRAIT)], ytop, xv)
 ytop += 16*MMp + 1.0
-champr([('Propriétaire officiel : ', 0.0), ('_'*20, TRAIT)], ytop, xv)
+champr([('Propriétaire officiel : ', 0.0), ('_'*20, TRAIT)], ytop, xv)
 ytop += 16*MMp + 1.0
-champr([('Heure réelle : ', 0.0), ('_'*6, TRAIT), (' h ', 0.0), ('_'*6, TRAIT)], ytop, xv)
+champr([('Heure réelle : ', 0.0), ('_'*6, TRAIT), (' h ', 0.0), ('_'*6, TRAIT)], ytop, xv)
 ytop += 16*MMp
 
 # --- conservation ---
@@ -669,7 +669,7 @@ ytop += 1.2
 ytop = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
 ytop += 0.4
 ytop = para(['Notez ces trois éléments dans votre carnet d’enquête.'], 'SS3', 12, 16, 0.0, xv, ytop)
-print(f'ÉNIGME 03 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+print(f'ÉNIGME 03 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
@@ -688,8 +688,8 @@ ytop += 1.6
 
 # --- DOCUMENT A : note de permanence ---
 in_x = xr + 2.25
-doc_top, cy = cadre(xr, 'DOCUMENT A — NOTE DE PERMANENCE', ytop, pad=2.0)
-cy = para(['Repère documentaire : R-2'], 'SS3', 12, 16, 0.0, in_x, cy)
+doc_top, cy = cadre(xr, 'DOCUMENT A — NOTE DE PERMANENCE', ytop, pad=2.0)
+cy = para(['Repère documentaire : R-2'], 'SS3', 12, 16, 0.0, in_x, cy)
 cy += 1.0
 for k, ln in enumerate(['Préparez les dossiers demandés avant chaque relève.',
                         'Laissez les registres sur le bureau d’accueil.',
@@ -704,9 +704,9 @@ ytop = fermer_cadre(xr, doc_top, cy, pad=2.0)
 ytop += 1.8
 ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
 ytop += 0.6
-ytop = para(wrap("Quel document devez-vous récupérer ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xr, ytop)
+ytop = para(wrap("Quel document devez-vous récupérer ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xr, ytop)
 ytop += 1.0
-ytop = para(['Mot obtenu :'], 'SS3', 12, 16, 0.0, xr, ytop)
+ytop = para(['Mot obtenu :'], 'SS3', 12, 16, 0.0, xr, ytop)
 ytop += 0.2
 for k in range(4):
     bx = xr + k*(9.0 + 6.0)
@@ -720,7 +720,7 @@ ytop += 1.8
 ytop = para(['Le repère R-2 vous permettra de reconnaître le document associé.'], 'SS3', 12, 16, 0.0, xr, ytop)
 ytop += 1.2
 ytop = para(['L’indication vous donne une direction. Pas le nom de la personne qui l’a laissée.'], 'SS3', 12, 16, 0.0, xr, ytop)
-print(f'ÉNIGME 04 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+print(f'ÉNIGME 04 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
@@ -728,13 +728,13 @@ c.showPage()
 xv = 12.0
 ytop = entete(xv, 'LE PLAN INTERDIT', '05')
 
-ytop = para(wrap("Dans le tiroir inférieur, le document porte bien le repère R-2. L’indication était exacte. Elle vous conduit maintenant au-delà de l’accueil, vers le sas intérieur. Vous dépliez le plan : les passages sont dessinés avec précision, mais tous ne vous sont pas accessibles.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
+ytop = para(wrap("Dans le tiroir inférieur, le document porte bien le repère R-2. L’indication était exacte. Elle vous conduit maintenant au-delà de l’accueil, vers le sas intérieur. Vous dépliez le plan : les passages sont dessinés avec précision, mais tous ne vous sont pas accessibles.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
 ytop += 1.0
 
 # --- DOCUMENT A : plan de circulation (schéma vectoriel) ---
 in_x = xv + 2.25
-doc_top, cy = cadre(xv, 'DOCUMENT A — PLAN DE CIRCULATION', ytop)
-cy = para(['Repère : R-2'], 'SS3', 12, 16, 0.0, in_x, cy)
+doc_top, cy = cadre(xv, 'DOCUMENT A — PLAN DE CIRCULATION', ytop)
+cy = para(['Repère : R-2'], 'SS3', 12, 16, 0.0, in_x, cy)
 cy += 0.6
 svg_top = cy
 
@@ -783,19 +783,19 @@ stext('LÉGENDE', 'SS3-SB', 10, 0.14, sx(1), sy(41.3))
 c.setStrokeGray(0.4)
 c.setLineWidth(0.25*MM)
 c.line(sx(1)*MM, Y(sy(44.5)), sx(13)*MM, Y(sy(44.5)))
-stext('Trait continu : passage ouvert.', 'SS3', 11.5, 0.0, sx(16), sy(45.9))
+stext('Trait continu : passage ouvert.', 'SS3', 11.5, 0.0, sx(16), sy(45.9))
 c.line(sx(1)*MM, Y(sy(48.7)), sx(13)*MM, Y(sy(48.7)))
 c.setLineWidth(0.3*MM)
 c.line(sx(5.4)*MM, Y(sy(47.1)), sx(8.6)*MM, Y(sy(50.3)))
 c.line(sx(5.4)*MM, Y(sy(50.3)), sx(8.6)*MM, Y(sy(47.1)))
-stext('Trait barré d’un X : passage fermé.', 'SS3', 11.5, 0.0, sx(16), sy(50.5))
+stext('Trait barré d’un X : passage fermé.', 'SS3', 11.5, 0.0, sx(16), sy(50.5))
 
 cy = svg_top + 51.8
 ytop = fermer_cadre(xv, doc_top, cy)
 
 # --- DOCUMENT B : avis de maintenance ---
 ytop += 1.4
-doc_top, cy = cadre(xv, 'DOCUMENT B — AVIS DE MAINTENANCE', ytop, pad=1.5)
+doc_top, cy = cadre(xv, 'DOCUMENT B — AVIS DE MAINTENANCE', ytop, pad=1.5)
 cy = para(wrap("La salle de tri est interdite au public. Aucun équipement de protection n’est disponible dans le hall.", 12, 146.3), 'SS3', 12, 16, 0.0, in_x, cy)
 ytop = fermer_cadre(xv, doc_top, cy, pad=1.5)
 
@@ -819,14 +819,14 @@ for k, ln in enumerate(['Partez de l’accueil.',
 ytop += 1.4
 ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
 ytop += 0.4
-ytop = para(wrap("Quel itinéraire respecte toutes les contraintes ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xv, ytop)
+ytop = para(wrap("Quel itinéraire respecte toutes les contraintes ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xv, ytop)
 ytop += 0.4
 ytop = para(wrap("Écrivez les pièces traversées dans l’ordre, en incluant le départ et l’arrivée. Vous pouvez aussi tracer votre trajet au crayon.", 12), 'SS3', 12, 16, 0.0, xv, ytop)
 ytop += 0.6
 ytop = para(['_'*48], 'SS3', 12, 13, TRAIT, xv, ytop)
 ytop += 0.8
 ytop = para(['_'*48], 'SS3', 12, 13, TRAIT, xv, ytop)
-print(f'ÉNIGME 05 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+print(f'ÉNIGME 05 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
@@ -834,12 +834,12 @@ c.showPage()
 xr = 15.0
 ytop = entete(xr, 'LA PORTE SANS NOM', '06')
 
-ytop = para(wrap("Dans le sas intérieur, quatre portes portent seulement les repères I, II, III et IV. Un répertoire indique où sont conservés les dossiers d’incident. Vous avez maintenant assez d’éléments pour retrouver celui qui vous intéresse. Pas encore pour expliquer ce qui s’est passé cette nuit-là.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
+ytop = para(wrap("Dans le sas intérieur, quatre portes affichent seulement les repères I, II, III et IV. Un répertoire indique où sont conservés les dossiers d’incident. Vous avez maintenant assez d’éléments pour retrouver celui qui vous intéresse. Pas encore pour expliquer ce qui s’est passé cette nuit-là.", 12), 'SS3', 12, 16, 0.0, xr, ytop)
 ytop += 1.0
 
 # --- DOCUMENT A : répertoire des dossiers d’incident ---
 in_x = xr + 2.25
-doc_top, cy = cadre(xr, 'DOCUMENT A — RÉPERTOIRE DES DOSSIERS D’INCIDENT', ytop, pad=1.2)
+doc_top, cy = cadre(xr, 'DOCUMENT A — RÉPERTOIRE DES DOSSIERS D’INCIDENT', ytop, pad=1.2)
 cy = para(wrap("Ce répertoire classe les signalements liés aux accès et aux chemises consultées. Il indique la salle où chaque dossier est conservé. Plusieurs signalements peuvent concerner une même référence ou un même badge.", 12, 146.3), 'SS3', 12, 15, 0.0, in_x, cy)
 cy += 0.4
 pad = 0.5
@@ -882,20 +882,20 @@ ytop = para(wrap("Retrouvez le dossier lié à la chemise recherchée et à l’
 ytop += 0.5
 ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
 ytop += 0.3
-ytop = para(wrap("Derrière quelle porte se trouve le dossier à consulter ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 15, 0.0, xr, ytop)
+ytop = para(wrap("Derrière quelle porte se trouve le dossier à consulter ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 15, 0.0, xr, ytop)
 ytop += 0.3
-champr([('Porte : ', 0.0), ('_'*20, TRAIT)], ytop, xr)
+champr([('Porte : ', 0.0), ('_'*20, TRAIT)], ytop, xr)
 ytop += 15*MMp
 
 # --- relevé final ---
 ytop += 0.8
-ytop = para(['RELEVÉ FINAL — CE QUI EST ÉTABLI'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
+ytop = para(['RELEVÉ FINAL — CE QUI EST ÉTABLI'], 'SS3-SB', 11, 13, 0.12, xr, ytop)
 ytop += 0.3
-champr([('Badge utilisé : ', 0.0), ('_'*20, TRAIT)], ytop, xr)
+champr([('Badge utilisé : ', 0.0), ('_'*20, TRAIT)], ytop, xr)
 ytop += 15*MMp + 0.4
-champr([('Propriétaire officiel : ', 0.0), ('_'*20, TRAIT)], ytop, xr)
+champr([('Propriétaire officiel : ', 0.0), ('_'*20, TRAIT)], ytop, xr)
 ytop += 15*MMp + 0.4
-champr([('Heure réelle de l’entrée : ', 0.0), ('_'*6, TRAIT), (' h ', 0.0), ('_'*6, TRAIT)], ytop, xr)
+champr([('Heure réelle de l’entrée : ', 0.0), ('_'*6, TRAIT), (' h ', 0.0), ('_'*6, TRAIT)], ytop, xr)
 ytop += 15*MMp + 0.6
 ytop = para(wrap("Ces éléments prouvent qu’un badge a été utilisé après la fermeture. Ils ne prouvent pas qui le portait.", 12), 'SS3', 12, 15, 0.0, xr, ytop)
 
@@ -911,18 +911,18 @@ ytop = para(wrap("Vous relevez le repère de la porte, puis consultez une ancien
 ytop += 0.5
 ytop = para(wrap("Une ligne y a été effacée. Pas les autres.", 12), 'SS3', 12, 15, 0.0, xr, ytop)
 ytop += 0.5
-ytop = para(wrap("Sous la lumière du sas, vous parvenez encore à lire les mots : “Salle des identités”. Le repère voisin est celui que vous venez de noter.", 12), 'SS3', 12, 15, 0.0, xr, ytop)
+ytop = para(wrap("Sous la lumière du sas, vous parvenez encore à lire les mots : « Salle des identités ». Le repère voisin est celui que vous venez de noter.", 12), 'SS3', 12, 15, 0.0, xr, ytop)
 ytop += 0.5
 ytop = para(wrap("Vous avez retrouvé la salle.", 12), 'SS3', 12, 15, 0.0, xr, ytop)
 ytop += 0.5
 ytop = para(wrap("Quelqu’un avait retiré son nom de la liste.", 12), 'SS3', 12, 15, 0.0, xr, ytop)
-print(f'ÉNIGME 06 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+print(f'ÉNIGME 06 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
 # ================= PAGE 12 : DOSSIER 02 — ÉNIGME 07 (verso) =================
 def vignette(x, y, w=13.0, h=12.0):
-    """Vignette de portrait : silhouette humaine neutre, identique sur les deux fiches."""
+    """Vignette de portrait : silhouette humaine neutre, identique sur les deux fiches."""
     c.setStrokeGray(0.4)
     c.setLineWidth(0.2*MM)
     c.rect(x*MM, Y(y+h), w*MM, h*MM, stroke=1, fill=0)
@@ -932,31 +932,31 @@ def vignette(x, y, w=13.0, h=12.0):
     c.wedge((cx-4.2)*MM, Y(y+11.0+4.2), (cx+4.2)*MM, Y(y+11.0-4.2), 0, 180, stroke=0, fill=1)
 
 xv = 12.0
-ytop = entete(xv, 'DEUX FICHES POUR UN VISAGE', '07', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
+ytop = entete(xv, 'DEUX FICHES POUR UN VISAGE', '07', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
 
-ytop = para(wrap("La porte IV s’ouvre sur des rangées de dossiers individuels. Sur une table, une chemise porte la référence A-184. Vous l’ouvrez : le journal des accès y accompagne deux fiches de population.", 12), 'SS3', 12, 14.5, 0.0, xv, ytop)
+ytop = para(wrap("La porte IV s’ouvre sur des rangées de dossiers individuels. Sur une table, une chemise porte la référence A-184. Vous l’ouvrez : le journal des accès y accompagne deux fiches de population.", 12), 'SS3', 12, 14.5, 0.0, xv, ytop)
 ytop += 0.6
 ytop = para(wrap("Le même visage apparaît sur les deux. Le nom aussi. Vous commencez par y voir deux mises à jour ordinaires.", 12), 'SS3', 12, 14.5, 0.0, xv, ytop)
 ytop += 0.8
 
 # --- DOCUMENT A : règle du service ---
 in_x = xv + 2.25
-doc_top, cy = cadre(xv, 'DOCUMENT A — RÈGLE DU SERVICE', ytop, pad=1.4)
+doc_top, cy = cadre(xv, 'DOCUMENT A — RÈGLE DU SERVICE', ytop, pad=1.4)
 cy = para(wrap("Les mises à jour ordinaires peuvent modifier le domicile et l’activité professionnelle. Les données de naissance sont des données fixes du dossier.", 12, 146.3), 'SS3', 12, 14.5, 0.0, in_x, cy)
 ytop = fermer_cadre(xv, doc_top, cy, pad=1.4)
 
 # --- DOCUMENT B : les deux fiches ---
 ytop += 0.6
-doc_top, cy = cadre(xv, 'DOCUMENT B — LES DEUX FICHES', ytop)
+doc_top, cy = cadre(xv, 'DOCUMENT B — LES DEUX FICHES', ytop)
 fy0 = cy
 FW, FGUT, FH = 71.5, 3.3, 47.0
 FICHES = [
-    ('FICHE A', ['Numéro permanent : R-214', 'Nom : MOREL', 'Prénom : Lucie',
-                 'Date de naissance : 14 mars 1987', 'Adresse : 8, rue des Tilleuls',
-                 'Profession : Relieuse']),
-    ('FICHE B', ['Numéro permanent : R-214', 'Nom : MOREL', 'Prénom : Lucie',
-                 'Date de naissance : 14 mars 1997', 'Adresse : 21, rue des Tilleuls',
-                 'Profession : Employée municipale']),
+    ('FICHE A', ['Numéro permanent : R-214', 'Nom : MOREL', 'Prénom : Lucie',
+                 'Date de naissance : 14 mars 1987', 'Adresse : 8, rue des Tilleuls',
+                 'Profession : Relieuse']),
+    ('FICHE B', ['Numéro permanent : R-214', 'Nom : MOREL', 'Prénom : Lucie',
+                 'Date de naissance : 14 mars 1997', 'Adresse : 21, rue des Tilleuls',
+                 'Profession : Employée municipale']),
 ]
 for k, (lbl, lignes) in enumerate(FICHES):
     fx = in_x + k*(FW + FGUT)
@@ -978,9 +978,9 @@ ytop += 0.8
 ytop = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
 ytop += 0.3
 ytop = para(['Les deux fiches présentent plusieurs différences.'], 'SS3', 12, 16, 0.0, xv, ytop)
-ytop = para(wrap("Quelle différence entre les deux fiches ne relève pas d’une mise à jour ordinaire ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xv, ytop)
+ytop = para(wrap("Quelle différence ne relève pas d’une mise à jour ordinaire ?", 12, ttf='ss3-600.ttf'), 'SS3-SB', 12, 16, 0.0, xv, ytop)
 ytop += 0.3
-for lab in ['Rubrique en contradiction :', 'Valeur sur la fiche A :', 'Valeur sur la fiche B :']:
+for lab in ['Rubrique en contradiction :', 'Valeur sur la fiche A :', 'Valeur sur la fiche B :']:
     ytop = para([lab], 'SS3', 12, 13.5, 0.0, xv, ytop)
     ytop = para(['_'*40], 'SS3', 12, 13.5, TRAIT, xv, ytop)
     ytop += 0.05
@@ -999,16 +999,16 @@ c.line(xv*MM, Y(ytop+0.125), (xv+150.8)*MM, Y(ytop+0.125))
 ytop += 0.25 + 0.5
 ytop = para(['CONCLUSION NARRATIVE'], 'SS3-SB', 11, 13, 0.12, xv, ytop)
 ytop += 0.25
-ytop = para(wrap("Vous laissez les deux fiches ouvertes côte à côte : deux données censées rester identiques ne concordent pas.", 12, 150.8), 'SS3', 12, 13.5, 0.0, xv, ytop)
+ytop = para(wrap("Vous laissez les deux fiches ouvertes côte à côte : deux données censées rester identiques ne concordent pas.", 12, 150.8), 'SS3', 12, 13.5, 0.0, xv, ytop)
 ytop += 0.3
 ytop = para(['Rien, à ce stade, ne permet de choisir laquelle croire.'], 'SS3', 12, 13.5, 0.0, xv, ytop)
-print(f'ÉNIGME 07 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+print(f'ÉNIGME 07 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
 # ================= PAGE 13 : DOSSIER 02 — ÉNIGME 08 (recto) =================
 xr = 15.0
-ytop = entete(xr, 'LES NOMS DÉPLACÉS', '08', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
+ytop = entete(xr, 'LES NOMS DÉPLACÉS', '08', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
 COLW = 73.4
 c1x, c2x = xr, xr + COLW + 4.0
 INNERW = COLW - 4.5
@@ -1016,7 +1016,7 @@ INNERW = COLW - 4.5
 # --- colonne 1 : récit + document A (consigne de classement) ---
 y1 = ytop
 for i, t in enumerate([
-    "Le meuble voisin porte une étiquette : “Pièces complémentaires”. Six cartes de renvoi ont été retirées de leurs cases et déposées sur une tablette.",
+    "Le meuble voisin porte une étiquette : « Pièces complémentaires ». Six cartes de renvoi ont été retirées de leurs cases et déposées sur une tablette.",
     "Vous reconnaissez le nom de Lucie Morel.",
     "Une consigne fixée au meuble permet de retrouver la place de chaque carte. Il reste à vérifier où la sienne devrait se trouver.",
 ]):
@@ -1031,7 +1031,7 @@ for i, t in enumerate([
     "Lorsque plusieurs personnes portent le même nom, classez-les par prénom, toujours dans l’ordre alphabétique.",
     "Comparez les lettres de gauche à droite. Si un nom ou un prénom est le début exact d’un autre, le plus court vient en premier.",
     "Les numéros permanents servent à identifier les dossiers. Ils ne déterminent pas l’ordre de classement.",
-    "Repère alphabétique :",
+    "Repère alphabétique :",
     "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z",
 ]):
     if i:
@@ -1091,16 +1091,16 @@ for r in range(6):
 y2 = tbl_top + 7*row_h
 
 y2 += 0.55
-y2 = para(wrap("Dans quelle case la carte de Lucie Morel doit-elle être rangée ?", 12, COLW, ttf='ss3-600.ttf'), 'SS3-SB', 12, 14.5, 0.0, c2x, y2)
-champr([('Case : ', 0.0), ('_'*20, TRAIT)], y2, c2x)
+y2 = para(wrap("Dans quelle case la carte de Lucie Morel doit-elle être rangée ?", 12, COLW, ttf='ss3-600.ttf'), 'SS3-SB', 12, 14.5, 0.0, c2x, y2)
+champr([('Case : ', 0.0), ('_'*20, TRAIT)], y2, c2x)
 y2 += 5.65
 
 # --- bas de page pleine largeur : à conserver + transition ---
 y3 = max(y1, y2) + 0.6
 y3 = para(['À CONSERVER'], 'SS3-SB', 11, 13, 0.12, xr, y3)
 y3 += 0.25
-y3 = para(['Notez dans votre carnet :'], 'SS3', 12, 14.5, 0.0, xr, y3)
-champr([('“R-214 — Pièces complémentaires — Case ', 0.0), ('______', TRAIT), ('”.', 0.0)], y3, xr)
+y3 = para(['Notez dans votre carnet :'], 'SS3', 12, 14.5, 0.0, xr, y3)
+champr([('«\u00A0R-214 — Pièces complémentaires — Case ', 0.0), ('______', TRAIT), ('\u00A0».', 0.0)], y3, xr)
 y3 += 5.65
 y3 += 0.6
 c.setStrokeGray(0.4)
@@ -1122,13 +1122,13 @@ assert len({(t[0], t[1]) for t in CARTES}) == 6
 assert [t[2] for t in _ordre].count('R-214') == 1
 assert sorted(t[0] for t in CARTES) == sorted(['MOREL', 'MOREAU', 'MORAND'] + ['MOREL', 'MOREL', 'MOREAU'])
 
-print(f'ÉNIGME 08 : colonne 1 à {y1:.1f} mm · colonne 2 à {y2:.1f} mm · fin du contenu à {y3:.1f} mm (limite 239 mm)')
+print(f'ÉNIGME 08 : colonne 1 à {y1:.1f} mm · colonne 2 à {y2:.1f} mm · fin du contenu à {y3:.1f} mm (limite 239 mm)')
 assert y3 <= 238.5, y3
 c.showPage()
 
 # ================= PAGE 14 : DOSSIER 02 — ÉNIGME 09 (verso) =================
 xv = 12.0
-ytop = entete(xv, 'L’ADRESSE IMPOSSIBLE', '09', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
+ytop = entete(xv, 'L’ADRESSE IMPOSSIBLE', '09', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
 COLW = 73.4
 c1x, c2x = xv, xv + COLW + 4.0
 
@@ -1142,10 +1142,10 @@ for i, t in enumerate([
         y1 += 0.4
     y1 = para(wrap(t, 12, COLW), 'SS3', 12, 14, 0.0, c1x, y1)
 
-ADRESSES = ['A — 8, rue des Tilleuls', 'B — 21, rue des Tilleuls',
-            'C — 12, rue des Horlogers', 'D — 7, passage des Verriers']
+ADRESSES = ['A — 8, rue des Tilleuls', 'B — 21, rue des Tilleuls',
+            'C — 12, rue des Horlogers', 'D — 7, passage des Verriers']
 y2 = ytop
-doc_top, cy = cadre(c2x, ['DOCUMENT A — ADRESSES', 'ASSOCIÉES AU DOSSIER R-214'], y2, pad=1.3, width=COLW)
+doc_top, cy = cadre(c2x, ['DOCUMENT A — ADRESSES', 'ASSOCIÉES AU DOSSIER R-214'], y2, pad=1.3, width=COLW)
 for a in ADRESSES:
     cy = para([a], 'SS3', 12, 14, 0.0, c2x+2.25, cy)
 cy += 0.4
@@ -1160,8 +1160,8 @@ yz1 = max(y1, y2)
 
 # --- zone 2 : document B pleine largeur (notice + plan + légende) ---
 yz = yz1 + 0.4
-doc_top, cy = cadre(xv, 'DOCUMENT B — PLAN DE CONTRÔLE DU SECTEUR', yz, pad=1.3)
-cy = para(['Notice :'], 'SS3-SB', 11, 13, 0.12, xv+2.25, cy)
+doc_top, cy = cadre(xv, 'DOCUMENT B — PLAN DE CONTRÔLE DU SECTEUR', yz, pad=1.3)
+cy = para(['Notice :'], 'SS3-SB', 11, 13, 0.12, xv+2.25, cy)
 cy += 0.2
 cy = para(wrap("Ce plan représente l’intégralité des adresses des trois voies au moment de l’établissement du relevé. Chaque rectangle numéroté correspond à une adresse existante. Il n’existe aucune adresse supplémentaire sur ces voies.", 12, 146.3), 'SS3', 12, 14, 0.0, xv+2.25, cy)
 cy += 0.4
@@ -1194,7 +1194,7 @@ for bi, (nom, haut, bas) in enumerate(BANDS):
             stext_cx(num, 'SS3', 11.5, 0.0, cxm, ry + 3.55)
     cy = line_y + 5.4
 cy += 0.4
-cy = para(['Rectangle numéroté : adresse existante.'], 'SS3', 11.5, 13.5, 0.0, xv+2.25, cy)
+cy = para(['Rectangle numéroté : adresse existante.'], 'SS3', 11.5, 13.5, 0.0, xv+2.25, cy)
 yz2 = fermer_cadre(xv, doc_top, cy, pad=1.3)
 
 # --- zone 3 : question (large) | à conserver (étroit) ---
@@ -1204,13 +1204,13 @@ yq = yz2 + 0.4
 yq = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, qx, yq)
 yq += 0.2
 yq = para(wrap('Une seule adresse du relevé ne correspond à aucune adresse du plan.', 12, QW), 'SS3', 12, 14, 0.0, qx, yq)
-yq = para(['Laquelle ?'], 'SS3-SB', 12, 14, 0.0, qx, yq)
-champr([('Lettre : ', 0.0), ('______', TRAIT)], yq, qx)
+yq = para(['Laquelle ?'], 'SS3-SB', 12, 14, 0.0, qx, yq)
+champr([('Lettre : ', 0.0), ('______', TRAIT)], yq, qx)
 yq += 4.94
-yq = para(['Adresse :'], 'SS3', 12, 14, 0.0, qx, yq)
+yq = para(['Adresse :'], 'SS3', 12, 14, 0.0, qx, yq)
 yq = para(['_'*40], 'SS3', 12, 14, TRAIT, qx, yq)
 yq += 0.2
-yq = para(wrap('Quel élément du plan permet de l’exclure ?', 12, QW, ttf='ss3-600.ttf'), 'SS3-SB', 12, 14, 0.0, qx, yq)
+yq = para(wrap('Quel élément du plan permet de l’exclure ?', 12, QW, ttf='ss3-600.ttf'), 'SS3-SB', 12, 14, 0.0, qx, yq)
 yq = para(['_'*40], 'SS3', 12, 14, TRAIT, qx, yq)
 yq = para(['_'*40], 'SS3', 12, 14, TRAIT, qx, yq)
 
@@ -1229,7 +1229,7 @@ y4 += 0.25 + 0.5
 y4 = para(['APRÈS VÉRIFICATION'], 'SS3-SB', 11, 13, 0.12, xv, y4)
 y4 += 0.2
 for i, t in enumerate([
-    "Un tampon au bas du relevé porte pourtant la mention : “Adresses vérifiées”.",
+    "Un tampon au bas du relevé porte pourtant la mention : « Adresses vérifiées ».",
     "Le contrôle est annoncé.",
     "Le plan ne le confirme pas.",
 ]):
@@ -1243,20 +1243,20 @@ for nom, haut, bas in BANDS:
     assert len(set(haut) & set(bas)) == 0 and len(set(haut)) == len(haut) and len(set(bas)) == len(bas)
 _exist, _abs = 0, 0
 for a in ADRESSES:
-    num = int(a.split('— ')[1].split(',')[0])
+    num = int(a.split('—')[1].split(',')[0].replace('\u00A0', '').strip())
     voie = a.split(', ')[1].upper()
     ok = any(voie in nom and str(num) in set(haut) | set(bas) for nom, haut, bas in BANDS)
     _exist += 1 if ok else 0
     _abs += 0 if ok else 1
 assert _exist == 3 and _abs == 1
 
-print(f'ÉNIGME 09 : zone 1 à {yz1:.1f} mm · document B à {yz2:.1f} mm · zone 3 à {yz3:.1f} mm · fin du contenu à {y4:.1f} mm (limite 239 mm)')
+print(f'ÉNIGME 09 : zone 1 à {yz1:.1f} mm · document B à {yz2:.1f} mm · zone 3 à {yz3:.1f} mm · fin du contenu à {y4:.1f} mm (limite 239 mm)')
 assert y4 <= 238.5, y4
 c.showPage()
 
 # ================= PAGE 15 : DOSSIER 02 — ÉNIGME 10 (recto) =================
 xr = 15.0
-ytop = entete(xr, 'LE PORTRAIT ABSENT', '10', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
+ytop = entete(xr, 'LE PORTRAIT ABSENT', '10', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
 LH = 13.5
 
 # --- récit (pleine largeur) ---
@@ -1270,15 +1270,15 @@ for i, t in enumerate([
 ytop += 0.25
 
 # --- document A : liste des signalements (tableau 4 colonnes) ---
-doc_top, cy = cadre(xr, 'DOCUMENT A — LISTE DES SIGNALEMENTS', ytop, pad=1.0)
-SIG_COLS = [48.0, 29.0, 23.0, 46.3]
-SIG_HEAD = ['Personne / N° permanent', 'Lunettes', 'Au cou', 'Raie des cheveux']
+doc_top, cy = cadre(xr, 'DOCUMENT A — LISTE DES SIGNALEMENTS', ytop, pad=1.0)
+SIG_COLS = [51.0, 29.0, 23.0, 43.3]
+SIG_HEAD = ['Personne / N° permanent', 'Lunettes', 'Au cou', 'Raie des cheveux']
 SIG_ROWS = [
-    ('MOREAU Nadia — R-162', 'Rondes', 'Col à revers', 'À gauche sur l’image'),
-    ('MOREAU Nadir — R-196', 'Aucune', 'Foulard', 'À droite sur l’image'),
-    ('MOREL Adrien — R-137', 'Rondes', 'Foulard', 'À gauche sur l’image'),
-    ('MOREL Lucien — R-275', 'Rectangulaires', 'Col à revers', 'À droite sur l’image'),
-    ('MORAND Élise — R-308', 'Aucune', 'Col à revers', 'À droite sur l’image'),
+    ('MOREAU Nadia — R-162', 'Rondes', 'Col à revers', 'À gauche sur l’image'),
+    ('MOREAU Nadir — R-196', 'Aucune', 'Foulard', 'À droite sur l’image'),
+    ('MOREL Adrien — R-137', 'Rondes', 'Foulard', 'À gauche sur l’image'),
+    ('MOREL Lucien — R-275', 'Rectangulaires', 'Col à revers', 'À droite sur l’image'),
+    ('MORAND Élise — R-308', 'Aucune', 'Col à revers', 'À droite sur l’image'),
 ]
 tbl_top = cy
 row_h = 5.0
@@ -1308,7 +1308,7 @@ ytop = fermer_cadre(xr, doc_top, tbl_top + 6*row_h, pad=1.0)
 ytop += 0.25
 
 # --- document B : portraits de contrôle (4 cartes + emplacement vide + mention) ---
-doc_top, cy = cadre(xr, 'DOCUMENT B — PORTRAITS DE CONTRÔLE', ytop, pad=1.0)
+doc_top, cy = cadre(xr, 'DOCUMENT B — PORTRAITS DE CONTRÔLE', ytop, pad=1.0)
 CARTES_P = [
     ('CARTE A', ['Lunettes rondes', 'Foulard', 'Raie à gauche sur l’image']),
     ('CARTE B', ['Lunettes rectangulaires', 'Col à revers', 'Raie à droite sur l’image']),
@@ -1318,7 +1318,7 @@ CARTES_P = [
 CARDW, CARDH, CARDG = 71.65, 19.2, 3.0
 
 def mini_portrait(px, py, lunettes, cou, raie):
-    """Petit portrait vectoriel : lunettes (rondes/rectangulaires/aucune),
+    """Petit portrait vectoriel : lunettes (rondes/rectangulaires/aucune),
     cou (foulard/col), raie (gauche/droite) vues par le lecteur."""
     PW, PH = 12.5, 13.5
     c.setStrokeGray(0.55)
@@ -1402,10 +1402,10 @@ for t in [
 yl += 0.2
 yl = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 13, 0.12, lx, yl)
 yl += 0.2
-yl = para(wrap("Associez chaque personne à son portrait. Écrivez “absent” lorsqu’aucune carte ne correspond.", 12, LW), 'SS3', 12, LH, 0.0, lx, yl)
+yl = para(wrap("Associez chaque personne à son portrait. Écrivez « absent » lorsqu’aucune carte ne correspond.", 12, LW), 'SS3', 12, LH, 0.0, lx, yl)
 
 RESP_COLS = [28.0, 74.0]
-RESP_HEAD = ['Personne', 'Portrait A, B, C, D ou “absent”']
+RESP_HEAD = ['Personne', 'Portrait A, B, C, D ou « absent »']
 RESP_ROWS = ['Nadia Moreau', 'Nadir Moreau', 'Adrien Morel', 'Lucien Morel', 'Élise Morand']
 rtbl_top = yl
 c.setStrokeGray(0.6)
@@ -1426,10 +1426,10 @@ for r, nom in enumerate(RESP_ROWS):
     para(['_'*20], 'SS3', 12, 14, TRAIT, lx+RESP_COLS[0]+1.2, yy)
 yl = rtbl_top + 6*row_h
 yl += 0.2
-yl = para(wrap("De qui manque-t-il le portrait ?", 12, LW, ttf='ss3-600.ttf'), 'SS3-SB', 12, LH, 0.0, lx, yl)
-champr([('Nom : ', 0.0), ('_'*34, TRAIT)], yl, lx)
+yl = para(wrap("De qui manque-t-il le portrait ?", 12, LW, ttf='ss3-600.ttf'), 'SS3-SB', 12, LH, 0.0, lx, yl)
+champr([('Nom : ', 0.0), ('_'*34, TRAIT)], yl, lx)
 yl += 5.0
-champr([('Numéro permanent : ', 0.0), ('_'*21, TRAIT)], yl, lx)
+champr([('Numéro permanent : ', 0.0), ('_'*21, TRAIT)], yl, lx)
 yl += 5.0
 
 yr = ytop
@@ -1445,7 +1445,7 @@ yr = para(['APRÈS COMPARAISON'], 'SS3-SB', 11, 13, 0.12, rx, yr)
 yr += 0.2
 for i, t in enumerate([
     "Vous pouvez maintenant mettre un nom sur l’emplacement vide.",
-    "Vous le notez à part, avec le numéro du dossier. Vous ignorez encore ce que cette absence change à l’histoire de Lucie Morel.",
+    "Vous le notez à part, avec le numéro du dossier. Vous ignorez encore ce que cette absence signifie pour l’histoire de Lucie Morel.",
 ]):
     if i:
         yr += 0.25
@@ -1469,9 +1469,9 @@ for s in SIG_ROWS:
 assert _ok == 4 and len(_absent) == 1
 u = _absent[0]
 assert any(sum(1 for k in range(3) if c[1+k] == u[k]) == 2 for c in _CARTES_CTRL)
-assert {s[0].split('— ')[1] for s in SIG_ROWS} == {c[2] for c in CARTES if c[2] != 'R-214'}
+assert {s[0].split('—')[1].replace('\u00A0', '').strip() for s in SIG_ROWS} == {c[2] for c in CARTES if c[2] != 'R-214'}
 
-print(f'ÉNIGME 10 : document A à {tbl_top + 6*row_h:.1f} mm · document B à {cy:.1f} mm · fin du contenu à {y5:.1f} mm (limite 239 mm)')
+print(f'ÉNIGME 10 : document A à {tbl_top + 6*row_h:.1f} mm · document B à {cy:.1f} mm · fin du contenu à {y5:.1f} mm (limite 239 mm)')
 assert y5 <= 238.5, y5
 c.showPage()
 
@@ -1479,7 +1479,7 @@ c.showPage()
 xv = 12.0
 
 def paraphe(x, ytop, signe, traits, point):
-    """Paraphe vectoriel : signe central, traits dessous, point final."""
+    """Paraphe vectoriel : signe central, traits dessous, point final."""
     c.setStrokeGray(0.25)
     c.setLineWidth(0.4*MM)
     cx = x + 3.2
@@ -1507,12 +1507,12 @@ BORDEREAUX = [
     ('C', 'Rectification de la date de naissance', 'Salomé Rivet', ('boucle', 2, False)),
 ]
 LEGEND = {
-    ('boucle', 1, True): "Paraphe : boucle fermée ; un trait dessous ; point final présent.",
-    ('boucle', 2, False): "Paraphe : boucle fermée ; deux traits dessous ; point final absent.",
-    ('angle', 2, True): "Paraphe : angle ouvert ; deux traits dessous ; point final présent.",
+    ('boucle', 1, True): "Paraphe : boucle fermée ; un trait dessous ; point final présent.",
+    ('boucle', 2, False): "Paraphe : boucle fermée ; deux traits dessous ; point final absent.",
+    ('angle', 2, True): "Paraphe : angle ouvert ; deux traits dessous ; point final présent.",
 }
 
-ytop = entete(xv, 'LES SIGNATURES TÉMOINS', '11', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
+ytop = entete(xv, 'LES SIGNATURES TÉMOINS', '11', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
 LH2 = 13.0
 
 # --- zone A : [récit | document A] ---
@@ -1520,15 +1520,15 @@ ZA_L, ZA_R = 74.0, 72.8
 yl = ytop
 for i, t in enumerate([
     "Trois bordereaux sont réunis derrière les fiches de Lucie Morel. Chacun porte un nom d’agent et un paraphe de validation.",
-    "Une fiche du service décrit les modèles enregistrés. Pour la première fois, vous pouvez comparer une validation à autre chose qu’une simple mention “vérifié”.",
+    "Une fiche du service décrit les modèles enregistrés. Pour la première fois, vous pouvez comparer une validation à autre chose qu’une simple mention « vérifié ».",
 ]):
     if i:
         yl += 0.25
     yl = para(wrap(t, 12, ZA_L), 'SS3', 12, LH2, 0.0, xv, yl)
 xr2 = xv + ZA_L + 4.0
-doc_top, cy = cadre(xr2, ['DOCUMENT A — CONVENTION', 'DU SERVICE'], ytop, pad=1.0, width=ZA_R)
+doc_top, cy = cadre(xr2, ['DOCUMENT A — CONVENTION', 'DU SERVICE'], ytop, pad=1.0, width=ZA_R)
 for i, t in enumerate([
-    "Les paraphes de validation de ce service comportent trois repères fixes : un signe central, des traits placés dessous et un éventuel point final.",
+    "Les paraphes de validation de ce service comportent trois repères fixes : un signe central, des traits placés dessous et un éventuel point final.",
     "Pour être conforme, le paraphe doit correspondre aux trois repères du modèle associé au nom imprimé.",
 ]):
     if i:
@@ -1538,7 +1538,7 @@ ytop = max(yl, fermer_cadre(xr2, doc_top, cy, pad=1.0, width=ZA_R))
 ytop += 0.2
 
 # --- document B : modèles enregistrés (tableau 3 colonnes + dessins) ---
-doc_top, cy = cadre(xv, 'DOCUMENT B — MODÈLES ENREGISTRÉS', ytop, pad=1.0)
+doc_top, cy = cadre(xv, 'DOCUMENT B — MODÈLES ENREGISTRÉS', ytop, pad=1.0)
 mb_x0 = xv + 2.25
 MB_COL = 146.3 / 3
 ROW_H = [8.3, 4.75, 9.27, 4.75, 4.75]
@@ -1559,17 +1559,17 @@ for k, (titre, agent, signe_c, traits_c, point_c, dessin) in enumerate(MODELES):
     xx = mb_x0 + k*MB_COL
     para([titre], 'SS3-SB', 11, 11, 0.12, xx+1.5, tbl_top+0.6)
     paraphe(xx + MB_COL - 1.5 - 9.5, tbl_top + 0.25, *dessin)
-    para([f'Agent : {agent}'], 'SS3', 12, 14, 0.0, xx+1.5, tbl_top+ROW_H[0]+0.3)
-    para(wrap(f'Signe central : {signe_c}', 12, MB_COL-3.0), 'SS3', 12, LH2, 0.0, xx+1.5, tbl_top+ROW_H[0]+ROW_H[1]+0.3)
-    para([f'Traits dessous : {traits_c}'], 'SS3', 12, 14, 0.0, xx+1.5, tbl_top+ROW_H[0]+ROW_H[1]+ROW_H[2]+0.3)
-    para([f'Point final : {point_c}'], 'SS3', 12, 14, 0.0, xx+1.5, tbl_top+ROW_H[0]+ROW_H[1]+ROW_H[2]+ROW_H[3]+0.3)
+    para([f'Agent : {agent}'], 'SS3', 12, 14, 0.0, xx+1.5, tbl_top+ROW_H[0]+0.3)
+    para(wrap(f'Signe central : {signe_c}', 12, MB_COL-3.0), 'SS3', 12, LH2, 0.0, xx+1.5, tbl_top+ROW_H[0]+ROW_H[1]+0.3)
+    para([f'Traits dessous : {traits_c}'], 'SS3', 12, 14, 0.0, xx+1.5, tbl_top+ROW_H[0]+ROW_H[1]+ROW_H[2]+0.3)
+    para([f'Point final : {point_c}'], 'SS3', 12, 14, 0.0, xx+1.5, tbl_top+ROW_H[0]+ROW_H[1]+ROW_H[2]+ROW_H[3]+0.3)
 ytop = fermer_cadre(xv, doc_top, tbl_top + sum(ROW_H), pad=1.0)
 ytop += 0.2
 
 # --- document C : bordereaux du dossier R-214 (3 cadres identiques) ---
-doc_top, cy = cadre(xv, 'DOCUMENT C — BORDEREAUX DU DOSSIER R-214', ytop, pad=1.0)
+doc_top, cy = cadre(xv, 'DOCUMENT C — BORDEREAUX DU DOSSIER R-214', ytop, pad=1.0)
 BC_W, BC_GAP = 47.1, 2.5
-bc_h = 0.3 + 3.18 + 4.586 + 2*4.586 + 2*4.586 + 3*3.95 + 0.2 + 2*3.95 + 0.3
+bc_h = 0.3 + 3.18 + 4.586 + 2*4.586 + 2*4.586 + 4*3.95 + 0.2 + 2*3.95 + 0.3
 for k, (lettre, objet, agent, dessin) in enumerate(BORDEREAUX):
     bx = xv + 2.25 + k*(BC_W + BC_GAP)
     c.setStrokeGray(0.55)
@@ -1577,9 +1577,9 @@ for k, (lettre, objet, agent, dessin) in enumerate(BORDEREAUX):
     c.rect(bx*MM, Y(cy+bc_h), BC_W*MM, bc_h*MM, stroke=1, fill=0)
     ty = cy + 0.3
     ty = para([f'BORDEREAU {lettre}'], 'SS3-SB', 11, 9, 0.12, bx+1.2, ty)
-    ty = para(['Dossier : R-214'], 'SS3', 12, 13, 0.0, bx+1.2, ty)
-    ty = para(wrap(f'Objet : {objet}', 12, BC_W-2.4), 'SS3', 12, 13, 0.0, bx+1.2, ty)
-    ty = para(wrap(f'Agent indiqué : {agent}', 12, BC_W-2.4), 'SS3', 12, 13, 0.0, bx+1.2, ty)
+    ty = para(['Dossier : R-214'], 'SS3', 12, 13, 0.0, bx+1.2, ty)
+    ty = para(wrap(f'Objet : {objet}', 12, BC_W-2.4), 'SS3', 12, 13, 0.0, bx+1.2, ty)
+    ty = para(wrap(f'Agent indiqué : {agent}', 12, BC_W-2.4), 'SS3', 12, 13, 0.0, bx+1.2, ty)
     paraphe(bx + 1.2, ty + 0.4, *dessin)
     para(wrap(LEGEND[dessin], 11.5, BC_W-2.4-10.7), 'SS3', 11.5, 11.2, 0.0, bx+1.2+10.7, ty + 0.4)
     if lettre == 'C':
@@ -1593,9 +1593,9 @@ lx, rx = xv, xv + ZB_L + 4.0
 yl = ytop
 yl = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 10, 0.12, lx, yl)
 yl += 0.2
-yl = para(wrap("À quel modèle chaque paraphe correspond-il ? Le nom imprimé est-il cohérent avec ce modèle ?", 12, ZB_L), 'SS3', 12, LH2, 0.0, lx, yl)
-RESP_COLS = [17.0, 47.0, 24.0]
-RESP_HEAD = ['Bordereau', 'Modèle de quel agent ?', 'Conforme : oui ou non']
+yl = para(wrap("À quel modèle chaque paraphe correspond-il ? Le nom imprimé est-il cohérent avec ce modèle ?", 12, ZB_L), 'SS3', 12, LH2, 0.0, lx, yl)
+RESP_COLS = [22.0, 42.0, 24.0]
+RESP_HEAD = ['Bordereau', 'Modèle de quel agent ?', 'Conforme : oui ou non']
 rtbl_top = yl
 HRH = 9.3
 c.setStrokeGray(0.6)
@@ -1620,10 +1620,10 @@ for r, lettre in enumerate(['A', 'B', 'C']):
     para(['_'*10], 'SS3', 12, 14, TRAIT, lx+RESP_COLS[0]+RESP_COLS[1]+1.2, yy)
 yl = rtbl_top + HRH + 14.4
 yl += 0.2
-yl = para(wrap("Quel bordereau présente une incohérence ?", 12, ZB_L), 'SS3', 12, LH2, 0.0, lx, yl)
-champr([('Bordereau : ', 0.0), ('_'*18, TRAIT)], yl, lx)
+yl = para(wrap("Quel bordereau présente une incohérence ?", 12, ZB_L), 'SS3', 12, LH2, 0.0, lx, yl)
+champr([('Bordereau : ', 0.0), ('_'*18, TRAIT)], yl, lx)
 yl += 4.3
-yl = para(wrap("Quel est son objet ?", 12, ZB_L), 'SS3', 12, LH2, 0.0, lx, yl)
+yl = para(wrap("Quel est son objet ?", 12, ZB_L), 'SS3', 12, LH2, 0.0, lx, yl)
 para(['_'*40], 'SS3', 12, 14, TRAIT, lx, yl)
 yl += 4.3
 
@@ -1640,7 +1640,7 @@ yr = para(['APRÈS COMPARAISON'], 'SS3-SB', 11, 10, 0.12, rx, yr)
 yr += 0.15
 for i, t in enumerate([
     "Vous replacez les trois bordereaux côte à côte.",
-    "L’un d’eux porte la mention : “Remplace l’indication précédente”.",
+    "L’un d’eux porte la mention : « Remplace l’indication précédente ».",
     "Mais cette indication précédente n’est pas jointe au bordereau.",
 ]):
     if i:
@@ -1661,17 +1661,17 @@ def _coh(signe_c, traits_c, point_c, d):
             and point_c == ('présent' if d[2] else 'absent'))
 assert all(_coh(m[2], m[3], m[4], m[5]) for m in MODELES)
 for b in BORDEREAUX:
-    assert LEGEND[b[3]] == "Paraphe : " + ('boucle fermée' if b[3][0] == 'boucle' else 'angle ouvert') + \
-        " ; " + ('un trait' if b[3][1] == 1 else 'deux traits') + " dessous ; point final " + \
+    assert LEGEND[b[3]] == "Paraphe : " + ('boucle fermée' if b[3][0] == 'boucle' else 'angle ouvert') + \
+        " ; " + ('un trait' if b[3][1] == 1 else 'deux traits') + " dessous ; point final " + \
         ('présent' if b[3][2] else 'absent') + "."
 
-print(f'ÉNIGME 11 : document C à {cy + bc_h:.1f} mm · fin du contenu à {y6:.1f} mm (limite 239 mm)')
+print(f'ÉNIGME 11 : document C à {cy + bc_h:.1f} mm · fin du contenu à {y6:.1f} mm (limite 239 mm)')
 assert y6 <= 238.5, y6
 c.showPage()
 
 # ================= PAGE 17 : DOSSIER 02 — ÉNIGME 12 (recto) =================
 xq = 15.0
-ytop = entete(xq, 'L’IDENTITÉ D’ORIGINE', '12', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
+ytop = entete(xq, 'L’IDENTITÉ D’ORIGINE', '12', mention='DOSSIER 02 — LA SALLE DES IDENTITÉS')
 LH3 = 13.0
 
 # --- récit (pleine largeur) ---
@@ -1687,12 +1687,12 @@ ytop += 0.15
 # --- documents A et B : deux extraits brefs, même dossier ---
 XA_W, XB_W = 73.4, 73.4
 xa, xb = xq, xq + XA_W + 4.0
-doc_top, cyA = cadre(xa, ['DOCUMENT A — EXTRAIT', 'DU RELEVÉ INITIAL'], ytop, pad=1.0, width=XA_W)
-for ligne in ['R-214 — Lucie MOREL', 'Date de naissance : 14 mars 1987']:
+doc_top, cyA = cadre(xa, ['DOCUMENT A — EXTRAIT', 'DU RELEVÉ INITIAL'], ytop, pad=1.0, width=XA_W)
+for ligne in ['R-214 — Lucie MOREL', 'Date de naissance : 14 mars 1987']:
     cyA = para([ligne], 'SS3', 12, LH3, 0.0, xa+2.25, cyA)
 cyA = para(wrap('État antérieur à la série de modifications.', 12, XA_W-4.5), 'SS3', 12, LH3, 0.0, xa+2.25, cyA)
-doc_top2, cyB = cadre(xb, ['DOCUMENT B — REPÈRE', 'DE DOMICILIATION'], ytop, pad=1.0, width=XB_W)
-for ligne in ['R-214', 'Voie : rue des Tilleuls', 'Côté : numéros pairs']:
+doc_top2, cyB = cadre(xb, ['DOCUMENT B — REPÈRE', 'DE DOMICILIATION'], ytop, pad=1.0, width=XB_W)
+for ligne in ['R-214', 'Voie : rue des Tilleuls', 'Côté : numéros pairs']:
     cyB = para([ligne], 'SS3', 12, LH3, 0.0, xb+2.25, cyB)
 ybot = max(cyA, cyB)
 ytop = fermer_cadre(xa, doc_top, ybot, pad=1.0, width=XA_W)
@@ -1700,16 +1700,16 @@ fermer_cadre(xb, doc_top2, ybot, pad=1.0, width=XB_W)
 ytop += 0.15
 
 # --- document B : versions conservées (tableau exact) ---
-doc_top, cy = cadre(xq, 'DOCUMENT C — VERSIONS CONSERVÉES', ytop, pad=1.0)
-cy = para(['Toutes les versions portent : R-214 — Lucie MOREL'], 'SS3', 12, LH3, 0.0, xq+2.25, cy)
+doc_top, cy = cadre(xq, 'DOCUMENT C — VERSIONS CONSERVÉES', ytop, pad=1.0)
+cy = para(['Toutes les versions portent : R-214 — Lucie MOREL'], 'SS3', 12, LH3, 0.0, xq+2.25, cy)
 cy += 0.15
 VB_COLS = [22.0, 42.0, 82.3]
 VB_HEAD = ['Version', 'Date de naissance', 'Adresse']
 VB_ROWS = [
-    ('A', '14 mars 1987', '21, rue des Tilleuls'),
-    ('B', '14 mars 1997', '8, rue des Tilleuls'),
-    ('C', '14 mars 1987', '12, rue des Horlogers'),
-    ('D', '14 mars 1987', '8, rue des Tilleuls'),
+    ('A', '14 mars 1987', '21, rue des Tilleuls'),
+    ('B', '14 mars 1997', '8, rue des Tilleuls'),
+    ('C', '14 mars 1987', '12, rue des Horlogers'),
+    ('D', '14 mars 1987', '8, rue des Tilleuls'),
 ]
 vb_top = cy
 rowh = 4.75
@@ -1744,14 +1744,14 @@ lx, rx = xq, xq + Z5_L + 4.0
 yl = ytop
 yl = para(['À VOUS D’ENQUÊTER'], 'SS3-SB', 11, 11, 0.12, lx, yl)
 yl += 0.15
-yl = para(wrap("Quelle version concorde avec les pièces antérieures aux modifications ? Justifiez l’exclusion des autres.", 12, Z5_L), 'SS3', 12, LH3, 0.0, lx, yl)
+yl = para(wrap("Quelle version concorde avec les pièces antérieures aux modifications ? Justifiez l’exclusion des autres.", 12, Z5_L), 'SS3', 12, LH3, 0.0, lx, yl)
 yl += 0.15
 yl = para(wrap("Vous pouvez consulter le plan de l’énigme 09 pour vérifier l’existence des adresses.", 12, Z5_L), 'SS3', 12, LH3, 0.0, lx, yl)
 yl += 0.15
-champr([('Version : ', 0.0), ('_'*10, TRAIT)], yl, lx)
+champr([('Version : ', 0.0), ('_'*10, TRAIT)], yl, lx)
 yl += 4.6
 yl += 0.15
-yl = para(['Justification :'], 'SS3', 12, LH3, 0.0, lx, yl)
+yl = para(['Justification :'], 'SS3', 12, LH3, 0.0, lx, yl)
 yl += 0.15
 para(['_'*40], 'SS3', 12, 13, TRAIT, lx, yl)
 yl += 4.6
@@ -1790,15 +1790,15 @@ ytop += 0.15
 Z6_L, Z6_R = 88.0, 58.8
 lx, rx = xq, xq + Z6_L + 4.0
 yl = ytop
-yl = para(['Consigne jointe :'], 'SS3-SB', 11, 11, 0.12, lx, yl)
+yl = para(['Consigne jointe :'], 'SS3-SB', 11, 11, 0.12, lx, yl)
 yl += 0.15
 yl = para(wrap("Substituer les nouvelles données aux anciennes. Retirer les états précédents du classement courant avant le prochain inventaire.", 12, Z6_L), 'SS3', 12, LH3, 0.0, lx, yl)
 yl += 0.15
-yl = para(wrap("Quel dossier a été modifié en premier dans cette série ?", 12, Z6_L), 'SS3', 12, LH3, 0.0, lx, yl)
+yl = para(wrap("Quel dossier a été modifié en premier dans cette série ?", 12, Z6_L), 'SS3', 12, LH3, 0.0, lx, yl)
 yl += 0.15
-champr([('Numéro : ', 0.0), ('_'*10, TRAIT)], yl, lx)
+champr([('Numéro : ', 0.0), ('_'*10, TRAIT)], yl, lx)
 yl += 4.6
-champr([('Nom de la personne : ', 0.0), ('_'*22, TRAIT)], yl, lx)
+champr([('Nom de la personne : ', 0.0), ('_'*22, TRAIT)], yl, lx)
 yl += 4.6
 
 yr = ytop
@@ -1806,7 +1806,7 @@ yr = para(['À CONSERVER'], 'SS3-SB', 11, 11, 0.12, rx, yr)
 yr += 0.15
 yr = para(wrap("Notez la version retenue, l’identité correspondante et la consigne de substitution dans votre carnet.", 12, Z6_R), 'SS3', 12, LH3, 0.0, rx, yr)
 yr += 0.2
-yr = para(wrap("Gardez également la note concernant le portrait absent : cette piste reste ouverte.", 12, Z6_R), 'SS3', 12, LH3, 0.0, rx, yr)
+yr = para(wrap("Gardez également la note concernant le portrait absent : cette piste reste ouverte.", 12, Z6_R), 'SS3', 12, LH3, 0.0, rx, yr)
 ytop = max(yl, yr)
 ytop += 0.15
 
@@ -1818,8 +1818,8 @@ ytop += 0.25 + 0.25
 ytop = para(['LE DOUBLE D’EXPÉDITION'], 'SS3-SB', 11, 11, 0.12, xq, ytop)
 ytop += 0.15
 _revelation = [
-    "Au dos du feuillet, un double d’expédition mentionne un pli : “Enveloppe grise — invitation à consulter les archives”.",
-    "Dans la case “Expéditrice”, un nom :",
+    "Au dos du feuillet, un double d’expédition mentionne un pli : « Enveloppe grise — invitation à consulter les archives ».",
+    "Dans la case « Expéditrice », un nom :",
     "Lucie Morel.",
     "Celle dont vous cherchez à reconstituer le dossier vous avait demandé de venir.",
     "Son dossier était le premier sur la liste.",
@@ -1834,17 +1834,17 @@ y7 = ytop
 PLAN_TILLEULS = [2, 4, 6, 8, 15, 17, 19, 21]
 PLAN_HORLOGERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 _V = [
-    ('A', '14 mars 1987', 'Tilleuls', 21), ('B', '14 mars 1997', 'Tilleuls', 8),
-    ('C', '14 mars 1987', 'Horlogers', 12), ('D', '14 mars 1987', 'Tilleuls', 8),
+    ('A', '14 mars 1987', 'Tilleuls', 21), ('B', '14 mars 1997', 'Tilleuls', 8),
+    ('C', '14 mars 1987', 'Horlogers', 12), ('D', '14 mars 1987', 'Tilleuls', 8),
 ]
 def _conforme(v):
     plan = PLAN_TILLEULS if v[2] == 'Tilleuls' else PLAN_HORLOGERS
-    return v[1] == '14 mars 1987' and v[2] == 'Tilleuls' and v[3] in plan and v[3] % 2 == 0
+    return v[1] == '14 mars 1987' and v[2] == 'Tilleuls' and v[3] in plan and v[3] % 2 == 0
 assert sum(1 for v in _V if _conforme(v)) == 1
 _excl = {}
 for v in _V:
     motifs = []
-    if v[1] != '14 mars 1987':
+    if v[1] != '14 mars 1987':
         motifs.append('date')
     if v[2] != 'Tilleuls':
         motifs.append('voie')
@@ -1866,7 +1866,7 @@ assert _ret[3] in PLAN_TILLEULS and 'plan' in _excl['C']
 assert TR_ROWS[0][1] == 'R-214'
 assert any(c[2] == 'R-214' and c[1] == 'Lucie' for c in CARTES)
 
-print(f'ÉNIGME 12 : fin du contenu à {y7:.1f} mm (limite 239 mm)')
+print(f'ÉNIGME 12 : fin du contenu à {y7:.1f} mm (limite 239 mm)')
 assert y7 <= 238.5, y7
 c.showPage()
 
