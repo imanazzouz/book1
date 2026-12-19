@@ -1043,6 +1043,58 @@ body {
 .page-enigme13 .duo-docs > .doc:last-child {
   flex: 0 0 58.8mm;
 }
+
+  .page-enigme14 .recit { margin-bottom: 1.4mm; }
+  .page-enigme14 .doc + .doc { margin-top: 1.4mm; }
+  .page-enigme14 .libelle { font-weight: 600; letter-spacing: 0.002em; }
+  .page-enigme14 .enveloppes { padding-top: 1mm; padding-bottom: 1mm; }
+  .page-enigme14 .env-rangee { display: flex; gap: 3mm; margin-bottom: 2.2mm; }
+  .page-enigme14 .env-rangee:last-child { margin-bottom: 0; }
+  .page-enigme14 .env-rangee--seul { justify-content: center; }
+  .page-enigme14 .enveloppe {
+    width: 71.65mm; border: 0.2mm solid #000; padding: 1mm 1.2mm;
+    box-sizing: border-box;
+  }
+  .page-enigme14 .env-ref {
+    font-family: 'Source Sans 3 Embedded', sans-serif; font-weight: 600;
+    font-size: 12pt; letter-spacing: 0.02em; margin-bottom: 0.35mm;
+  }
+  .page-enigme14 .env-cachets { display: flex; gap: 1.5mm; margin-left: 8.9mm; }
+  .page-enigme14 .cachet {
+    width: 28.5mm; border: 0.2mm solid #999; padding: 0.6mm 0.9mm;
+    box-sizing: border-box; text-align: center;
+  }
+  .page-enigme14 .cachet-label {
+    font-family: 'Source Sans 3 Embedded', sans-serif; font-weight: 600;
+    font-size: 8.3pt; letter-spacing: 0.12em;
+  }
+  .page-enigme14 .cachet-val { font-size: 12pt; line-height: 12pt; }
+  .page-enigme14 .bande-enquete {
+    display: flex; gap: 4mm; align-items: flex-start; margin-top: 1.4mm;
+  }
+  .page-enigme14 .bande-enquete-mission { width: 88mm; flex: none; }
+  .page-enigme14 .bande-enquete-suite { width: 58.8mm; flex: none; }
+  .page-enigme14 .mission-instruction {
+    font-family: 'Source Sans 3 Embedded', sans-serif; font-weight: 600;
+    font-size: 12pt; line-height: 13pt; margin: 1.2mm 0;
+  }
+  .page-enigme14 .tab--rangs { width: 83mm; border-collapse: collapse; margin: 1.2mm 0; }
+  .page-enigme14 .tab--rangs th { font-size: 12pt; letter-spacing: 0.02em; padding: 0.6mm 1.2mm; }
+  .page-enigme14 .tab--rangs td { height: 4.4mm; padding: 0 1.2mm; }
+  .page-enigme14 .tab--rangs .col-rang { width: 15mm; text-align: left; }
+  .page-enigme14 .cellule-regle {
+    border-bottom: 0.25mm solid #000; padding-bottom: 0.3mm !important;
+  }
+  .page-enigme14 .champ { display: flex; align-items: baseline; margin-top: 1.2mm; }
+  .page-enigme14 .champ-label {
+    font-family: 'Source Sans 3 Embedded', sans-serif; font-size: 12pt;
+  }
+  .page-enigme14 .champ-zone {
+    display: inline-block; width: 46mm; margin-left: 1.5mm;
+    border-bottom: 0.35mm solid #000;
+  }
+  .page-enigme14 .conservation .consigne { margin-top: 1.2mm; }
+  .page-enigme14 .conclusion-bloc--fin { margin-top: 2.5mm; }
 </style>
 </head>
 <body>
@@ -2210,6 +2262,83 @@ body {
     <p class="consigne">Reste à replacer ce courrier parmi les autres.</p>
   </div>
 </div>
+
+
+  <!-- ============ PAGE 19 : DOSSIER 03 - ÉNIGME 14 - LES ENVELOPPES DATÉES (recto) ============ -->
+  <div class="page page--recto page-enigme page-enigme14">
+    <div class="en-tete">
+      <div class="repere-dossier">DOSSIER 03 — LE COURRIER INTERCEPTÉ</div>
+      <div class="mention-enigme">ÉNIGME 14</div>
+      <h3 class="titre-puzzle">LES ENVELOPPES DATÉES</h3>
+      <div class="filet-page"></div>
+    </div>
+    <div class="recit">
+      <p class="para-recit">La pochette renvoie à une liasse d’enveloppes conservée dans le même tiroir. Vous y retrouvez les références des lettres, ainsi qu’un cinquième pli.</p>
+      <p class="para-recit">Deux cachets figurent sur chaque enveloppe. Les heures ne racontent pas la même étape du trajet. Avant d’ouvrir un autre courrier, vous cherchez à rétablir l’ordre des dépôts.</p>
+    </div>
+    <div class="doc">
+      <div class="doc-titre">DOCUMENT A — NOTE DU SERVICE</div>
+      <div class="doc-filet"></div>
+      <div class="contenu-doc">
+        <p class="para-doc"><span class="libelle">DÉPÔT :</span><br>
+        prise en charge initiale du courrier par le service.</p>
+        <p class="para-doc"><span class="libelle">TRI :</span><br>
+        arrivée au bureau de tri, après le dépôt. Ce cachet ne prouve pas une remise au destinataire.</p>
+        <p class="para-doc">J0 désigne le jour de remise de l’enveloppe grise.<br>
+        J−1 désigne la veille.<br>
+        J−2 désigne l’avant-veille.</p>
+        <p class="para-doc">Les références des courriers sont des identifiants, pas des numéros d’ordre.</p>
+      </div>
+    </div>
+    <div class="doc">
+      <div class="doc-titre">DOCUMENT B — ENVELOPPES CONSERVÉES</div>
+      <div class="doc-filet"></div>
+      <div class="contenu-doc enveloppes">
+        <div class="env-rangee">
+          <div class="enveloppe"><div class="env-ref">C-44</div><div class="env-cachets"><div class="cachet"><div class="cachet-label">DÉPÔT</div><div class="cachet-val">J0 — 08 h 15</div></div><div class="cachet"><div class="cachet-label">TRI</div><div class="cachet-val">J0 — 10 h 30</div></div></div></div>
+          <div class="enveloppe"><div class="env-ref">C-42</div><div class="env-cachets"><div class="cachet"><div class="cachet-label">DÉPÔT</div><div class="cachet-val">J−1 — 18 h 25</div></div><div class="cachet"><div class="cachet-label">TRI</div><div class="cachet-val">J0 — 09 h 00</div></div></div></div>
+        </div>
+        <div class="env-rangee">
+          <div class="enveloppe"><div class="env-ref">C-45</div><div class="env-cachets"><div class="cachet"><div class="cachet-label">DÉPÔT</div><div class="cachet-val">J−1 — 14 h 50</div></div><div class="cachet"><div class="cachet-label">TRI</div><div class="cachet-val">J0 — 08 h 35</div></div></div></div>
+          <div class="enveloppe"><div class="env-ref">C-41</div><div class="env-cachets"><div class="cachet"><div class="cachet-label">DÉPÔT</div><div class="cachet-val">J−2 — 16 h 40</div></div><div class="cachet"><div class="cachet-label">TRI</div><div class="cachet-val">J−1 — 08 h 10</div></div></div></div>
+        </div>
+        <div class="env-rangee env-rangee--seul">
+          <div class="enveloppe"><div class="env-ref">C-43</div><div class="env-cachets"><div class="cachet"><div class="cachet-label">DÉPÔT</div><div class="cachet-val">J−1 — 09 h 10</div></div><div class="cachet"><div class="cachet-label">TRI</div><div class="cachet-val">J−1 — 15 h 40</div></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="bande-enquete">
+      <div class="bande-enquete-mission">
+        <div class="mission-bloc">
+          <div class="mission-label">À VOUS D’ENQUÊTER</div>
+          <p class="mission-instruction">Classez les cinq courriers du dépôt le plus ancien au dépôt le plus récent.</p>
+          <table class="tab tab--rangs">
+            <tr><th class="col-rang">Rang</th><th>Référence du courrier</th></tr>
+            <tr><td class="col-rang">1</td><td class="cellule-regle"></td></tr>
+            <tr><td class="col-rang">2</td><td class="cellule-regle"></td></tr>
+            <tr><td class="col-rang">3</td><td class="cellule-regle"></td></tr>
+            <tr><td class="col-rang">4</td><td class="cellule-regle"></td></tr>
+            <tr><td class="col-rang">5</td><td class="cellule-regle"></td></tr>
+          </table>
+          <p class="mission-instruction">Quel pli a été déposé immédiatement avant la lettre de Lucie retrouvée dans l’énigme 13 ?</p>
+          <div class="champ"><span class="champ-label">Référence :</span><span class="champ-zone"></span></div>
+        </div>
+      </div>
+      <div class="bande-enquete-suite">
+        <div class="conservation">
+          <div class="mission-label">À CONSERVER</div>
+          <p class="consigne">Notez l’ordre des cinq courriers et la référence du pli à examiner ensuite.</p>
+        </div>
+        <div class="conclusion-bloc conclusion-bloc--fin">
+          <hr class="conclusion-filet">
+          <div class="mission-label">APRÈS LE CLASSEMENT</div>
+          <p class="conclusion-texte">Vous retrouvez le pli qui précède la lettre de Lucie. À l’intérieur, une dépêche est pliée en deux.</p>
+          <p class="conclusion-texte">Plusieurs mots manquent au texte.</p>
+          <p class="conclusion-texte">Vous dépliez la feuille.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
 </body>
 </html>

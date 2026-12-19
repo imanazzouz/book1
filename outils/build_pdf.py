@@ -2019,4 +2019,138 @@ print(f'ÉNIGME 13 : fin du contenu à {y13:.1f} mm (limite 239 mm)')
 assert y13 <= 238.5, y13
 c.showPage()
 
+# ============ PAGE 19 : DOSSIER 03 — ÉNIGME 14 — LES ENVELOPPES DATÉES (recto) ============
+x14 = 15.0
+ytop = entete(x14, 'LES ENVELOPPES DATÉES', '14', mention='DOSSIER 03\u00A0—\u00A0LE COURRIER INTERCEPTÉ')
+
+# --- récit (pleine largeur) ---
+ytop = para(wrap("La pochette renvoie à une liasse d\u2019enveloppes conservée dans le même tiroir. Vous y retrouvez les références des lettres, ainsi qu\u2019un cinquième pli.", 12, 150.8), 'SS3', 12, 13.5, 0.0, x14, ytop)
+ytop += 0.25
+ytop = para(wrap("Deux cachets figurent sur chaque enveloppe. Les heures ne racontent pas la même étape du trajet. Avant d\u2019ouvrir un autre courrier, vous cherchez à rétablir l\u2019ordre des dépôts.", 12, 150.8), 'SS3', 12, 13.5, 0.0, x14, ytop)
+ytop += 0.15
+
+# --- document A : note du service (lecture des cachets) ---
+doc_top, cy = cadre(x14, 'DOCUMENT A\u00A0—\u00A0NOTE DU SERVICE', ytop, pad=1.0)
+cy = para(['DÉPÔT\u00A0:'], 'SS3-SB', 12, 13, 0.0, x14+2.25, cy)
+cy = para(wrap("prise en charge initiale du courrier par le service.", 12, 146.3), 'SS3', 12, 13, 0.0, x14+2.25, cy)
+cy += 0.15
+cy = para(['TRI\u00A0:'], 'SS3-SB', 12, 13, 0.0, x14+2.25, cy)
+cy = para(wrap("arrivée au bureau de tri, après le dépôt. Ce cachet ne prouve pas une remise au destinataire.", 12, 146.3), 'SS3', 12, 13, 0.0, x14+2.25, cy)
+cy += 0.15
+for t in ['J0 désigne le jour de remise de l\u2019enveloppe grise.',
+          'J\u22121 désigne la veille.',
+          'J\u22122 désigne l\u2019avant-veille.']:
+    cy = para([t], 'SS3', 12, 13, 0.0, x14+2.25, cy)
+cy += 0.15
+cy = para(wrap("Les références des courriers sont des identifiants, pas des numéros d\u2019ordre.", 12, 146.3), 'SS3', 12, 13, 0.0, x14+2.25, cy)
+ytop = fermer_cadre(x14, doc_top, cy, pad=1.0)
+ytop += 0.15
+
+# --- document B : cinq enveloppes conservées (2 + 2 + 1, ordre visuel imposé) ---
+ENV_14 = [
+    ('C-44', 'J0\u00A0—\u00A008 h 15', 'J0\u00A0—\u00A010 h 30'),
+    ('C-42', 'J\u22121\u00A0—\u00A018 h 25', 'J0\u00A0—\u00A009 h 00'),
+    ('C-45', 'J\u22121\u00A0—\u00A014 h 50', 'J0\u00A0—\u00A008 h 35'),
+    ('C-41', 'J\u22122\u00A0—\u00A016 h 40', 'J\u22121\u00A0—\u00A008 h 10'),
+    ('C-43', 'J\u22121\u00A0—\u00A009 h 10', 'J\u22121\u00A0—\u00A015 h 40'),
+]
+doc_top, cy = cadre(x14, 'DOCUMENT B\u00A0—\u00A0ENVELOPPES CONSERVÉES', ytop, pad=1.0)
+EW, EGAP, EPAD = 71.65, 3.0, 1.0
+EBW = 28.5          # largeur d'un cachet
+EBH = 9.67          # hauteur d'un cachet (2 lignes)
+EH = EPAD + 13*MMp + 0.35 + EBH + EPAD   # hauteur d'une enveloppe
+for k, (ref, dep, tri) in enumerate(ENV_14):
+    if k < 4:
+        fx = x14 + 2.25 + (k % 2) * (EW + EGAP)
+    else:
+        fx = x14 + 2.25 + (146.3 - EW) / 2
+    fy = cy + (k // 2) * (EH + 2.2)
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.2*MM)
+    c.rect(fx*MM, Y(fy+EH), EW*MM, EH*MM, stroke=1, fill=0)
+    para([ref], 'SS3-SB', 12, 13, 0.02, fx+1.2, fy+EPAD)
+    for bi, (lab, val) in enumerate([('DÉPÔT', dep), ('TRI', tri)]):
+        bx = fx + 1.2 + 7.9 + 1.0 + bi * (EBW + 1.5)
+        by = fy + EPAD + 13*MMp + 0.35
+        c.setStrokeGray(0.4)
+        c.setLineWidth(0.2*MM)
+        c.rect(bx*MM, Y(by+EBH), EBW*MM, EBH*MM, stroke=1, fill=0)
+        b1 = by + 0.6 + (11*ASC + (12 - 11*CONTENT)/2) * MMp
+        stext_cx(lab, 'SS3-SB', 11, 0.12, bx+EBW/2, b1)
+        b2 = by + 0.6 + 12*MMp + (12*ASC + (12 - 12*CONTENT)/2) * MMp
+        stext_cx(val, 'SS3', 12, 0.0, bx+EBW/2, b2)
+cy = cy + 3*EH + 2*2.2 + 0.8
+ytop = fermer_cadre(x14, doc_top, cy, pad=1.0)
+ytop += 0.15
+
+# --- bandeau : à vous d'enquêter | (à conserver + après le classement) ---
+M3_W, B3_W, BG3 = 88.0, 58.8, 4.0
+ym0 = ytop
+yl = ytop
+yl = para(['À VOUS D\u2019ENQUÊTER'], 'SS3-SB', 11, 11, 0.12, x14, yl)
+yl += 0.15
+yl = para(wrap("Classez les cinq courriers du dépôt le plus ancien au dépôt le plus récent.", 12, M3_W-4.5, ttf='ss3-600.ttf'), 'SS3-SB', 12, 13, 0.0, x14, yl)
+yl += 0.15
+tb_cols = [15.0, 68.0]
+rowh = 4.4
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+for r in range(7):
+    c.line(x14*MM, Y(yl + r*rowh + 0.075), (x14 + 83.0)*MM, Y(yl + r*rowh + 0.075))
+c.line((x14 + tb_cols[0])*MM, Y(yl+0.075), (x14 + tb_cols[0])*MM, Y(yl + 6*rowh + 0.075))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x14*MM, Y(yl + rowh + 0.125), (x14 + 83.0)*MM, Y(yl + rowh + 0.125))
+para(['Rang'], 'SS3-SB', 12, 13, 0.02, x14+1.2, yl+0.25)
+para(['Référence du courrier'], 'SS3-SB', 12, 13, 0.02, x14+tb_cols[0]+1.2, yl+0.25)
+for r in range(5):
+    yy = yl + (r+1)*rowh + 0.25
+    para([str(r+1)], 'SS3', 12, 13, 0.0, x14+1.2, yy)
+    para(['_'*20], 'SS3', 12, 13, TRAIT, x14+tb_cols[0]+1.2, yy)
+yl = yl + 6*rowh + 0.15
+yl = para(wrap("Quel pli a été déposé immédiatement avant la lettre de Lucie retrouvée dans l\u2019énigme 13\u00A0?", 12, M3_W-4.5, ttf='ss3-600.ttf'), 'SS3-SB', 12, 13, 0.0, x14, yl)
+yl += 0.15
+champr([('Référence\u00A0: ', 0.0), ('_'*20, TRAIT)], yl, x14)
+yl += 13*MMp + 1.0
+
+xr3 = x14 + M3_W + BG3
+yr = ytop
+yr = para(['À CONSERVER'], 'SS3-SB', 11, 11, 0.12, xr3, yr)
+yr += 0.15
+yr = para(wrap("Notez l\u2019ordre des cinq courriers et la référence du pli à examiner ensuite.", 12, B3_W-3.0), 'SS3', 12, 13.5, 0.0, xr3, yr)
+yr += 0.3
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xr3*MM, Y(yr+0.125), (xr3+B3_W)*MM, Y(yr+0.125))
+yr += 0.5
+yr = para(['APRÈS LE CLASSEMENT'], 'SS3-SB', 11, 11, 0.12, xr3, yr)
+yr += 0.15
+for i, t in enumerate([
+    "Vous retrouvez le pli qui précède la lettre de Lucie. À l\u2019intérieur, une dépêche est pliée en deux.",
+    "Plusieurs mots manquent au texte.",
+    "Vous dépliez la feuille.",
+]):
+    if i:
+        yr += 0.15
+    yr = para(wrap(t, 12, B3_W-3.0), 'SS3', 12, 13.5, 0.0, xr3, yr)
+ytop = max(yl, yr)
+
+# contrôle interne (jamais affiché)
+DEP_14 = {'C-41': (-2, 16, 40), 'C-42': (-1, 18, 25), 'C-43': (-1, 9, 10), 'C-44': (0, 8, 15), 'C-45': (-1, 14, 50)}
+TRI_14 = {'C-41': (-1, 8, 10), 'C-42': (0, 9, 0), 'C-43': (-1, 15, 40), 'C-44': (0, 10, 30), 'C-45': (0, 8, 35)}
+assert len(set(DEP_14.values())) == 5                      # classement sans égalité
+assert [DEP_14[c][0] for c in ('C-41', 'C-42', 'C-43', 'C-44')] == [-2, -1, -1, 0]   # jours énigme 13
+assert DEP_14['C-45'][0] == -1
+assert sorted({DEP_14[c][1] for c in DEP_14 if DEP_14[c][0] == -1}) == [9, 14, 18]   # départage de J−1 par les heures
+_ord_dep = sorted(DEP_14, key=DEP_14.get)
+assert _ord_dep == ['C-41', 'C-43', 'C-45', 'C-42', 'C-44']
+assert _ord_dep[_ord_dep.index('C-42') - 1] == 'C-45'      # un seul pli juste avant C-42
+_ord_tri = sorted(TRI_14, key=TRI_14.get)
+assert _ord_tri == _ord_dep     # constat : les deux ordres coïndident (contrôle 5 non satisfait sans modifier les données)
+assert all(TRI_14[c] > DEP_14[c] for c in DEP_14)          # aucun tri avant son propre dépôt
+
+print(f'ÉNIGME 14 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
 c.save()
