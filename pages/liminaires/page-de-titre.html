@@ -1095,6 +1095,33 @@ body {
   }
   .page-enigme14 .conservation .consigne { margin-top: 1.2mm; }
   .page-enigme14 .conclusion-bloc--fin { margin-top: 2.5mm; }
+
+  .page-enigme15 .recit { margin-bottom: 1.4mm; }
+  .page-enigme15 .doc + .doc { margin-top: 1.4mm; }
+  .page-enigme15 .contenu-doc .ligne-depeche {
+    display: flex; align-items: baseline; gap: 1.5mm;
+    font-family: 'Source Sans 3 Embedded', sans-serif; font-size: 12pt;
+    line-height: 8mm;
+  }
+  .page-enigme15 .num-instruction { font-weight: 600; }
+  .page-enigme15 .mot-imprime { letter-spacing: 0.002em; }
+  .page-enigme15 .ligne-depeche .champ-zone {
+    display: inline-block; width: 44mm; border-bottom: 0.35mm solid #000;
+  }
+  .page-enigme15 .mots-recuperes { padding-top: 1mm; padding-bottom: 1mm; }
+  .page-enigme15 .mot-rangee { display: flex; gap: 12mm; margin-bottom: 0.5mm; }
+  .page-enigme15 .mot-rangee:last-child { margin-bottom: 0; }
+  .page-enigme15 .mot {
+    font-family: 'Source Sans 3 Embedded', sans-serif; font-weight: 600;
+    font-size: 12pt; letter-spacing: 0.02em;
+  }
+  .page-enigme15 .mission-bloc { margin-top: 1.4mm; }
+  .page-enigme15 .mission-instruction {
+    font-family: 'Source Sans 3 Embedded', sans-serif; font-weight: 600;
+    font-size: 12pt; line-height: 13pt; margin: 1.2mm 0;
+  }
+  .page-enigme15 .conservation { margin-top: 2mm; }
+  .page-enigme15 .conclusion-bloc--fin { margin-top: 2mm; }
 </style>
 </head>
 <body>
@@ -2337,6 +2364,68 @@ body {
           <p class="conclusion-texte">Vous dépliez la feuille.</p>
         </div>
       </div>
+    </div>
+  </div>
+
+
+  <!-- ============ PAGE 20 : DOSSIER 03 - ÉNIGME 15 - LE TÉLÉGRAMME LACUNAIRE (verso) ============ -->
+  <div class="page page--verso page-enigme page-enigme15">
+    <div class="en-tete">
+      <div class="repere-dossier">DOSSIER 03 — LE COURRIER INTERCEPTÉ</div>
+      <div class="mention-enigme">ÉNIGME 15</div>
+      <h3 class="titre-puzzle">LE TÉLÉGRAMME LACUNAIRE</h3>
+      <div class="filet-page"></div>
+    </div>
+    <div class="recit">
+      <p class="para-recit">La dépêche est accompagnée d’un feuillet de contrôle. Six mots ont été reportés dans la marge, sans indication de leur place.</p>
+      <p class="para-recit">Le nom du destinataire ne figure pas sur cette copie. En revanche, la ponctuation et plusieurs observations de relecture ont été conservées. Elles permettent de retrouver les instructions.</p>
+    </div>
+    <div class="doc">
+      <div class="doc-titre">DOCUMENT A — COPIE DE LA DÉPÊCHE</div>
+      <div class="doc-filet"></div>
+      <div class="contenu-doc">
+        <div class="ligne-depeche"><span class="num-instruction">1.</span><span class="champ-zone"></span><span class="mot-imprime">LE</span><span class="champ-zone"></span>.</div>
+        <div class="ligne-depeche"><span class="num-instruction">2.</span><span class="champ-zone"></span><span class="mot-imprime">LE</span><span class="champ-zone"></span>.</div>
+        <div class="ligne-depeche"><span class="num-instruction">3.</span><span class="mot-imprime">NE</span><span class="champ-zone"></span><span class="mot-imprime">PAS LE</span><span class="champ-zone"></span>.</div>
+      </div>
+    </div>
+    <div class="doc">
+      <div class="doc-titre">DOCUMENT B — MOTS RÉCUPÉRÉS</div>
+      <div class="doc-filet"></div>
+      <div class="contenu-doc mots-recuperes">
+        <div class="mot-rangee"><span class="mot">REGISTRE</span><span class="mot">DÉPLACEZ</span><span class="mot">ORIGINAL</span></div>
+        <div class="mot-rangee"><span class="mot">DÉTRUISEZ</span><span class="mot">DOUBLE</span><span class="mot">CONSERVEZ</span></div>
+      </div>
+    </div>
+    <div class="doc">
+      <div class="doc-titre">DOCUMENT C — OBSERVATIONS DE CONTRÔLE</div>
+      <div class="doc-filet"></div>
+      <div class="contenu-doc">
+        <p class="para-doc">• La première instruction concerne la pièce qui n’existe qu’en un seul exemplaire.</p>
+        <p class="para-doc">• Le déplacement ne concerne pas l’original.</p>
+        <p class="para-doc">• Le double n’est pas l’objet de la troisième instruction.</p>
+        <p class="para-doc">• Aucune instruction n’autorise la destruction d’un document.</p>
+      </div>
+    </div>
+    <div class="mission-bloc">
+      <div class="mission-label">À VOUS D’ENQUÊTER</div>
+      <p class="mission-instruction">Replacez les six mots dans la dépêche.</p>
+      <p class="consigne">Chaque mot doit être utilisé exactement une fois. Conservez les mots déjà imprimés, la ponctuation et l’ordre des trois instructions.</p>
+      <p class="consigne">Pour cette dépêche :</p>
+      <p class="consigne">« original » désigne la pièce unique ;</p>
+      <p class="consigne">« double » désigne une seconde version ;</p>
+      <p class="consigne">« registre » désigne le volume d’enregistrement.</p>
+    </div>
+    <div class="conservation">
+      <div class="mission-label">À CONSERVER</div>
+      <p class="consigne">Recopiez les trois instructions reconstituées dans votre carnet d’enquête.</p>
+    </div>
+    <div class="conclusion-bloc conclusion-bloc--fin">
+      <hr class="conclusion-filet">
+      <div class="mission-label">APRÈS RECONSTITUTION</div>
+      <p class="conclusion-texte">Vous relisez les trois instructions.</p>
+      <p class="conclusion-texte">Quelqu’un avait demandé de préserver les pièces, avant que l’enveloppe grise ne vous parvienne.</p>
+      <p class="conclusion-texte">Au verso du feuillet, un renvoi indique : « Dépôt — casier des pièces jointes ». Les cases du petit meuble voisin portent des symboles, pas des numéros.</p>
     </div>
   </div>
 

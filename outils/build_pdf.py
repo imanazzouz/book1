@@ -2153,4 +2153,122 @@ print(f'ÉNIGME 14 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
+# ============ PAGE 20 : DOSSIER 03 — ÉNIGME 15 — LE TÉLÉGRAMME LACUNAIRE (verso) ============
+x15 = 12.0
+ytop = entete(x15, 'LE TÉLÉGRAMME LACUNAIRE', '15', mention='DOSSIER 03\u00A0—\u00A0LE COURRIER INTERCEPTÉ')
+
+# --- récit ---
+ytop = para(wrap("La dépêche est accompagnée d\u2019un feuillet de contrôle. Six mots ont été reportés dans la marge, sans indication de leur place.", 12, 150.8), 'SS3', 12, 13.5, 0.0, x15, ytop)
+ytop += 0.25
+ytop = para(wrap("Le nom du destinataire ne figure pas sur cette copie. En revanche, la ponctuation et plusieurs observations de relecture ont été conservées. Elles permettent de retrouver les instructions.", 12, 150.8), 'SS3', 12, 13.5, 0.0, x15, ytop)
+ytop += 0.15
+
+# --- document A : copie de la dépêche (six emplacements de réponse, tous vides) ---
+doc_top, cy = cadre(x15, 'DOCUMENT A\u00A0—\u00A0COPIE DE LA DÉPÊCHE', ytop, pad=1.2)
+for segs in [
+    [('1. ', 0.0), ('_'*20, TRAIT), (' LE ', 0.0), ('_'*20, TRAIT), ('.', 0.0)],
+    [('2. ', 0.0), ('_'*20, TRAIT), (' LE ', 0.0), ('_'*20, TRAIT), ('.', 0.0)],
+    [('3. NE ', 0.0), ('_'*20, TRAIT), (' PAS LE ', 0.0), ('_'*20, TRAIT), ('.', 0.0)],
+]:
+    champr(segs, cy, x15+2.25)
+    cy += 8.0
+cy = cy - 8.0 + 5.64 + 0.3
+ytop = fermer_cadre(x15, doc_top, cy, pad=1.2)
+ytop += 0.15
+
+# --- document B : mots récupérés (même style, sans paires, hors ordre de solution) ---
+doc_top, cy = cadre(x15, 'DOCUMENT B\u00A0—\u00A0MOTS RÉCUPÉRÉS', ytop, pad=1.2)
+MOTS_15 = ['REGISTRE', 'DÉPLACEZ', 'ORIGINAL', 'DÉTRUISEZ', 'DOUBLE', 'CONSERVEZ']
+for r in range(2):
+    wx = x15 + 2.25
+    for w in MOTS_15[3*r:3*r+3]:
+        stext(w, 'SS3-SB', 12, 0.02, wx, cy + 0.25 + (12*ASC + (13 - 12*CONTENT)/2) * MMp)
+        wx += (width_pt(w, 12, 'ss3-600.ttf') + 0.02*12*(len(w)-1)) * MMp + 12.0
+    cy += 5.0
+cy = cy - 5.0 + 4.586 + 0.3
+ytop = fermer_cadre(x15, doc_top, cy, pad=1.2)
+ytop += 0.15
+
+# --- document C : observations de contrôle ---
+doc_top, cy = cadre(x15, 'DOCUMENT C\u00A0—\u00A0OBSERVATIONS DE CONTRÔLE', ytop, pad=1.2)
+for t in ["• La première instruction concerne la pièce qui n\u2019existe qu\u2019en un seul exemplaire.",
+          "• Le déplacement ne concerne pas l\u2019original.",
+          "• Le double n\u2019est pas l\u2019objet de la troisième instruction.",
+          "• Aucune instruction n\u2019autorise la destruction d\u2019un document."]:
+    cy = para([t], 'SS3', 12, 13, 0.0, x15+2.25, cy)
+    cy += 0.2
+cy -= 0.2
+ytop = fermer_cadre(x15, doc_top, cy, pad=1.2)
+ytop += 0.15
+
+# --- à vous d'enquêter : règle de reconstitution ---
+ytop = para(['À VOUS D\u2019ENQUÊTER'], 'SS3-SB', 11, 11, 0.12, x15, ytop)
+ytop += 0.15
+ytop = para(['Replacez les six mots dans la dépêche.'], 'SS3-SB', 12, 13, 0.0, x15, ytop)
+ytop += 0.15
+ytop = para(wrap("Chaque mot doit être utilisé exactement une fois. Conservez les mots déjà imprimés, la ponctuation et l\u2019ordre des trois instructions.", 12, 150.8), 'SS3', 12, 13.5, 0.0, x15, ytop)
+ytop += 0.15
+ytop = para(['Pour cette dépêche\u00A0:'], 'SS3', 12, 13.5, 0.0, x15, ytop)
+ytop += 0.15
+for t in ["«\u00A0original\u00A0» désigne la pièce unique\u00A0;",
+          "«\u00A0double\u00A0» désigne une seconde version\u00A0;",
+          "«\u00A0registre\u00A0» désigne le volume d\u2019enregistrement."]:
+    ytop = para([t], 'SS3', 12, 13.5, 0.0, x15, ytop)
+    ytop += 0.15
+ytop -= 0.15
+
+# --- à conserver + après reconstitution ---
+ytop += 0.3
+ytop = para(['À CONSERVER'], 'SS3-SB', 11, 11, 0.12, x15, ytop)
+ytop += 0.15
+ytop = para(wrap("Recopiez les trois instructions reconstituées dans votre carnet d\u2019enquête.", 12, 150.8), 'SS3', 12, 13.5, 0.0, x15, ytop)
+ytop += 0.3
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x15*MM, Y(ytop+0.125), (x15+150.8)*MM, Y(ytop+0.125))
+ytop += 0.5
+ytop = para(['APRÈS RECONSTITUTION'], 'SS3-SB', 11, 11, 0.12, x15, ytop)
+ytop += 0.15
+for i, t in enumerate([
+    "Vous relisez les trois instructions.",
+    "Quelqu\u2019un avait demandé de préserver les pièces, avant que l\u2019enveloppe grise ne vous parvienne.",
+    "Au verso du feuillet, un renvoi indique\u00A0: «\u00A0Dépôt\u00A0—\u00A0casier des pièces jointes\u00A0». Les cases du petit meuble voisin portent des symboles, pas des numéros.",
+]):
+    if i:
+        ytop += 0.15
+    ytop = para(wrap(t, 12, 150.8), 'SS3', 12, 13.5, 0.0, x15, ytop)
+
+# --- contrôle logique interne (jamais affiché) ---
+import itertools as _it
+VERBES_15 = ('DÉPLACEZ', 'DÉTRUISEZ', 'CONSERVEZ')
+NOMS_15 = ('REGISTRE', 'ORIGINAL', 'DOUBLE')
+def _sols_15(obs=(True, True, True, True), neg3=True):
+    o1, o2, o3, o4 = obs
+    out = []
+    for vs in _it.permutations(VERBES_15):
+        for nus in _it.permutations(NOMS_15):
+            (v1, v2, v3), (n1, n2, n3) = vs, nus
+            if o1 and n1 != 'ORIGINAL':
+                continue
+            if o2 and any(v == 'DÉPLACEZ' and n == 'ORIGINAL' for v, n in ((v1, n1), (v2, n2), (v3, n3))):
+                continue
+            if o3 and n3 == 'DOUBLE':
+                continue
+            if o4:
+                if not neg3 or v3 != 'DÉTRUISEZ' or v1 == 'DÉTRUISEZ' or v2 == 'DÉTRUISEZ':
+                    continue
+            out.append((v1, n1, v2, n2, v3, n3))
+    return out
+_s15 = _sols_15()
+assert len(_s15) == 1                                        # une seule reconstitution
+assert _s15[0] == ('CONSERVEZ', 'ORIGINAL', 'DÉPLACEZ', 'DOUBLE', 'DÉTRUISEZ', 'REGISTRE')
+assert all(len(_sols_15(tuple(False if j == k else True for j in range(4)))) > 1 for k in range(4))  # chaque observation utile
+assert _sols_15(neg3=False) == []                            # la négation de l'instruction 3 est indispensable
+assert len(set(MOTS_15)) == 6 and set(MOTS_15) == set(VERBES_15) | set(NOMS_15)   # six mots, six emplacements, une seule fois
+# NB contrôle « français final » : la ligne 1 résolue donne « CONSERVEZ LE ORIGINAL »
+# (élision « l'original » impossible avec l'article « LE » imprimé, verbatim) — signalé au rapport.
+print(f'ÉNIGME 15 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
 c.save()
