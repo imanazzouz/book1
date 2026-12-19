@@ -1159,6 +1159,51 @@ body {
   }
   .page-enigme16 .conservation .consigne { margin-top: 1.2mm; }
   .page-enigme16 .conclusion-bloc--fin { margin-top: 2.5mm; }
+
+  .page-enigme17 .recit { margin-bottom: 1.2mm; }
+  .page-enigme17 .doc + .doc { margin-top: 1.2mm; }
+  .page-enigme17 .cartes-reponses { display: flex; gap: 3mm; padding-top: 1mm; padding-bottom: 1mm; }
+  .page-enigme17 .carte-reponse {
+    width: 46.77mm; border: 0.25mm solid #000; padding: 1.2mm;
+    box-sizing: border-box;
+  }
+  .page-enigme17 .carte-titre {
+    font-family: 'Source Sans 3 Embedded', sans-serif; font-weight: 600;
+    font-size: 12pt; letter-spacing: 0.02em; margin-bottom: 1mm;
+  }
+  .page-enigme17 .carte-champ {
+    font-family: 'Source Sans 3 Embedded', sans-serif; font-size: 12pt;
+    line-height: 13pt; margin: 0.5mm 0;
+  }
+  .page-enigme17 .carte-citation {
+    font-family: 'Source Sans 3 Embedded', sans-serif; font-size: 12pt;
+    line-height: 13pt; margin: 1mm 0 0 0;
+  }
+  .page-enigme17 .bande-enquete { display: flex; gap: 4mm; align-items: flex-start; margin-top: 1.2mm; }
+  .page-enigme17 .bande-enquete-mission { width: 88mm; flex: none; }
+  .page-enigme17 .bande-enquete-suite { width: 58.8mm; flex: none; }
+  .page-enigme17 .mission-instruction {
+    font-family: 'Source Sans 3 Embedded', sans-serif; font-weight: 600;
+    font-size: 12pt; line-height: 13pt; margin: 1.2mm 0;
+  }
+  .page-enigme17 .tab--verif { width: 83mm; border-collapse: collapse; margin: 1.2mm 0; }
+  .page-enigme17 .tab--verif th {
+    font-family: 'Source Sans 3 Embedded', sans-serif; font-weight: 600;
+    font-size: 11.5pt; letter-spacing: 0; padding: 0.6mm 1.2mm; text-align: left;
+  }
+  .page-enigme17 .tab--verif td { height: 4.5mm; padding: 0 1.2mm; }
+  .page-enigme17 .tab--verif .cellule-regle {
+    border-bottom: 0.35mm solid #000; padding-bottom: 0.3mm !important;
+  }
+  .page-enigme17 .champ { display: flex; align-items: baseline; margin: 1.2mm 0; }
+  .page-enigme17 .champ-label { font-family: 'Source Sans 3 Embedded', sans-serif; font-size: 12pt; }
+  .page-enigme17 .champ-zone {
+    display: inline-block; width: 22mm; margin-left: 1.5mm;
+    border-bottom: 0.35mm solid #000;
+  }
+  .page-enigme17 .regle-seule { width: 77mm; border-bottom: 0.35mm solid #000; margin: 1.5mm 0; }
+  .page-enigme17 .conservation .consigne { margin-top: 1.2mm; }
+  .page-enigme17 .conclusion-bloc--fin { margin-top: 2.5mm; }
 </style>
 </head>
 <body>
@@ -2536,6 +2581,88 @@ body {
           <p class="conclusion-texte">Vous ouvrez le compartiment retenu. Parmi les chemises, l’une porte la référence du pli de la dépêche.</p>
           <p class="conclusion-texte">À l’intérieur, une réponse est agrafée à sa fiche de circulation.</p>
           <p class="conclusion-texte">Vous commencez par lire la première ligne.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============ PAGE 22 : DOSSIER 03 - ÉNIGME 17 - LA RÉPONSE FALSIFIÉE (verso) ============ -->
+  <div class="page page--verso page-enigme page-enigme17">
+    <div class="en-tete">
+      <div class="repere-dossier">DOSSIER 03 — LE COURRIER INTERCEPTÉ</div>
+      <div class="mention-enigme">ÉNIGME 17</div>
+      <h3 class="titre-puzzle">LA RÉPONSE FALSIFIÉE</h3>
+      <div class="filet-page"></div>
+    </div>
+    <div class="recit">
+      <p class="para-recit">La réponse jointe à la dépêche affirme que le courrier a bien été reçu. Dans le même compartiment, deux autres réponses portent une formulation presque identique.</p>
+      <p class="para-recit">Vous les étalez près des enveloppes. Les phrases se ressemblent. Il reste à vérifier si les dates racontent la même histoire.</p>
+    </div>
+    <div class="doc">
+      <div class="doc-titre">DOCUMENT A — PROCÉDURE DE CIRCULATION</div>
+      <div class="doc-filet"></div>
+      <div class="contenu-doc">
+        <p class="para-doc">Les plis de cette série transitent obligatoirement par le bureau de tri avant toute remise au destinataire.</p>
+        <p class="para-doc">Les confirmations ci-dessous concernent la réception et l’ouverture de l’original physique, et non la consultation d’une copie ou une communication à distance.</p>
+        <p class="para-doc">Les heures du relevé de tri sont données en heure réelle.</p>
+      </div>
+    </div>
+    <div class="doc">
+      <div class="doc-titre">DOCUMENT B — RÉPONSES ENREGISTRÉES</div>
+      <div class="doc-filet"></div>
+      <div class="contenu-doc cartes-reponses">
+          <div class="carte-reponse">
+            <div class="carte-titre">RÉPONSE A</div>
+            <p class="carte-champ">Courrier concerné : C-42</p>
+            <p class="carte-champ">Réponse enregistrée : J0 — 09 h 20</p>
+            <p class="carte-citation">« L’original du courrier indiqué ci-dessus a été reçu et ouvert. Sa réception était acquise au moment de l’enregistrement de cette réponse. »</p>
+          </div>
+          <div class="carte-reponse">
+            <div class="carte-titre">RÉPONSE B</div>
+            <p class="carte-champ">Courrier concerné : C-45</p>
+            <p class="carte-champ">Réponse enregistrée : J−1 — 16 h 10</p>
+            <p class="carte-citation">« L’original du courrier indiqué ci-dessus a été reçu et ouvert. Sa réception était acquise au moment de l’enregistrement de cette réponse. »</p>
+          </div>
+          <div class="carte-reponse">
+            <div class="carte-titre">RÉPONSE C</div>
+            <p class="carte-champ">Courrier concerné : C-43</p>
+            <p class="carte-champ">Réponse enregistrée : J−1 — 16 h 10</p>
+            <p class="carte-citation">« L’original du courrier indiqué ci-dessus a été reçu et ouvert. Sa réception était acquise au moment de l’enregistrement de cette réponse. »</p>
+          </div>
+      </div>
+    </div>
+    <div class="bande-enquete">
+      <div class="bande-enquete-mission">
+        <div class="mission-bloc">
+          <div class="mission-label">À VOUS D’ENQUÊTER</div>
+          <p class="mission-instruction">Une seule réponse est incompatible avec la circulation des courriers.</p>
+          <p class="consigne">Utilisez les enveloppes de l’énigme 14 pour vérifier les trois cas.</p>
+          <table class="tab tab--verif">
+            <tr><th>Réponse</th><th>Passage au<br>tri du courrier</th><th>Chronologie<br>possible : oui ou non</th></tr>
+            <tr><td>A</td><td class="cellule-regle"></td><td class="cellule-regle"></td></tr>
+            <tr><td>B</td><td class="cellule-regle"></td><td class="cellule-regle"></td></tr>
+            <tr><td>C</td><td class="cellule-regle"></td><td class="cellule-regle"></td></tr>
+          </table>
+          <p class="mission-instruction">Quelle réponse faut-il écarter dans son état actuel ?</p>
+          <div class="champ"><span class="champ-label">Réponse :</span><span class="champ-zone"></span></div>
+          <div class="champ"><span class="champ-label">Référence du courrier concerné :</span><span class="champ-zone"></span></div>
+          <p class="mission-instruction">Quels éléments se contredisent ?</p>
+          <div class="regle-seule"></div>
+          <div class="regle-seule"></div>
+        </div>
+      </div>
+      <div class="bande-enquete-suite">
+        <div class="conservation">
+          <div class="mission-label">À CONSERVER</div>
+          <p class="consigne">Notez la réponse écartée, le courrier concerné et les deux repères temporels qui établissent l’incompatibilité.</p>
+        </div>
+        <div class="conclusion-bloc conclusion-bloc--fin">
+          <hr class="conclusion-filet">
+          <div class="mission-label">APRÈS VÉRIFICATION</div>
+          <p class="conclusion-texte">Vous mettez la réponse en regard de l’enveloppe.</p>
+          <p class="conclusion-texte">L’une affirme une réception que l’autre ne permet pas de situer à ce moment-là. Cela ne dit pas encore où le courrier a fini sa course.</p>
+          <p class="conclusion-texte">Pour le savoir, il faut retrouver une preuve de remise au destinataire.</p>
         </div>
       </div>
     </div>

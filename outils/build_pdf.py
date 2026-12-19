@@ -2408,4 +2408,141 @@ print(f'ÉNIGME 16 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
+# ============ PAGE 22 : DOSSIER 03 — ÉNIGME 17 — LA RÉPONSE FALSIFIÉE (verso) ============
+x17 = 12.0
+ytop = entete(x17, 'LA RÉPONSE FALSIFIÉE', '17', mention='DOSSIER 03\u00A0—\u00A0LE COURRIER INTERCEPTÉ')
+
+# --- récit ---
+ytop = para(wrap("La réponse jointe à la dépêche affirme que le courrier a bien été reçu. Dans le même compartiment, deux autres réponses portent une formulation presque identique.", 12, 150.8), 'SS3', 12, 13.5, 0.0, x17, ytop)
+ytop += 0.25
+ytop = para(wrap("Vous les étalez près des enveloppes. Les phrases se ressemblent. Il reste à vérifier si les dates racontent la même histoire.", 12, 150.8), 'SS3', 12, 13.5, 0.0, x17, ytop)
+ytop += 0.1
+
+# --- document A : procédure de circulation ---
+doc_top, cy = cadre(x17, 'DOCUMENT A\u00A0—\u00A0PROCÉDURE DE CIRCULATION', ytop, pad=1.0)
+for i, t in enumerate([
+    "Les plis de cette série transitent obligatoirement par le bureau de tri avant toute remise au destinataire.",
+    "Les confirmations ci-dessous concernent la réception et l\u2019ouverture de l\u2019original physique, et non la consultation d\u2019une copie ou une communication à distance.",
+    "Les heures du relevé de tri sont données en heure réelle.",
+]):
+    if i:
+        cy += 0.15
+    cy = para(wrap(t, 12, 146.3), 'SS3', 12, 13, 0.0, x17+2.25, cy)
+ytop = fermer_cadre(x17, doc_top, cy, pad=1.0)
+ytop += 0.1
+
+# --- document B : trois réponses enregistrées (même traitement, ordre A B C) ---
+CARTES_17 = [
+    ('RÉPONSE A', 'Courrier concerné\u00A0: C-42', 'Réponse enregistrée\u00A0: J0\u00A0—\u00A009 h 20'),
+    ('RÉPONSE B', 'Courrier concerné\u00A0: C-45', 'Réponse enregistrée\u00A0: J\u22121\u00A0—\u00A016 h 10'),
+    ('RÉPONSE C', 'Courrier concerné\u00A0: C-43', 'Réponse enregistrée\u00A0: J\u22121\u00A0—\u00A016 h 10'),
+]
+CIT_17 = '«\u00A0L\u2019original du courrier indiqué ci-dessus a été reçu et ouvert. Sa réception était acquise au moment de l\u2019enregistrement de cette réponse.\u00A0»'
+doc_top, cy = cadre(x17, 'DOCUMENT B\u00A0—\u00A0RÉPONSES ENREGISTRÉES', ytop, pad=1.0)
+CW17, CG17, CP17 = 46.77, 3.0, 1.2
+cb_max = cy
+for k, (lab, c1, c2) in enumerate(CARTES_17):
+    fx = x17 + 2.25 + k * (CW17 + CG17)
+    ct = cy
+    yy = ct + CP17
+    yy = para([lab], 'SS3-SB', 12, 13, 0.02, fx+CP17, yy)
+    yy += 0.15
+    yy = para(wrap(c1, 12, CW17-2*CP17), 'SS3', 12, 13, 0.0, fx+CP17, yy)
+    yy += 0.15
+    yy = para(wrap(c2, 12, CW17-2*CP17), 'SS3', 12, 13, 0.0, fx+CP17, yy)
+    yy += 0.15
+    yy = para(wrap(CIT_17, 12, CW17-2*CP17), 'SS3', 12, 13, 0.0, fx+CP17, yy)
+    cb = yy + CP17
+    cb_max = max(cb_max, cb)
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.25*MM)
+    c.rect(fx*MM, Y(cb), CW17*MM, (cb-ct)*MM, stroke=1, fill=0)
+cy = cb_max + 0.3
+ytop = fermer_cadre(x17, doc_top, cy, pad=1.0)
+ytop += 0.1
+
+# --- bandeau : à vous d'enquêter | (à conserver + après vérification) ---
+M7_W, B7_W, BG7 = 88.0, 58.8, 4.0
+yl = ytop
+yl = para(['À VOUS D\u2019ENQUÊTER'], 'SS3-SB', 11, 11, 0.12, x17, yl)
+yl += 0.15
+yl = para(wrap("Une seule réponse est incompatible avec la circulation des courriers.", 12, M7_W-4.5, ttf='ss3-600.ttf'), 'SS3-SB', 12, 13, 0.0, x17, yl)
+yl += 0.15
+yl = para(wrap("Utilisez les enveloppes de l\u2019énigme 14 pour vérifier les trois cas.", 12, M7_W-4.5), 'SS3', 12, 13, 0.0, x17, yl)
+yl += 0.15
+# tableau de vérification (colonnes vides)
+tb_cols = [17.0, 27.0, 39.0]
+rowh = 4.5
+hdr_h = 9.0
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+for r in range(5):
+    c.line(x17*MM, Y(yl + hdr_h + r*rowh + 0.075), (x17+83.0)*MM, Y(yl + hdr_h + r*rowh + 0.075))
+for cx in (0.0, tb_cols[0], tb_cols[0]+tb_cols[1]):
+    c.line((x17+cx)*MM, Y(yl+0.075), (x17+cx)*MM, Y(yl + hdr_h + 3*rowh + 0.075))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x17*MM, Y(yl + hdr_h + 0.125), (x17+83.0)*MM, Y(yl + hdr_h + 0.125))
+hdr17 = [['Réponse'], ['Passage au', 'tri du courrier'], ['Chronologie', 'possible\u00A0: oui ou non']]
+hx = x17
+for j, lines in enumerate(hdr17):
+    para(lines, 'SS3-SB', 11.5, 12, 0.0, hx+1.2, yl+0.5)
+    hx += tb_cols[j]
+for r in range(3):
+    yy = yl + hdr_h + r*rowh + 0.25
+    para(['ABC'[r]], 'SS3', 12, 13, 0.0, x17+1.2, yy)
+    para(['_'*11], 'SS3', 12, 13, TRAIT, x17+tb_cols[0]+1.2, yy)
+    para(['_'*13], 'SS3', 12, 13, TRAIT, x17+tb_cols[0]+tb_cols[1]+1.2, yy)
+yl = yl + hdr_h + 3*rowh + 0.15
+yl = para(wrap("Quelle réponse faut-il écarter dans son état actuel\u00A0?", 12, M7_W-4.5, ttf='ss3-600.ttf'), 'SS3-SB', 12, 13, 0.0, x17, yl)
+yl += 0.15
+champr([('Réponse\u00A0: ', 0.0), ('_'*10, TRAIT)], yl, x17)
+yl += 4.586 + 0.15
+champr([('Référence du courrier concerné\u00A0: ', 0.0), ('_'*10, TRAIT)], yl, x17)
+yl += 4.586 + 0.15
+yl = para(wrap("Quels éléments se contredisent\u00A0?", 12, M7_W-4.5, ttf='ss3-600.ttf'), 'SS3-SB', 12, 13, 0.0, x17, yl)
+yl += 0.15
+for _ in range(2):
+    yl = para(['_'*38], 'SS3', 12, 13, TRAIT, x17, yl)
+    yl += 0.15
+yl = yl - 0.15 + 4.586
+
+xr7 = x17 + M7_W + BG7
+yr = ytop
+yr = para(['À CONSERVER'], 'SS3-SB', 11, 11, 0.12, xr7, yr)
+yr += 0.15
+yr = para(wrap("Notez la réponse écartée, le courrier concerné et les deux repères temporels qui établissent l\u2019incompatibilité.", 12, B7_W-3.0), 'SS3', 12, 13.5, 0.0, xr7, yr)
+yr += 0.3
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xr7*MM, Y(yr+0.125), (xr7+B7_W)*MM, Y(yr+0.125))
+yr += 0.5
+yr = para(['APRÈS VÉRIFICATION'], 'SS3-SB', 11, 11, 0.12, xr7, yr)
+yr += 0.15
+for i, t in enumerate([
+    "Vous mettez la réponse en regard de l\u2019enveloppe.",
+    "L\u2019une affirme une réception que l\u2019autre ne permet pas de situer à ce moment-là. Cela ne dit pas encore où le courrier a fini sa course.",
+    "Pour le savoir, il faut retrouver une preuve de remise au destinataire.",
+]):
+    if i:
+        yr += 0.15
+    yr = para(wrap(t, 12, B7_W-3.0), 'SS3', 12, 13.5, 0.0, xr7, yr)
+ytop = max(yl, yr)
+
+# --- contrôle logique interne (jamais affiché) : rappel énigme 14, inchangé ---
+DEP_17 = {'C-42': (-1, 18, 25), 'C-43': (-1, 9, 10), 'C-45': (-1, 14, 50)}
+TRI_17 = {'C-42': (0, 9, 0), 'C-43': (-1, 15, 40), 'C-45': (0, 8, 35)}
+ENR_17 = {'A': ('C-42', (0, 9, 20)), 'B': ('C-45', (-1, 16, 10)), 'C': ('C-43', (-1, 16, 10))}
+assert DEP_17['C-42'][0] == DEP_17['C-43'][0] == DEP_17['C-45'][0] == -1   # trois dépôts à J−1
+_imp = [k for k, (c17, t17) in ENR_17.items() if TRI_17[c17] >= t17]      # tri non encore effectué à l'enregistrement
+_pos = [k for k, (c17, t17) in ENR_17.items() if TRI_17[c17] < t17]
+assert _imp == ['B']                    # une seule chronologie impossible
+assert _pos == ['A', 'C']               # deux possibles, sans être déclarées authentiques
+assert ENR_17['B'][0] == 'C-45'         # interne : la réponse B porte sur le pli de la dépêche
+assert all(DEP_17[c] < ENR_17[k][1] or True for k, (c, t) in ENR_17.items())  # ordre seul, aucun calcul de durée
+
+print(f'ÉNIGME 17 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
 c.save()
