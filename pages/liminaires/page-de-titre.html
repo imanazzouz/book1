@@ -1204,6 +1204,23 @@ body {
   .page-enigme17 .regle-seule { width: 77mm; border-bottom: 0.35mm solid #000; margin: 1.5mm 0; }
   .page-enigme17 .conservation .consigne { margin-top: 1.2mm; }
   .page-enigme17 .conclusion-bloc--fin { margin-top: 2.5mm; }
+
+  /* Énigme 18 — page 23 */
+  .page-enigme18 .duo-docs { display: flex; gap: 4mm; align-items: stretch; }
+  .page-enigme18 .duo-docs > .doc:first-child { width: 84mm; flex: none; }
+  .page-enigme18 .duo-docs > .doc:last-child { width: 62.8mm; flex: none; }
+  .page-enigme18 .tab-bordereau { width: 100%; border-collapse: collapse; font-family: 'Source Sans 3 Embedded', sans-serif; font-size: 11.5pt; }
+  .page-enigme18 .tab-bordereau th, .page-enigme18 .tab-bordereau td { border: 0.15mm solid #666; padding: 0.6mm 1.2mm; text-align: left; }
+  .page-enigme18 .tab-bordereau th { font-weight: 600; border-bottom: 0.3mm solid #000; }
+  .page-enigme18 .notes-jours { margin-top: 1.2mm; font-family: 'Source Sans 3 Embedded', sans-serif; font-size: 12pt; line-height: 1.08; }
+  .page-enigme18 .fiche { border-bottom: 0.15mm solid #666; padding: 0.8mm 0; font-family: 'Source Sans 3 Embedded', sans-serif; font-size: 11.5pt; line-height: 1.05; }
+  .page-enigme18 .fiche:last-child { border-bottom: none; }
+  .page-enigme18 .fiche-champs { display: flex; gap: 7mm; }
+  .page-enigme18 .fiche-champs .fiche-id { font-weight: 600; letter-spacing: 0.02em; }
+  .page-enigme18 .fiche-parcours { margin-top: 0.2mm; }
+  .page-enigme18 .tab-rapprochement { width: 100%; border-collapse: collapse; font-family: 'Source Sans 3 Embedded', sans-serif; font-size: 11.5pt; margin: 1mm 0; }
+  .page-enigme18 .tab-rapprochement th, .page-enigme18 .tab-rapprochement td { border: 0.15mm solid #666; padding: 0.5mm 1.2mm; text-align: left; }
+  .page-enigme18 .tab-rapprochement th { font-weight: 600; border-bottom: 0.3mm solid #000; }
 </style>
 </head>
 <body>
@@ -2663,6 +2680,110 @@ body {
           <p class="conclusion-texte">Vous mettez la réponse en regard de l’enveloppe.</p>
           <p class="conclusion-texte">L’une affirme une réception que l’autre ne permet pas de situer à ce moment-là. Cela ne dit pas encore où le courrier a fini sa course.</p>
           <p class="conclusion-texte">Pour le savoir, il faut retrouver une preuve de remise au destinataire.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page page--recto page-enigme page-enigme18">
+    <div class="en-tete">
+      <div class="repere-dossier">DOSSIER 03 — LE COURRIER INTERCEPTÉ</div>
+      <div class="mention-enigme">ÉNIGME 18</div>
+      <h3 class="titre-puzzle">LE PLI JAMAIS DISTRIBUÉ</h3>
+      <div class="filet-page"></div>
+    </div>
+    <div class="recit">
+      <p class="para-recit">La réponse ne suffit plus. Vous cherchez les traces laissées par le courrier lui-même.</p>
+      <p class="para-recit">Le registre du dépôt contient un bordereau et cinq fiches de mouvement, sans référence. Trois indications permettent de les rapprocher.</p>
+      <p class="para-recit">Une mention en tête du registre précise : « Lot clos — mouvements définitifs ».</p>
+    </div>
+    <div class="duo-docs">
+      <div class="doc">
+        <div class="doc-titre">DOCUMENT A — BORDEREAU DU LOT</div>
+        <div class="doc-filet"></div>
+        <div class="contenu-doc">
+          <table class="tab-bordereau">
+            <tr><th>Référence</th><th>Service destinataire</th><th>Feuillets</th><th>Dépôt</th></tr>
+            <tr><td>C-41</td><td>Inventaire</td><td>2</td><td>J−2</td></tr>
+            <tr><td>C-42</td><td>Inventaire</td><td>3</td><td>J−1</td></tr>
+            <tr><td>C-43</td><td>Greffe</td><td>2</td><td>J−1</td></tr>
+            <tr><td>C-44</td><td>Greffe</td><td>3</td><td>J0</td></tr>
+            <tr><td>C-45</td><td>Inventaire</td><td>2</td><td>J−1</td></tr>
+          </table>
+          <div class="notes-jours">
+      <p class="para-doc">J0 : jour de remise de l’enveloppe grise.</p>
+      <p class="para-doc">J−1 : veille de cette remise.</p>
+      <p class="para-doc">J−2 : avant-veille de cette remise.</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc">
+        <div class="doc-titre">RÈGLE DE LECTURE</div>
+        <div class="doc-filet"></div>
+        <div class="contenu-doc">
+      <p class="para-doc">Chaque pli possède exactement une fiche, qui retrace son parcours après le tri jusqu’à sa remise ou à son retour définitif.</p>
+      <p class="para-doc">Pour identifier une fiche, croisez le service destinataire, le nombre de feuillets et le jour de dépôt du courrier initial.</p>
+      <p class="para-doc">Le jour indiqué ne désigne pas la date de livraison.</p>
+        </div>
+      </div>
+    </div>
+    <div class="doc">
+      <div class="doc-titre">DOCUMENT B — FICHES DE MOUVEMENT</div>
+      <div class="doc-filet"></div>
+      <div class="contenu-doc">
+          <div class="fiche">
+            <div class="fiche-champs"><span class="fiche-id">FICHE A</span><span>Service : Greffe</span><span>Feuillets : 3</span><span>Dépôt du courrier : J0</span></div>
+            <div class="fiche-parcours">Parcours : Tri → remise au destinataire. Reçu signé joint au registre.</div>
+          </div>
+          <div class="fiche">
+            <div class="fiche-champs"><span class="fiche-id">FICHE B</span><span>Service : Inventaire</span><span>Feuillets : 2</span><span>Dépôt du courrier : J−1</span></div>
+            <div class="fiche-parcours">Parcours : Tri → mise à l’écart sur instruction → retour définitif à l’expéditeur. Aucune remise au destinataire. Clôture du mouvement : J0 — 11 h 05.</div>
+          </div>
+          <div class="fiche">
+            <div class="fiche-champs"><span class="fiche-id">FICHE C</span><span>Service : Greffe</span><span>Feuillets : 2</span><span>Dépôt du courrier : J−1</span></div>
+            <div class="fiche-parcours">Parcours : Tri → remise au destinataire. Reçu signé joint au registre.</div>
+          </div>
+          <div class="fiche">
+            <div class="fiche-champs"><span class="fiche-id">FICHE D</span><span>Service : Inventaire</span><span>Feuillets : 2</span><span>Dépôt du courrier : J−2</span></div>
+            <div class="fiche-parcours">Parcours : Tri → remise au destinataire. Reçu signé joint au registre.</div>
+          </div>
+          <div class="fiche">
+            <div class="fiche-champs"><span class="fiche-id">FICHE E</span><span>Service : Inventaire</span><span>Feuillets : 3</span><span>Dépôt du courrier : J−1</span></div>
+            <div class="fiche-parcours">Parcours : Tri → remise au destinataire. Reçu signé joint au registre.</div>
+          </div>
+      </div>
+    </div>
+    <div class="bande-enquete">
+      <div class="bande-enquete-mission">
+        <div class="mission-bloc">
+          <div class="mission-label">À VOUS D’ENQUÊTER</div>
+          <p class="mission-instruction">Associez chaque courrier à sa fiche de mouvement.</p>
+          <table class="tab-rapprochement">
+            <tr><th>Courrier</th><th>Fiche</th><th>Courrier</th><th>Fiche</th></tr>
+            <tr><td>C-41</td><td class="cellule-regle"></td><td>C-42</td><td class="cellule-regle"></td></tr>
+            <tr><td>C-43</td><td class="cellule-regle"></td><td>C-44</td><td class="cellule-regle"></td></tr>
+            <tr><td>C-45</td><td class="cellule-regle"></td><td></td><td></td></tr>
+          </table>
+          <p class="mission-instruction">Quel pli n’a jamais été remis à son destinataire ?</p>
+          <div class="champ"><span class="champ-label">Référence :</span><span class="champ-zone"></span></div>
+          <p class="mission-instruction">Quelle mention prouve qu’il ne s’agit pas simplement d’une livraison en attente ?</p>
+          <div class="regle-seule"></div>
+          <p class="mission-instruction">Quelle mention indique une intervention dans son acheminement ?</p>
+          <div class="regle-seule"></div>
+        </div>
+      </div>
+      <div class="bande-enquete-suite">
+        <div class="conservation">
+          <div class="mission-label">À CONSERVER</div>
+          <p class="consigne">Notez la référence du pli, la lettre de sa fiche et les mentions qui établissent son parcours.</p>
+        </div>
+        <div class="conclusion-bloc conclusion-bloc--fin">
+          <hr class="conclusion-filet">
+          <div class="mission-label">APRÈS VÉRIFICATION</div>
+          <p class="conclusion-texte">Vous rapprochez la fiche de mouvement de la réponse examinée précédemment. Cette fois, le registre ne laisse pas le courrier en attente : il en consigne le retour.</p>
+          <p class="conclusion-texte">À la dernière ligne, un renvoi attire votre attention :</p>
+          <p class="conclusion-texte">« Pièce jointe au retour : note de rendez-vous. »</p>
+          <p class="conclusion-texte">Vous cherchez la feuille suivante.</p>
         </div>
       </div>
     </div>

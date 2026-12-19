@@ -2545,4 +2545,217 @@ print(f'ÉNIGME 17 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
+# ============ PAGE 23 : DOSSIER 03 — ÉNIGME 18 — LE PLI JAMAIS DISTRIBUÉ (recto) ============
+x18 = 15.0
+
+def wrap2(text, size, col_mm, font='SS3'):
+    """Coupure de lignes aux métriques réelles (pdfmetrics) — wrap() est trop conservateur."""
+    words = text.split(' ')
+    lines, cur = [], ''
+    for w in words:
+        t = w if not cur else cur + ' ' + w
+        if not cur or pdfmetrics.stringWidth(t, font, size) / MM <= col_mm:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+ytop = entete(x18, 'LE PLI JAMAIS DISTRIBUÉ', '18', mention='DOSSIER 03\u00A0—\u00A0LE COURRIER INTERCEPTÉ')
+
+# --- récit (léger raccourci autorisé par la mission — échelle de réduction, étape 4) ---
+for i, t in enumerate([
+    "La réponse ne suffit plus. Vous cherchez les traces laissées par le courrier lui-même.",
+    "Le registre du dépôt contient un bordereau et cinq fiches de mouvement, sans référence. Trois indications permettent de les rapprocher.",
+    "Une mention en tête du registre précise\u00A0: «\u00A0Lot clos\u00A0—\u00A0mouvements définitifs\u00A0».",
+]):
+    if i:
+        ytop += 0.1
+    ytop = para(wrap2(t, 12, 150.8), 'SS3', 12, 12.5, 0.0, x18, ytop)
+ytop += 0.08
+
+# --- bandeau 1 : document A (bordereau, 84 mm) | règle de lecture (62,8 mm) ---
+M8_W, B8_W, BG8 = 84.0, 62.8, 4.0
+doc_top, cy = cadre(x18, 'DOCUMENT A\u00A0—\u00A0BORDEREAU DU LOT', ytop, pad=0.75, width=M8_W)
+tb8 = [19.0, 27.0, 17.0, 16.5]
+hdr8 = ['Référence', 'Service destinataire', 'Feuillets', 'Dépôt']
+hdr_lines8 = [wrap2(h, 11.5, w8-2.4, 'SS3-SB') for h, w8 in zip(hdr8, tb8)]
+nh8 = max(len(h) for h in hdr_lines8)   # 2 (« Service destinataire » sur 2 lignes)
+RH8 = 4.05
+def yrow8(r):
+    return cy + (r * RH8 if r == 0 else nh8*4.235 + (r-1)*RH8)
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+_grid8 = nh8*4.235 + 5*RH8
+for r in range(7):
+    _y = yrow8(r) if r == 0 else (nh8*4.235 + (r-1)*RH8)
+    _y = cy + (0 if r == 0 else nh8*4.235 + (r-1)*RH8) + (0 if r == 0 else RH8) * 0
+    c.line(x18*MM, Y(cy + (0 if r == 0 else nh8*4.235 + (r-1)*RH8 + RH8*0) + 0.075), (x18+79.5)*MM, Y(cy + (0 if r == 0 else nh8*4.235 + (r-1)*RH8) + 0.075))
+# filets horizontaux de la grille
+_yy = [cy]
+for r in range(1, 6):
+    _yy.append(cy + nh8*4.235 + (r-1)*RH8)
+_yy.append(cy + nh8*4.235 + 5*RH8)
+for _y in _yy:
+    c.setStrokeGray(0.6)
+    c.setLineWidth(0.15*MM)
+    c.line(x18*MM, Y(_y + 0.075), (x18+79.5)*MM, Y(_y + 0.075))
+_cx = 0.0
+for w8 in tb8[:-1]:
+    _cx += w8
+    c.line((x18+_cx)*MM, Y(cy+0.075), (x18+_cx)*MM, Y(cy + _grid8 + 0.075))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x18*MM, Y(cy + nh8*4.235 + 0.125), (x18+79.5)*MM, Y(cy + nh8*4.235 + 0.125))
+_cx = 0.0
+for hl_col, w8 in zip(hdr_lines8, tb8):
+    for hl, h8t in enumerate(hl_col):
+        stext(h8t, 'SS3-SB', 11.5, 0.0, x18+_cx+1.2, cy + 0.2 + hl*4.235 + (11.5*ASC + (12 - 11.5*CONTENT)/2) * MMp)  # boîte para
+    _cx += w8
+BORD18 = [('C-41', 'Inventaire', '2', 'J\u22122'), ('C-42', 'Inventaire', '3', 'J\u22121'),
+          ('C-43', 'Greffe', '2', 'J\u22121'), ('C-44', 'Greffe', '3', 'J0'), ('C-45', 'Inventaire', '2', 'J\u22121')]
+for r, row in enumerate(BORD18):
+    yy = cy + nh8*4.235 + r*RH8 + 0.2
+    _cx = 0.0
+    for cell, w8 in zip(row, tb8):
+        para([cell], 'SS3', 11.5, 12, 0.0, x18+_cx+1.2, yy)
+        _cx += w8
+cy = cy + _grid8 + 0.3
+for t in ['J0\u00A0: jour de remise de l\u2019enveloppe grise.',
+          'J\u22121\u00A0: veille de cette remise.',
+          'J\u22122\u00A0: avant-veille de cette remise.']:
+    cy = para([t], 'SS3', 12, 12, 0.0, x18+2.25, cy)
+yA = fermer_cadre(x18, doc_top, cy, pad=0.75, width=M8_W)
+
+xr8 = x18 + M8_W + BG8
+doc_top, cy = cadre(xr8, 'RÈGLE DE LECTURE', ytop, pad=0.75, width=B8_W)
+for i, t in enumerate([
+    "Chaque pli possède exactement une fiche, qui retrace son parcours après le tri jusqu\u2019à sa remise ou à son retour définitif.",
+    "Pour identifier une fiche, croisez le service destinataire, le nombre de feuillets et le jour de dépôt du courrier initial.",
+    "Le jour indiqué ne désigne pas la date de livraison.",
+]):
+    if i:
+        cy += 0.08
+    cy = para(wrap2(t, 12, B8_W-4.5), 'SS3', 12, 12.5, 0.0, xr8+2.25, cy)
+yB = fermer_cadre(xr8, doc_top, cy, pad=0.75, width=B8_W)
+ytop = max(yA, yB) + 0.08
+
+# --- document B : cinq fiches de mouvement (blocs pleine largeur, même traitement) ---
+FIC18 = [
+    ('A', 'Greffe', '3', 'J0', "Parcours\u00A0: Tri → remise au destinataire. Reçu signé joint au registre."),
+    ('B', 'Inventaire', '2', 'J\u22121', "Parcours\u00A0: Tri → mise à l\u2019écart sur instruction → retour définitif à l\u2019expéditeur. Aucune remise au destinataire. Clôture du mouvement\u00A0: J0\u00A0—\u00A011 h 05."),
+    ('C', 'Greffe', '2', 'J\u22121', "Parcours\u00A0: Tri → remise au destinataire. Reçu signé joint au registre."),
+    ('D', 'Inventaire', '2', 'J\u22122', "Parcours\u00A0: Tri → remise au destinataire. Reçu signé joint au registre."),
+    ('E', 'Inventaire', '3', 'J\u22121', "Parcours\u00A0: Tri → remise au destinataire. Reçu signé joint au registre."),
+]
+_w_fic = [pdfmetrics.stringWidth('FICHE B', 'SS3-SB', 11.5)/MM,
+          pdfmetrics.stringWidth('Service\u00A0: Inventaire', 'SS3', 11.5)/MM,
+          pdfmetrics.stringWidth('Feuillets\u00A0: 3', 'SS3', 11.5)/MM]
+FIC18_OFF = [0.0, _w_fic[0]+7.0, _w_fic[0]+7.0+_w_fic[1]+7.0, _w_fic[0]+7.0+_w_fic[1]+7.0+_w_fic[2]+7.0]
+assert FIC18_OFF[3] + pdfmetrics.stringWidth('Dépôt du courrier\u00A0: J\u22122', 'SS3', 11.5)/MM <= 146.3
+doc_top, cy = cadre(x18, 'DOCUMENT B\u00A0—\u00A0FICHES DE MOUVEMENT', ytop, pad=0.75)
+for k, (lf, sv, nf, dp, fl) in enumerate(FIC18):
+    if k:
+        c.setStrokeGray(0.6)
+        c.setLineWidth(0.15*MM)
+        c.line((x18+2.25)*MM, Y(cy+0.1), (x18+148.55)*MM, Y(cy+0.1))
+        cy += 0.3
+    base = cy + 0.1 + (11.5*ASC + (12 - 11.5*CONTENT)/2) * MMp
+    stext('FICHE ' + lf, 'SS3-SB', 11.5, 0.02, x18+2.25, base)
+    stext('Service\u00A0: ' + sv, 'SS3', 11.5, 0.0, x18+2.25+FIC18_OFF[1], base)
+    stext('Feuillets\u00A0: ' + nf, 'SS3', 11.5, 0.0, x18+2.25+FIC18_OFF[2], base)
+    stext('Dépôt du courrier\u00A0: ' + dp, 'SS3', 11.5, 0.0, x18+2.25+FIC18_OFF[3], base)
+    cy += 4.235 + 0.08
+    cy = para(wrap2(fl, 11.5, 146.3), 'SS3', 11.5, 12, 0.0, x18+2.25, cy)
+    cy += 0.08
+cy -= 0.08
+ytop = fermer_cadre(x18, doc_top, cy, pad=0.75) + 0.08
+
+# --- bandeau 2 : à vous d'enquêter (79 mm) | à conserver + après vérification (67,8 mm) ---
+M9_W, B9_W = 79.0, 67.8
+yl = ytop
+yl = para(['À VOUS D\u2019ENQUÊTER'], 'SS3-SB', 11, 11, 0.12, x18, yl)
+yl += 0.1
+yl = para(wrap2("Associez chaque courrier à sa fiche de mouvement.", 12, M9_W-4.5, 'SS3-SB'), 'SS3-SB', 12, 12.5, 0.0, x18, yl)
+yl += 0.1
+# tableau de rapprochement — 2 paires par rangée (lignes conservées de C-41 à C-45)
+tb2 = [19.0, 18.0, 19.0, 18.0]
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+for r in range(5):
+    c.line(x18*MM, Y(yl + r*4.05 + 0.075), (x18+74.0)*MM, Y(yl + r*4.05 + 0.075))
+for _cx in (19.0, 37.0, 56.0):
+    c.line((x18+_cx)*MM, Y(yl+0.075), (x18+_cx)*MM, Y(yl + 4*4.05 + 0.075))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x18*MM, Y(yl + 4.05 + 0.125), (x18+74.0)*MM, Y(yl + 4.05 + 0.125))
+for _hx, _ht in ((1.2, 'Courrier'), (20.2, 'Fiche'), (38.2, 'Courrier'), (57.2, 'Fiche')):
+    stext(_ht, 'SS3-SB', 11.5, 0.0, x18+_hx, yl + 0.2 + (11.5*ASC + (12 - 11.5*CONTENT)/2) * MMp)
+_pairs18 = [('C-41', 'C-42'), ('C-43', 'C-44'), ('C-45', None)]
+for r, (ca, cb) in enumerate(_pairs18):
+    para([ca], 'SS3', 11.5, 12, 0.0, x18+1.2, yl + (r+1)*4.05 + 0.2)
+    para(['_'*8], 'SS3', 11.5, 12, TRAIT, x18+19.0+1.2, yl + (r+1)*4.05 + 0.2)
+    if cb:
+        para([cb], 'SS3', 11.5, 12, 0.0, x18+37.0+1.2, yl + (r+1)*4.05 + 0.2)
+        para(['_'*8], 'SS3', 11.5, 12, TRAIT, x18+56.0+1.2, yl + (r+1)*4.05 + 0.2)
+yl = yl + 4*4.05 + 0.1
+yl = para(wrap2("Quel pli n\u2019a jamais été remis à son destinataire\u00A0?", 12, M9_W-4.5, 'SS3-SB'), 'SS3-SB', 12, 12.5, 0.0, x18, yl)
+yl += 0.1
+champr([('Référence\u00A0: ', 0.0), ('_'*24, TRAIT)], yl, x18)
+yl += 4.235 + 0.1
+yl = para(wrap2("Quelle mention prouve qu\u2019il ne s\u2019agit pas simplement d\u2019une livraison en attente\u00A0?", 12, M9_W-4.5, 'SS3-SB'), 'SS3-SB', 12, 12.5, 0.0, x18, yl)
+yl += 0.1
+yl = para(['_'*38], 'SS3', 12, 12, TRAIT, x18, yl)
+yl += 0.1
+yl = para(wrap2("Quelle mention indique une intervention dans son acheminement\u00A0?", 12, M9_W-4.5, 'SS3-SB'), 'SS3-SB', 12, 12.5, 0.0, x18, yl)
+yl += 0.1
+yl = para(['_'*38], 'SS3', 12, 12, TRAIT, x18, yl)
+yl += 4.235
+
+xr9 = x18 + M9_W + BG8
+yr = ytop
+yr = para(['À CONSERVER'], 'SS3-SB', 11, 11, 0.12, xr9, yr)
+yr += 0.1
+yr = para(wrap2("Notez la référence du pli, la lettre de sa fiche et les mentions qui établissent son parcours.", 12, B9_W-4.5), 'SS3', 12, 12.5, 0.0, xr9, yr)
+yr += 0.2
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xr9*MM, Y(yr+0.125), (xr9+B9_W)*MM, Y(yr+0.125))
+yr += 0.45
+yr = para(['APRÈS VÉRIFICATION'], 'SS3-SB', 11, 11, 0.12, xr9, yr)
+yr += 0.1
+for i, t in enumerate([
+    "Vous rapprochez la fiche de mouvement de la réponse examinée précédemment. Cette fois, le registre ne laisse pas le courrier en attente\u00A0: il en consigne le retour.",
+    "À la dernière ligne, un renvoi attire votre attention\u00A0:",
+    "«\u00A0Pièce jointe au retour\u00A0: note de rendez-vous.\u00A0»",
+    "Vous cherchez la feuille suivante.",
+]):
+    if i:
+        yr += 0.1
+    yr = para(wrap2(t, 12, B9_W-4.5), 'SS3', 12, 12.5, 0.0, xr9, yr)
+ytop = max(yl, yr)
+
+# --- contrôle logique interne (jamais affiché) ---
+LOT_18 = {'C-41': ('Inventaire', 2, 'J\u22122'), 'C-42': ('Inventaire', 3, 'J\u22121'),
+          'C-43': ('Greffe', 2, 'J\u22121'), 'C-44': ('Greffe', 3, 'J0'), 'C-45': ('Inventaire', 2, 'J\u22121')}
+FIC18C = {'A': ('Greffe', 3, 'J0', False), 'B': ('Inventaire', 2, 'J\u22121', True),
+          'C': ('Greffe', 2, 'J\u22121', False), 'D': ('Inventaire', 2, 'J\u22122', False),
+          'E': ('Inventaire', 3, 'J\u22121', False)}
+_asso = {c18: f18 for c18 in LOT_18 for f18 in FIC18C if FIC18C[f18][:3] == LOT_18[c18]}
+assert sorted(_asso) == sorted(LOT_18) and len(set(_asso.values())) == 5   # cinq associations uniques
+assert _asso == {'C-41': 'D', 'C-42': 'E', 'C-43': 'C', 'C-44': 'A', 'C-45': 'B'}
+assert len([c18 for c18 in LOT_18 if LOT_18[c18][0] == 'Inventaire']) == 3    # service seul insuffisant
+assert len([c18 for c18 in LOT_18 if LOT_18[c18][1] == 2]) == 3               # feuillets seuls insuffisants
+assert {c18 for c18 in LOT_18 if LOT_18[c18][:2] == ('Inventaire', 2)} == {'C-41', 'C-45'}  # paire à 2 critères
+assert LOT_18['C-41'][2] != LOT_18['C-45'][2]                                  # départagés par le jour
+_sans = [f18 for f18 in FIC18C if FIC18C[f18][3]]
+assert _sans == ['B'] and FIC18C['B'][:3] == LOT_18['C-45']                    # un seul parcours sans remise
+assert FIC18C['B'][3] and FIC18[1][4].count('retour définitif') == 1 and FIC18[1][4].count('Aucune remise') == 1
+
+print(f'ÉNIGME 18 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
 c.save()
