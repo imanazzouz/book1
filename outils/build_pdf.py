@@ -2271,4 +2271,141 @@ print(f'ÉNIGME 15 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
+# ============ PAGE 21 : DOSSIER 03 — ÉNIGME 16 — LE CASIER DES SYMBOLES (recto) ============
+x16 = 15.0
+
+def symbole_16(kind, cx, cy):
+    """Symboles vectoriels du meuble (jamais de glyphe spécial)."""
+    c.setLineWidth(0.22*MM)
+    c.setStrokeGray(0.0)
+    c.setFillGray(0.0)
+    if kind == 'cercle':
+        c.circle(cx*MM, Y(cy), 2.4*MM, stroke=0, fill=1)
+    elif kind == 'triangle':
+        p = c.beginPath()
+        p.moveTo(cx*MM, Y(cy-2.2)); p.lineTo((cx-2.8)*MM, Y(cy+2.2)); p.lineTo((cx+2.8)*MM, Y(cy+2.2)); p.close()
+        c.drawPath(p, stroke=1, fill=0)
+    elif kind == 'carre':
+        c.rect((cx-2.2)*MM, Y(cy+2.2), 4.4*MM, 4.4*MM, stroke=0, fill=1)
+    elif kind == 'losange':
+        p = c.beginPath()
+        p.moveTo(cx*MM, Y(cy-2.6)); p.lineTo((cx-3.0)*MM, Y(cy)); p.lineTo(cx*MM, Y(cy+2.6)); p.lineTo((cx+3.0)*MM, Y(cy)); p.close()
+        c.drawPath(p, stroke=1, fill=0)
+
+ytop = entete(x16, 'LE CASIER DES SYMBOLES', '16', mention='DOSSIER 03\u00A0—\u00A0LE COURRIER INTERCEPTÉ')
+
+# --- récit ---
+ytop = para(wrap("Le meuble comporte six compartiments. Sur chaque façade, un symbole accompagne un repère de jour.", 12, 150.8), 'SS3', 12, 13.5, 0.0, x16, ytop)
+ytop += 0.25
+ytop = para(wrap("Vous retournez le feuillet de contrôle. Sous le renvoi au dépôt, une seconde ligne précise quelle pièce chercher. Vous n\u2019avez pas encore lu la réponse à cette dépêche. Le service, lui, semble en avoir conservé une.", 12, 150.8), 'SS3', 12, 13.5, 0.0, x16, ytop)
+ytop += 0.1
+
+# --- document A : renvoi au dépôt ---
+doc_top, cy = cadre(x16, 'DOCUMENT A\u00A0—\u00A0RENVOI AU DÉPÔT', ytop, pad=1.0)
+cy = para(['Pièce à consulter\u00A0: réponse jointe au courrier.'], 'SS3', 12, 13, 0.0, x16+2.25, cy)
+cy += 0.15
+cy = para(wrap("Classement par catégorie, puis par jour de dépôt du courrier auquel la pièce est rattachée.", 12, 146.3), 'SS3', 12, 13, 0.0, x16+2.25, cy)
+ytop = fermer_cadre(x16, doc_top, cy, pad=1.0)
+ytop += 0.1
+
+# --- document B : légende du meuble ---
+LEG_16 = [('cercle', 'Un cercle noir plein\u00A0:', 'Bordereaux d\u2019envoi.'),
+          ('triangle', 'Un triangle vide\u00A0:', 'Réponses jointes.'),
+          ('carre', 'Un carré noir plein\u00A0:', 'Reçus de remise au destinataire.'),
+          ('losange', 'Un losange vide\u00A0:', 'Copies de consultation.')]
+doc_top, cy = cadre(x16, 'DOCUMENT B\u00A0—\u00A0LÉGENDE DU MEUBLE', ytop, pad=1.0)
+for kind, lab, val in LEG_16:
+    base = cy + 0.25 + (12*ASC + (13 - 12*CONTENT)/2) * MMp
+    symbole_16(kind, x16+2.25+4.0, base - 12*0.3528*0.32)
+    stext(lab, 'SS3-SB', 12, 0.002, x16+2.25+10.0, base)
+    stext(val, 'SS3', 12, 0.0, x16+2.25+10.0 + (width_pt(lab, 12, 'ss3-600.ttf') + 0.002*12*(len(lab)-1)) * MMp + 3.0, base)
+    cy += 5.3
+cy = cy - 5.3 + 4.586
+cy += 0.3
+cy = para(wrap("Le repère de jour concerne le dépôt du courrier initial. Il n\u2019indique ni la date de rédaction de la pièce jointe ni sa date de réception.", 12, 146.3), 'SS3', 12, 13, 0.0, x16+2.25, cy)
+cy += 0.15
+para(['J0\u00A0: jour de remise de l\u2019enveloppe grise.'], 'SS3', 12, 13, 0.0, x16+2.25, cy)
+para(['J\u22121\u00A0: veille de cette remise.'], 'SS3', 12, 13, 0.0, x16+2.25+74.5, cy)
+cy += 4.586
+ytop = fermer_cadre(x16, doc_top, cy, pad=1.0)
+ytop += 0.1
+
+# --- document C : compartiments du meuble (2 × 3, même taille, fermés) ---
+FACES_16 = [('cercle', 'J\u22121'), ('triangle', 'J0'), ('carre', 'J\u22121'),
+            ('losange', 'J\u22121'), ('triangle', 'J\u22121'), ('carre', 'J0')]
+doc_top, cy = cadre(x16, 'DOCUMENT C\u00A0—\u00A0COMPARTIMENTS DU MEUBLE', ytop, pad=1.0)
+CW, CH, CGX, CGY = 71.65, 9.0, 3.0, 1.2
+for k, (kind, jour) in enumerate(FACES_16):
+    fx = x16 + 2.25 + (k % 2) * (CW + CGX)
+    fy = cy + (k // 2) * (CH + CGY)
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.25*MM)
+    c.rect(fx*MM, Y(fy+CH), CW*MM, CH*MM, stroke=1, fill=0)
+    para([f'Compartiment {k+1:02d}'], 'SS3-SB', 12, 13, 0.02, fx+1.5, fy + (CH - 13*MMp)/2)
+    symbole_16(kind, fx+55.1, fy + CH/2)
+    stext(jour, 'SS3-SB', 12, 0.02, fx+61.1, fy + CH/2 + 12*0.3528*0.32)
+cy = cy + 3*CH + 2*CGY + 0.3
+ytop = fermer_cadre(x16, doc_top, cy, pad=1.0)
+ytop += 0.1
+
+# --- bandeau : à vous d'enquêter | (à conserver + après vérification) ---
+M6_W, B6_W, BG6 = 88.0, 58.8, 4.0
+yl = ytop
+yl = para(['À VOUS D\u2019ENQUÊTER'], 'SS3-SB', 11, 11, 0.12, x16, yl)
+yl += 0.15
+yl = para(wrap("Dans quel compartiment faut-il chercher la pièce indiquée au verso du feuillet\u00A0?", 12, M6_W-4.5, ttf='ss3-600.ttf'), 'SS3-SB', 12, 13, 0.0, x16, yl)
+yl += 0.15
+yl = para(wrap("Utilisez le jour de dépôt du pli retrouvé dans l\u2019énigme 14.", 12, M6_W-4.5), 'SS3', 12, 13, 0.0, x16, yl)
+yl += 0.15
+champr([('Compartiment\u00A0: ', 0.0), ('_'*24, TRAIT)], yl, x16)
+yl += 4.586 + 0.15
+yl = para(wrap("Quels sont les deux éléments qui justifient votre choix\u00A0?", 12, M6_W-4.5, ttf='ss3-600.ttf'), 'SS3-SB', 12, 13, 0.0, x16, yl)
+yl += 0.15
+yl = para(['Catégorie recherchée\u00A0:'], 'SS3', 12, 13, 0.0, x16, yl)
+yl += 0.15
+yl = para(['_'*38], 'SS3', 12, 13, TRAIT, x16, yl)
+yl += 0.15
+yl = para(['Jour de dépôt du courrier\u00A0:'], 'SS3', 12, 13, 0.0, x16, yl)
+yl += 0.15
+yl = para(['_'*38], 'SS3', 12, 13, TRAIT, x16, yl)
+yl += 4.586
+
+xr6 = x16 + M6_W + BG6
+yr = ytop
+yr = para(['À CONSERVER'], 'SS3-SB', 11, 11, 0.12, xr6, yr)
+yr += 0.15
+yr = para(wrap("Notez le numéro du compartiment et les deux critères utilisés.", 12, B6_W-3.0), 'SS3', 12, 13.5, 0.0, xr6, yr)
+yr += 0.3
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xr6*MM, Y(yr+0.125), (xr6+B6_W)*MM, Y(yr+0.125))
+yr += 0.5
+yr = para(['APRÈS VÉRIFICATION'], 'SS3-SB', 11, 11, 0.12, xr6, yr)
+yr += 0.15
+for i, t in enumerate([
+    "Vous ouvrez le compartiment retenu. Parmi les chemises, l\u2019une porte la référence du pli de la dépêche.",
+    "À l\u2019intérieur, une réponse est agrafée à sa fiche de circulation.",
+    "Vous commencez par lire la première ligne.",
+]):
+    if i:
+        yr += 0.15
+    yr = para(wrap(t, 12, B6_W-3.0), 'SS3', 12, 13.5, 0.0, xr6, yr)
+ytop = max(yl, yr)
+
+# --- contrôle logique interne (jamais affiché) ---
+CAT_16 = {'cercle': 'Bordereaux d\u2019envoi', 'triangle': 'Réponses jointes',
+          'carre': 'Reçus de remise au destinataire', 'losange': 'Copies de consultation'}
+assert all(s in CAT_16 for s, _ in FACES_16) and len(FACES_16) == 6
+_cat = [i for i, (s, j) in enumerate(FACES_16) if CAT_16[s] == 'Réponses jointes']
+_j1 = [i for i, (s, j) in enumerate(FACES_16) if j == 'J\u22121']
+assert _cat == [1, 4]                      # deux compartiments dans la catégorie recherchée (02 et 05)
+assert len(_j1) == 4                       # plusieurs compartiments portent le même jour
+assert sorted(set(_cat) & set(_j1)) == [4]  # un seul réunit les deux critères (05)
+JOUR_PLI_16 = 'J\u22121'                   # pli C-45 déposé J−1 (énigme 14, inchangé)
+assert FACES_16[4][1] == JOUR_PLI_16 and len(_j1) > 1 and len(_cat) > 1  # ni le jour ni la catégorie seuls
+
+print(f'ÉNIGME 16 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
 c.save()

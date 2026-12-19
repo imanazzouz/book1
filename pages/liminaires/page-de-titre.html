@@ -1122,6 +1122,43 @@ body {
   }
   .page-enigme15 .conservation { margin-top: 2mm; }
   .page-enigme15 .conclusion-bloc--fin { margin-top: 2mm; }
+
+  .page-enigme16 .recit { margin-bottom: 1.2mm; }
+  .page-enigme16 .doc + .doc { margin-top: 1.2mm; }
+  .page-enigme16 .sym { width: 5.2mm; height: 5.2mm; vertical-align: middle; }
+  .page-enigme16 .legende-ligne {
+    display: flex; align-items: center; gap: 3mm;
+    font-family: 'Source Sans 3 Embedded', sans-serif; font-size: 12pt;
+    line-height: 13pt; margin-bottom: 0.5mm;
+  }
+  .page-enigme16 .legende-label { font-weight: 600; letter-spacing: 0.002em; }
+  .page-enigme16 .jour-legende { font-family: 'Source Sans 3 Embedded', sans-serif; }
+  .page-enigme16 .meuble { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 3mm; padding-top: 1mm; padding-bottom: 1mm; }
+  .page-enigme16 .compartiment {
+    border: 0.25mm solid #000; height: 9mm; box-sizing: border-box;
+    display: flex; align-items: center; padding: 0 1.5mm;
+    font-family: 'Source Sans 3 Embedded', sans-serif; font-size: 12pt;
+  }
+  .page-enigme16 .comp-num { font-weight: 600; letter-spacing: 0.02em; margin-right: auto; }
+  .page-enigme16 .comp-jour { font-weight: 600; letter-spacing: 0.02em; margin-left: 1.5mm; }
+  .page-enigme16 .bande-enquete { display: flex; gap: 4mm; align-items: flex-start; margin-top: 1.2mm; }
+  .page-enigme16 .bande-enquete-mission { width: 88mm; flex: none; }
+  .page-enigme16 .bande-enquete-suite { width: 58.8mm; flex: none; }
+  .page-enigme16 .mission-instruction {
+    font-family: 'Source Sans 3 Embedded', sans-serif; font-weight: 600;
+    font-size: 12pt; line-height: 13pt; margin: 1.2mm 0;
+  }
+  .page-enigme16 .champ { display: flex; align-items: baseline; margin: 1.2mm 0; }
+  .page-enigme16 .champ-label { font-family: 'Source Sans 3 Embedded', sans-serif; font-size: 12pt; }
+  .page-enigme16 .champ-zone {
+    display: inline-block; width: 48mm; margin-left: 1.5mm;
+    border-bottom: 0.35mm solid #000;
+  }
+  .page-enigme16 .regle-seule {
+    width: 77mm; border-bottom: 0.35mm solid #000; margin: 1.5mm 0;
+  }
+  .page-enigme16 .conservation .consigne { margin-top: 1.2mm; }
+  .page-enigme16 .conclusion-bloc--fin { margin-top: 2.5mm; }
 </style>
 </head>
 <body>
@@ -2426,6 +2463,81 @@ body {
       <p class="conclusion-texte">Vous relisez les trois instructions.</p>
       <p class="conclusion-texte">Quelqu’un avait demandé de préserver les pièces, avant que l’enveloppe grise ne vous parvienne.</p>
       <p class="conclusion-texte">Au verso du feuillet, un renvoi indique : « Dépôt — casier des pièces jointes ». Les cases du petit meuble voisin portent des symboles, pas des numéros.</p>
+    </div>
+  </div>
+
+
+  <!-- ============ PAGE 21 : DOSSIER 03 - ÉNIGME 16 - LE CASIER DES SYMBOLES (recto) ============ -->
+  <div class="page page--recto page-enigme page-enigme16">
+    <div class="en-tete">
+      <div class="repere-dossier">DOSSIER 03 — LE COURRIER INTERCEPTÉ</div>
+      <div class="mention-enigme">ÉNIGME 16</div>
+      <h3 class="titre-puzzle">LE CASIER DES SYMBOLES</h3>
+      <div class="filet-page"></div>
+    </div>
+    <div class="recit">
+      <p class="para-recit">Le meuble comporte six compartiments. Sur chaque façade, un symbole accompagne un repère de jour.</p>
+      <p class="para-recit">Vous retournez le feuillet de contrôle. Sous le renvoi au dépôt, une seconde ligne précise quelle pièce chercher. Vous n’avez pas encore lu la réponse à cette dépêche. Le service, lui, semble en avoir conservé une.</p>
+    </div>
+    <div class="doc">
+      <div class="doc-titre">DOCUMENT A — RENVOI AU DÉPÔT</div>
+      <div class="doc-filet"></div>
+      <div class="contenu-doc">
+        <p class="para-doc">Pièce à consulter : réponse jointe au courrier.</p>
+        <p class="para-doc">Classement par catégorie, puis par jour de dépôt du courrier auquel la pièce est rattachée.</p>
+      </div>
+    </div>
+    <div class="doc">
+      <div class="doc-titre">DOCUMENT B — LÉGENDE DU MEUBLE</div>
+      <div class="doc-filet"></div>
+      <div class="contenu-doc">
+        <div class="legende-ligne"><svg class="sym" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="#000"/></svg><span class="legende-label">Un cercle noir plein :</span><span class="legende-valeur">Bordereaux d’envoi.</span></div>
+        <div class="legende-ligne"><svg class="sym" viewBox="0 0 12 12"><polygon points="6,1 11,11 1,11" fill="none" stroke="#000" stroke-width="0.9"/></svg><span class="legende-label">Un triangle vide :</span><span class="legende-valeur">Réponses jointes.</span></div>
+        <div class="legende-ligne"><svg class="sym" viewBox="0 0 12 12"><rect x="1.2" y="1.2" width="9.6" height="9.6" fill="#000"/></svg><span class="legende-label">Un carré noir plein :</span><span class="legende-valeur">Reçus de remise au destinataire.</span></div>
+        <div class="legende-ligne"><svg class="sym" viewBox="0 0 12 12"><polygon points="6,0.6 11.4,6 6,11.4 0.6,6" fill="none" stroke="#000" stroke-width="0.9"/></svg><span class="legende-label">Un losange vide :</span><span class="legende-valeur">Copies de consultation.</span></div>
+        <p class="para-doc">Le repère de jour concerne le dépôt du courrier initial. Il n’indique ni la date de rédaction de la pièce jointe ni sa date de réception.</p>
+        <p class="para-doc"><span class="jour-legende">J0 :</span> jour de remise de l’enveloppe grise.   <span class="jour-legende">J−1 :</span> veille de cette remise.</p>
+      </div>
+    </div>
+    <div class="doc">
+      <div class="doc-titre">DOCUMENT C — COMPARTIMENTS DU MEUBLE</div>
+      <div class="doc-filet"></div>
+      <div class="contenu-doc meuble">
+          <div class="compartiment"><span class="comp-num">Compartiment 01</span><svg class="sym" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="#000"/></svg><span class="comp-jour">J−1</span></div>
+          <div class="compartiment"><span class="comp-num">Compartiment 02</span><svg class="sym" viewBox="0 0 12 12"><polygon points="6,1 11,11 1,11" fill="none" stroke="#000" stroke-width="0.9"/></svg><span class="comp-jour">J0</span></div>
+          <div class="compartiment"><span class="comp-num">Compartiment 03</span><svg class="sym" viewBox="0 0 12 12"><rect x="1.2" y="1.2" width="9.6" height="9.6" fill="#000"/></svg><span class="comp-jour">J−1</span></div>
+          <div class="compartiment"><span class="comp-num">Compartiment 04</span><svg class="sym" viewBox="0 0 12 12"><polygon points="6,0.6 11.4,6 6,11.4 0.6,6" fill="none" stroke="#000" stroke-width="0.9"/></svg><span class="comp-jour">J−1</span></div>
+          <div class="compartiment"><span class="comp-num">Compartiment 05</span><svg class="sym" viewBox="0 0 12 12"><polygon points="6,1 11,11 1,11" fill="none" stroke="#000" stroke-width="0.9"/></svg><span class="comp-jour">J−1</span></div>
+          <div class="compartiment"><span class="comp-num">Compartiment 06</span><svg class="sym" viewBox="0 0 12 12"><rect x="1.2" y="1.2" width="9.6" height="9.6" fill="#000"/></svg><span class="comp-jour">J0</span></div>
+      </div>
+    </div>
+    <div class="bande-enquete">
+      <div class="bande-enquete-mission">
+        <div class="mission-bloc">
+          <div class="mission-label">À VOUS D’ENQUÊTER</div>
+          <p class="mission-instruction">Dans quel compartiment faut-il chercher la pièce indiquée au verso du feuillet ?</p>
+          <p class="consigne">Utilisez le jour de dépôt du pli retrouvé dans l’énigme 14.</p>
+          <div class="champ"><span class="champ-label">Compartiment :</span><span class="champ-zone"></span></div>
+          <p class="mission-instruction">Quels sont les deux éléments qui justifient votre choix ?</p>
+          <p class="consigne">Catégorie recherchée :</p>
+          <div class="regle-seule"></div>
+          <p class="consigne">Jour de dépôt du courrier :</p>
+          <div class="regle-seule"></div>
+        </div>
+      </div>
+      <div class="bande-enquete-suite">
+        <div class="conservation">
+          <div class="mission-label">À CONSERVER</div>
+          <p class="consigne">Notez le numéro du compartiment et les deux critères utilisés.</p>
+        </div>
+        <div class="conclusion-bloc conclusion-bloc--fin">
+          <hr class="conclusion-filet">
+          <div class="mission-label">APRÈS VÉRIFICATION</div>
+          <p class="conclusion-texte">Vous ouvrez le compartiment retenu. Parmi les chemises, l’une porte la référence du pli de la dépêche.</p>
+          <p class="conclusion-texte">À l’intérieur, une réponse est agrafée à sa fiche de circulation.</p>
+          <p class="conclusion-texte">Vous commencez par lire la première ligne.</p>
+        </div>
+      </div>
     </div>
   </div>
 
