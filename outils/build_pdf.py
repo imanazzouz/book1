@@ -1866,8 +1866,157 @@ assert _ret[3] in PLAN_TILLEULS and 'plan' in _excl['C']
 assert TR_ROWS[0][1] == 'R-214'
 assert any(c[2] == 'R-214' and c[1] == 'Lucie' for c in CARTES)
 
-print(f'ÉNIGME 12 : fin du contenu à {y7:.1f} mm (limite 239 mm)')
+print(f'ÉNIGME 12 : fin du contenu à {y7:.1f} mm (limite 239 mm)')
 assert y7 <= 238.5, y7
+c.showPage()
+
+# ============ PAGE 18 : DOSSIER 03 — ÉNIGME 13 — LA LETTRE DÉCALÉE (verso) ============
+xq = 12.0
+ytop = entete(xq, 'LA LETTRE DÉCALÉE', '13', mention='DOSSIER 03\u00A0—\u00A0LE COURRIER INTERCEPTÉ')
+
+# --- récit de transition (pleine largeur) ---
+ytop = para(wrap("Vous reprenez le double d\u2019expédition. Sous le nom de Lucie Morel, une référence renvoie au courrier\u00A0: C-17.", 12, 150.8), 'SS3', 12, 13.5, 0.0, xq, ytop)
+ytop += 0.25
+ytop = para(wrap("Dans la salle voisine, ce repère figure sur un tiroir. Quatre lettres y accompagnent un registre de rangement. Vous cherchez d\u2019abord si Lucie avait écrit avant de vous faire parvenir l\u2019enveloppe grise.", 12, 150.8), 'SS3', 12, 13.5, 0.0, xq, ytop)
+ytop += 0.15
+
+# --- document B : quatre extraits de lettres (quatre fiches étroites, rang de quatre) ---
+CARTES_13 = [
+    ('C-43', 'R-275', 'Lucie Morel', 'J\u22121'),
+    ('C-41', 'R-162', 'Nadia Moreau', 'J\u22122'),
+    ('C-44', 'R-241', 'Lucie Morel', 'J0'),
+    ('C-42', 'R-214', 'Lucie Morel', 'J\u22121'),
+]
+doc_top, cy = cadre(xq, 'DOCUMENT B\u00A0—\u00A0EXTRAITS DES LETTRES', ytop, pad=1.0)
+FW3, FGAP, FPAD, FLH = 34.7, 2.5, 1.0, 13.0
+cartes_lignes = []
+for ref, dos, sig, dep in CARTES_13:
+    lg = []
+    for t in [f'Référence du courrier\u00A0: {ref}', f'Dossier concerné\u00A0: {dos}',
+              f'Signataire\u00A0: {sig}', f'Dépôt\u00A0: {dep}']:
+        lg += wrap(t, 12, FW3 - 3.0)
+    cartes_lignes.append(lg)
+CH_ = FPAD + max(len(l) for l in cartes_lignes) * FLH * MMp + FPAD
+for k, lg in enumerate(cartes_lignes):
+    fx = xq + 2.25 + k * (FW3 + FGAP)
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.2*MM)
+    c.rect(fx*MM, Y(cy+CH_), FW3*MM, CH_*MM, stroke=1, fill=0)
+    ty = cy + FPAD
+    for ln in lg:
+        ty = para([ln], 'SS3', 12, FLH, 0.0, fx+1.5, ty)
+cy = cy + CH_ + 0.8
+ytop = fermer_cadre(xq, doc_top, cy, pad=1.0)
+ytop += 0.15
+
+# --- bandeau : document A (consignes) | document C (registre de rangement) ---
+DA_W, DC_W, BGAP = 88.0, 58.8, 4.0
+doc_topA, ya = cadre(xq, 'DOCUMENT A\u00A0—\u00A0CONSIGNES DU SERVICE', ytop, pad=0.8, width=DA_W)
+for i, t in enumerate([
+    "Une lettre est rangée selon le numéro du dossier concerné, et non selon le nom de la personne qui la signe.",
+    "La référence du courrier identifie la lettre\u00A0; le numéro permanent identifie le dossier.",
+    "Repères temporels utilisés dans ce relevé\u00A0:",
+]):
+    if i:
+        ya += 0.15
+    ya = para(wrap(t, 12, DA_W - 4.5), 'SS3', 12, 13.0, 0.0, xq+2.25, ya)
+ya += 0.15
+for t in ['J0\u00A0: jour de remise de l\u2019enveloppe grise.',
+          'J\u22121\u00A0: veille de cette remise.',
+          'J\u22122\u00A0: deux jours avant cette remise.']:
+    ya = para([t], 'SS3', 12, 13.0, 0.0, xq+2.25, ya)
+
+doc_topC, yc = cadre(xq + DA_W + BGAP, ['DOCUMENT C\u00A0—\u00A0REGISTRE', 'DE RANGEMENT'], ytop, pad=0.8, width=DC_W)
+RG_COLS = [18.0, 36.3]
+RG_HEAD = ['Courrier', 'Pochette utilisée']
+RG_ROWS = [('C-41', 'R-162'), ('C-42', 'R-241'), ('C-43', 'R-275'), ('C-44', 'R-241')]
+rg_x = xq + DA_W + BGAP + 2.25
+rg_top = yc
+rowh = 4.75
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+for r in range(6):
+    c.line(rg_x*MM, Y(rg_top + r*rowh + 0.075), (rg_x + 54.3)*MM, Y(rg_top + r*rowh + 0.075))
+c.line((rg_x + RG_COLS[0])*MM, Y(rg_top+0.075), (rg_x + RG_COLS[0])*MM, Y(rg_top + 5*rowh + 0.075))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(rg_x*MM, Y(rg_top + rowh + 0.125), (rg_x + 54.3)*MM, Y(rg_top + rowh + 0.125))
+xx = rg_x
+for w, h in zip(RG_COLS, RG_HEAD):
+    para([h], 'SS3-SB', 12, 13, 0.02, xx+1.2, rg_top+0.25)
+    xx += w
+for r, row in enumerate(RG_ROWS):
+    xx = rg_x
+    yy = rg_top + (r+1)*rowh + 0.25
+    for w, cell in zip(RG_COLS, row):
+        para([cell], 'SS3', 12, 13, 0.0, xx+1.2, yy)
+        xx += w
+ymax = max(ya, yc)
+ytop = fermer_cadre(xq, doc_topA, ymax, pad=0.8, width=DA_W)
+ytop = fermer_cadre(xq + DA_W + BGAP, doc_topC, ymax, pad=0.8, width=DC_W)
+ytop += 0.15
+
+# --- à vous d'enquêter : question et zones de réponse ---
+ytop = para(['À VOUS D\u2019ENQUÊTER'], 'SS3-SB', 11, 11, 0.12, xq, ytop)
+ytop += 0.15
+ytop = para(wrap("Retrouvez la lettre signée par Lucie Morel qui concerne son propre dossier.", 12, 150.8, ttf='ss3-600.ttf'), 'SS3-SB', 12, 13.0, 0.0, xq, ytop)
+ytop += 0.15
+champr([('Référence du courrier\u00A0: ', 0.0), ('_'*20, TRAIT)], ytop, xq)
+ytop += 13.0*MMp + 0.15
+for lbl in ['Pochette dans laquelle elle a été rangée\u00A0:',
+            'Pochette dans laquelle elle devrait se trouver\u00A0:']:
+    ytop = para([lbl], 'SS3', 12, 13.0, 0.0, xq, ytop)
+    ytop += 0.15
+    para(['_'*40], 'SS3', 12, 13, TRAIT, xq, ytop)
+    ytop += 4.6
+ytop = para(wrap("A-t-elle été déposée avant, le même jour ou après la remise de l\u2019enveloppe grise\u00A0?", 12, 150.8), 'SS3', 12, 13.0, 0.0, xq, ytop)
+ytop += 0.15
+para(['_'*40], 'SS3', 12, 13, TRAIT, xq, ytop)
+ytop += 4.6
+
+# --- à conserver ---
+ytop += 0.25
+ytop = para(['À CONSERVER'], 'SS3-SB', 11, 11, 0.12, xq, ytop)
+ytop += 0.15
+ytop = para(wrap("Notez la référence de cette lettre, son dossier de rattachement et son repère de dépôt.", 12, 150.8), 'SS3', 12, 13.5, 0.0, xq, ytop)
+
+# --- transition vers la chronologie des courriers ---
+ytop += 0.3
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xq*MM, Y(ytop+0.125), (xq+150.8)*MM, Y(ytop+0.125))
+ytop += 0.5
+ytop = para(['APRÈS VÉRIFICATION'], 'SS3-SB', 11, 11, 0.12, xq, ytop)
+ytop += 0.15
+for i, t in enumerate([
+    "Vous rapprochez la lettre des pièces du dossier R-214.",
+    "Avant de vous faire venir, Lucie avait donc déjà écrit.",
+    "Reste à replacer ce courrier parmi les autres.",
+]):
+    if i:
+        ytop += 0.15
+    ytop = para(wrap(t, 12, 150.8), 'SS3', 12, 13.5, 0.0, xq, ytop)
+y13 = ytop
+
+# contrôle interne (sans afficher les solutions)
+assert RG_ROWS == [('C-41', 'R-162'), ('C-42', 'R-241'), ('C-43', 'R-275'), ('C-44', 'R-241')]
+_REG_13 = dict(RG_ROWS)
+_cible_13 = [l for l in CARTES_13 if l[1] == 'R-214' and l[2] == 'Lucie Morel']
+assert len(_cible_13) == 1
+_ecarts_13 = [l[0] for l in CARTES_13 if _REG_13[l[0]] != l[1]]
+assert _ecarts_13 == [_cible_13[0][0]]
+assert _cible_13[0][3] == 'J\u22121' and _cible_13[0][3] != 'J0'
+assert _REG_13['C-41'] == 'R-162' and _REG_13['C-43'] == 'R-275' and _REG_13['C-44'] == 'R-241'
+for _t in [f'Référence du courrier\u00A0: {r}' for r, _, _, _ in CARTES_13] + \
+          [f'Dossier concerné\u00A0: {d}' for _, d, _, _ in CARTES_13] + \
+          [f'Signataire\u00A0: {s}' for _, _, s, _ in CARTES_13] + \
+          [f'Dépôt\u00A0: {p}' for _, _, _, p in CARTES_13]:
+    assert len(wrap(_t, 12, FW3 - 3.0)) <= 2, _t
+assert width_pt('Pochette utilisée', 12, 'ss3-600.ttf') + 0.02*12*16 + 1.2*MM <= RG_COLS[1]*MM
+assert width_pt('Courrier', 12, 'ss3-600.ttf') + 0.02*12*7 + 1.2*MM <= RG_COLS[0]*MM
+
+print(f'ÉNIGME 13 : fin du contenu à {y13:.1f} mm (limite 239 mm)')
+assert y13 <= 238.5, y13
 c.showPage()
 
 c.save()
