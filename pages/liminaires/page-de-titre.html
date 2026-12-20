@@ -1221,6 +1221,16 @@ body {
   .page-enigme18 .tab-rapprochement { width: 100%; border-collapse: collapse; font-family: 'Source Sans 3 Embedded', sans-serif; font-size: 11.5pt; margin: 1mm 0; }
   .page-enigme18 .tab-rapprochement th, .page-enigme18 .tab-rapprochement td { border: 0.15mm solid #666; padding: 0.5mm 1.2mm; text-align: left; }
   .page-enigme18 .tab-rapprochement th { font-weight: 600; border-bottom: 0.3mm solid #000; }
+
+/* === Énigme 19 (page 24) === */
+.page-enigme19 .duo-docs { display: flex; gap: 4mm; align-items: stretch; }
+.page-enigme19 .duo-bc { width: 83.5mm; }
+.page-enigme19 .duo-cc { width: 63.3mm; }
+.page-enigme19 .duo-fin-g { width: 78mm; }
+.page-enigme19 .duo-fin-d { width: 68.8mm; }
+.page-enigme19 .note-ligne { margin: .4mm 0; }
+.page-enigme19 .note-citation { margin: 1mm 0 1mm 3mm; }
+.page-enigme19 .legende-note { font-size: 11.5pt; margin-top: 1.2mm; }
 </style>
 </head>
 <body>
@@ -2789,5 +2799,82 @@ body {
     </div>
   </div>
 
+
+  <div class="page page--verso page-enigme page-enigme19">
+    <div class="repere-dossier">DOSSIER 03 — LE COURRIER INTERCEPTÉ</div>
+    <div class="mention-enigme">ÉNIGME 19</div>
+    <h2 class="titre-puzzle">LE RENDEZ-VOUS HORS REGISTRE</h2>
+    <div class="filet-page"></div>
+    <div class="para-recit">La note est pliée autour de la fiche de retour. Aucun nom n’y figure, mais le lieu et l’heure sont décrits avec assez de précision pour être retrouvés.</div>
+    <div class="para-recit">Vous ouvrez le registre des réunions à la journée indiquée.</div>
+
+    <div class="doc">
+      <div class="doc-titre">DOCUMENT A — NOTE JOINTE AU RETOUR</div>
+      <div class="doc-filet"></div>
+      <div class="para-doc note-ligne">J−1.</div>
+      <div class="para-doc note-ligne">La salle ne donne pas sur l’extérieur.</div>
+      <div class="para-doc note-ligne">La table y est fixée au sol.</div>
+      <div class="para-doc note-ligne">Il n’y a qu’une porte.</div>
+      <div class="para-doc note-ligne">Prévoir trente minutes entre la relève de 18 h et la ronde de 19 h.</div>
+      <div class="para-doc note-ligne">Commencer sur un quart d’heure, mais ni à l’heure pile ni à la demie. L’échange doit être terminé avant la ronde.</div>
+      <div class="para-doc note-ligne">Mention ajoutée :</div>
+      <div class="para-doc note-citation">« Échange tenu selon ces dispositions. »</div>
+      <div class="para-doc note-ligne">En bas du feuillet :</div>
+      <div class="para-doc note-citation">« Pour l’original mentionné dans la dépêche, l’emplacement de conservation figure sur la fiche de fabrication du double. »</div>
+      <div class="para-doc legende-note">Départs sur un quart d’heure : h 00, h 15, h 30 ou h 45.</div>
+    </div>
+
+    <div class="duo-docs">
+      <div class="doc duo-bc">
+        <div class="doc-titre">DOCUMENT B — DESCRIPTIF DES SALLES</div>
+        <div class="doc-filet"></div>
+        <table class="tab">
+          <tr><th>Salle</th><th>Vue sur l’extérieur</th><th>Table</th><th>Portes</th></tr>
+          <tr><td>Aulne</td><td>Oui</td><td>Fixée au sol</td><td>1</td></tr>
+          <tr><td>Orme</td><td>Non</td><td>Mobile</td><td>1</td></tr>
+          <tr><td>If</td><td>Non</td><td>Fixée au sol</td><td>1</td></tr>
+          <tr><td>Saule</td><td>Non</td><td>Fixée au sol</td><td>2</td></tr>
+        </table>
+      </div>
+      <div class="doc duo-cc">
+        <div class="doc-titre">DOCUMENT C — REGISTRE DES RÉUNIONS</div>
+        <div class="doc-filet"></div>
+        <div class="para-doc">J−1 — extrait complet de 17 h 30 à 19 h.</div>
+        <div class="para-doc">Toute réunion doit être inscrite avec sa salle et son créneau.</div>
+        <table class="tab">
+          <tr><th>Salle</th><th>Début</th><th>Fin</th></tr>
+          <tr><td>If</td><td>17 h 30</td><td>18 h 00</td></tr>
+          <tr><td>Orme</td><td>18 h 00</td><td>18 h 30</td></tr>
+          <tr><td>Aulne</td><td>18 h 15</td><td>18 h 45</td></tr>
+          <tr><td>Saule</td><td>18 h 15</td><td>18 h 45</td></tr>
+          <tr><td>If</td><td>18 h 45</td><td>19 h 00</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="duo-docs">
+      <div class="mission-bloc duo-fin-g">
+        <div class="mission-label">À VOUS D’ENQUÊTER</div>
+        <div class="consigne">Quelle salle la note décrit-elle ?</div>
+        <div class="champ"><span class="champ-label">Salle :</span><span class="champ-zone"></span></div>
+        <div class="consigne">Quel créneau respecte toutes les indications ?</div>
+        <div class="champ"><span class="champ-label">De</span><span class="champ-zone champ-zone--court"></span><span class="champ-label">à</span><span class="champ-zone champ-zone--court"></span><span class="champ-label">, le jour</span><span class="champ-zone champ-zone--court"></span><span class="champ-label">.</span></div>
+        <div class="consigne">Le rendez-vous décrit figure-t-il au registre ?</div>
+        <div class="champ"><span class="champ-zone"></span></div>
+        <div class="consigne">Justifiez en comparant la salle et le créneau, et non l’un des deux seulement.</div>
+        <div class="champ"><span class="champ-zone"></span></div>
+        <div class="champ"><span class="champ-zone"></span></div>
+      </div>
+      <div class="duo-fin-d">
+        <div class="mission-label">À CONSERVER</div>
+        <div class="para-recit">Notez la salle, le créneau et le document à rechercher pour poursuivre la piste de l’original.</div>
+        <div class="conclusion-bloc conclusion-bloc--fin">
+          <div class="para-recit">La note affirme qu’un échange a eu lieu. Le registre n’en porte pas l’inscription correspondante.</div>
+          <div class="para-recit">Vous ignorez encore qui était présent. Mais la dernière ligne vous donne une piste différente : pour retrouver l’original, il faudra examiner la fabrication de son double.</div>
+          <div class="para-recit">Votre prochaine étape sera l’atelier.</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

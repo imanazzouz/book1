@@ -2758,4 +2758,171 @@ print(f'ÉNIGME 18 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
+# ============ PAGE 24 : DOSSIER 03 — ÉNIGME 19 — LE RENDEZ-VOUS HORS REGISTRE (verso) ============
+x19 = 12.0
+BG9 = 4.0
+
+ytop = entete(x19, 'LE RENDEZ-VOUS HORS REGISTRE', '19', mention='DOSSIER 03\u00A0—\u00A0LE COURRIER INTERCEPTÉ')
+
+# --- récit ---
+for i, t in enumerate([
+    "La note est pliée autour de la fiche de retour. Aucun nom n\u2019y figure, mais le lieu et l\u2019heure sont décrits avec assez de précision pour être retrouvés.",
+    "Vous ouvrez le registre des réunions à la journée indiquée.",
+]):
+    if i:
+        ytop += 0.1
+    ytop = para(wrap2(t, 12, 150.8), 'SS3', 12, 12.5, 0.0, x19, ytop)
+ytop += 0.12
+
+# --- document A : note jointe au retour (pleine largeur) ---
+doc_top, cy = cadre(x19, 'DOCUMENT A\u00A0—\u00A0NOTE JOINTE AU RETOUR', ytop, pad=0.85)
+blocs_note = [
+    ["J\u22121.",
+     "La salle ne donne pas sur l\u2019extérieur.",
+     "La table y est fixée au sol.",
+     "Il n\u2019y a qu\u2019une porte.",
+     "Prévoir trente minutes entre la relève de 18\u00A0h et la ronde de 19\u00A0h.",
+     "Commencer sur un quart d\u2019heure, mais ni à l\u2019heure pile ni à la demie. L\u2019échange doit être terminé avant la ronde."],
+    ["Mention ajoutée\u00A0:",
+     "\u00AB\u00A0Échange tenu selon ces dispositions.\u00A0\u00BB"],
+    ["En bas du feuillet\u00A0:",
+     "\u00AB\u00A0Pour l\u2019original mentionné dans la dépêche, l\u2019emplacement de conservation figure sur la fiche de fabrication du double.\u00A0\u00BB"],
+]
+for bi, bloc in enumerate(blocs_note):
+    if bi:
+        cy += 0.35
+    for t in bloc:
+        cy = para(wrap2(t, 12, 146.3), 'SS3', 12, 12.5, 0.0, x19+2.25, cy)
+cy += 0.35
+cy = para(wrap2("Départs sur un quart d\u2019heure\u00A0: h\u00A000, h\u00A015, h\u00A030 ou h\u00A045.", 11.5, 146.3), 'SS3', 11.5, 12, 0.0, x19+2.25, cy)
+ytop = fermer_cadre(x19, doc_top, cy, pad=0.85) + 0.12
+
+# --- bandeau 1 : document B (descriptif des salles) | document C (registre) ---
+M8_W, B8_W = 83.5, 63.3
+doc_top, cy = cadre(x19, 'DOCUMENT B\u00A0—\u00A0DESCRIPTIF DES SALLES', ytop, pad=0.85, width=M8_W)
+tb8 = [11.0, 33.0, 22.0, 13.0]
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+for r in range(6):
+    c.line(x19*MM, Y(cy + r*4.05 + 0.075), (x19+79.0)*MM, Y(cy + r*4.05 + 0.075))
+_cx = 0.0
+for w8 in tb8[:-1]:
+    _cx += w8
+    c.line((x19+_cx)*MM, Y(cy+0.075), (x19+_cx)*MM, Y(cy + 5*4.05 + 0.075))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x19*MM, Y(cy + 4.05 + 0.125), (x19+79.0)*MM, Y(cy + 4.05 + 0.125))
+_cx = 0.0
+for h8, w8 in zip(['Salle', 'Vue sur l\u2019extérieur', 'Table', 'Portes'], tb8):
+    stext(h8, 'SS3-SB', 11.5, 0.0, x19+_cx+1.2, cy + 0.2 + (11.5*ASC + (12 - 11.5*CONTENT)/2) * MMp)
+    _cx += w8
+for r, row in enumerate([('Aulne', 'Oui', 'Fixée au sol', '1'), ('Orme', 'Non', 'Mobile', '1'),
+                         ('If', 'Non', 'Fixée au sol', '1'), ('Saule', 'Non', 'Fixée au sol', '2')]):
+    yy = cy + (r+1)*4.05 + 0.2
+    _cx = 0.0
+    for cell, w8 in zip(row, tb8):
+        para([cell], 'SS3', 11.5, 12, 0.0, x19+_cx+1.2, yy)
+        _cx += w8
+cy = cy + 5*4.05 + 0.25
+yB1 = fermer_cadre(x19, doc_top, cy, pad=0.85, width=M8_W)
+
+xr9 = x19 + M8_W + BG9
+doc_top, cy = cadre(xr9, 'DOCUMENT C\u00A0—\u00A0REGISTRE DES RÉUNIONS', ytop, pad=0.85, width=B8_W)
+for t in ["J\u22121\u00A0—\u00A0extrait complet de 17\u00A0h\u00A030 à 19\u00A0h.",
+          "Toute réunion doit être inscrite avec sa salle et son créneau."]:
+    cy = para(wrap2(t, 12, B8_W-4.5), 'SS3', 12, 12.5, 0.0, xr9+2.25, cy)
+cy += 0.15
+tbc = [12.0, 15.0, 15.0]
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15*MM)
+for r in range(7):
+    c.line(xr9*MM, Y(cy + r*4.05 + 0.075), (xr9+42.0)*MM, Y(cy + r*4.05 + 0.075))
+for _cx in (12.0, 27.0):
+    c.line((xr9+_cx)*MM, Y(cy+0.075), (xr9+_cx)*MM, Y(cy + 6*4.05 + 0.075))
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xr9*MM, Y(cy + 4.05 + 0.125), (xr9+42.0)*MM, Y(cy + 4.05 + 0.125))
+_cx = 0.0
+for h8, w8 in zip(['Salle', 'Début', 'Fin'], tbc):
+    stext(h8, 'SS3-SB', 11.5, 0.0, xr9+_cx+1.2, cy + 0.2 + (11.5*ASC + (12 - 11.5*CONTENT)/2) * MMp)
+    _cx += w8
+REG19 = [('If', '17\u00A0h\u00A030', '18\u00A0h\u00A000'), ('Orme', '18\u00A0h\u00A000', '18\u00A0h\u00A030'),
+         ('Aulne', '18\u00A0h\u00A015', '18\u00A0h\u00A045'), ('Saule', '18\u00A0h\u00A015', '18\u00A0h\u00A045'),
+         ('If', '18\u00A0h\u00A045', '19\u00A0h\u00A000')]
+for r, row in enumerate(REG19):
+    yy = cy + (r+1)*4.05 + 0.2
+    _cx = 0.0
+    for cell, w8 in zip(row, tbc):
+        para([cell], 'SS3', 11.5, 12, 0.0, xr9+_cx+1.2, yy)
+        _cx += w8
+cy = cy + 6*4.05 + 0.25
+yB2 = fermer_cadre(xr9, doc_top, cy, pad=0.85, width=B8_W)
+ytop = max(yB1, yB2) + 0.12
+
+# --- bandeau 2 : à vous d'enquêter | (à conserver + transition de fin de dossier) ---
+M9_W, B9_W = 78.0, 68.8
+yl = ytop
+yl = para(['À VOUS D\u2019ENQUÊTER'], 'SS3-SB', 11, 11, 0.12, x19, yl)
+yl += 0.1
+yl = para(wrap2("Quelle salle la note décrit-elle\u00A0?", 12, M9_W-4.5, 'SS3-SB'), 'SS3-SB', 12, 12.5, 0.0, x19, yl)
+yl += 0.1
+champr([('Salle\u00A0: ', 0.0), ('_'*24, TRAIT)], yl, x19)
+yl += 4.235 + 0.1
+yl = para(wrap2("Quel créneau respecte toutes les indications\u00A0?", 12, M9_W-4.5, 'SS3-SB'), 'SS3-SB', 12, 12.5, 0.0, x19, yl)
+yl += 0.1
+champr([('De ', 0.0), ('_'*7, TRAIT), (' à ', 0.0), ('_'*7, TRAIT), (', le jour ', 0.0), ('_'*7, TRAIT), ('.', 0.0)], yl, x19)
+yl += 4.235
+yl += 0.1
+yl = para(wrap2("Le rendez-vous décrit figure-t-il au registre\u00A0?", 12, M9_W-4.5, 'SS3-SB'), 'SS3-SB', 12, 12.5, 0.0, x19, yl)
+yl += 0.1
+yl = para(['_'*35], 'SS3', 12, 12, TRAIT, x19, yl)
+yl += 0.1
+yl = para(wrap2("Justifiez en comparant la salle et le créneau, et non l\u2019un des deux seulement.", 12, M9_W-4.5, 'SS3-SB'), 'SS3-SB', 12, 12.5, 0.0, x19, yl)
+yl += 0.1
+yl = para(['_'*35], 'SS3', 12, 12, TRAIT, x19, yl)
+yl += 0.1
+yl = para(['_'*35], 'SS3', 12, 12, TRAIT, x19, yl)
+yl += 4.235
+
+xr9b = x19 + M9_W + BG9
+yr = ytop
+yr = para(['À CONSERVER'], 'SS3-SB', 11, 11, 0.12, xr9b, yr)
+yr += 0.1
+yr = para(wrap2("Notez la salle, le créneau et le document à rechercher pour poursuivre la piste de l\u2019original.", 12, B9_W-4.5), 'SS3', 12, 12.5, 0.0, xr9b, yr)
+yr += 0.2
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(xr9b*MM, Y(yr+0.125), (xr9b+B9_W)*MM, Y(yr+0.125))
+yr += 0.45
+for i, t in enumerate([
+    "La note affirme qu\u2019un échange a eu lieu. Le registre n\u2019en porte pas l\u2019inscription correspondante.",
+    "Vous ignorez encore qui était présent. Mais la dernière ligne vous donne une piste différente\u00A0: pour retrouver l\u2019original, il faudra examiner la fabrication de son double.",
+    "Votre prochaine étape sera l\u2019atelier.",
+]):
+    if i:
+        yr += 0.1
+    yr = para(wrap2(t, 12, B9_W-4.5), 'SS3', 12, 12.5, 0.0, xr9b, yr)
+ytop = max(yl, yr)
+
+# --- contrôle logique interne (jamais affiché) ---
+SAL19 = {'Aulne': ('Oui', 'Fixée au sol', 1), 'Orme': ('Non', 'Mobile', 1),
+         'If': ('Non', 'Fixée au sol', 1), 'Saule': ('Non', 'Fixée au sol', 2)}
+_ok19 = [s19 for s19 in SAL19 if SAL19[s19] == ('Non', 'Fixée au sol', 1)]
+assert _ok19 == ['If']                                          # une seule salle aux trois caractéristiques
+assert any(v19[0] != 'Non' for v19 in SAL19.values())           # la vue élimine Aulne
+assert any(v19[1] != 'Fixée au sol' for v19 in SAL19.values())  # la table élimine Orme
+assert any(v19[2] != 1 for v19 in SAL19.values())               # le nombre de portes élimine Saule
+_dep19 = [18*60, 18*60+15, 18*60+30, 18*60+45]                  # départs sur un quart d'heure
+_ok29 = [d19 for d19 in _dep19 if d19 % 60 != 0 and d19 % 30 != 0 and d19 >= 18*60 and d19 + 30 <= 19*60]
+assert _ok29 == [18*60+15]                                      # unique : 18 h 15 → 18 h 45, J−1
+assert ('If', '18\u00A0h\u00A015', '18\u00A0h\u00A045') not in REG19            # aucune ligne ne réunit salle et créneau
+assert [r19 for r19 in REG19 if r19[0] == 'If'] == [('If', '17\u00A0h\u00A030', '18\u00A0h\u00A000'),
+                                                    ('If', '18\u00A0h\u00A045', '19\u00A0h\u00A000')]   # If à d'autres heures
+assert [r19 for r19 in REG19 if r19[1] == '18\u00A0h\u00A015'] == [('Aulne', '18\u00A0h\u00A015', '18\u00A0h\u00A045'),
+                                                                  ('Saule', '18\u00A0h\u00A015', '18\u00A0h\u00A045')]  # le créneau dans d'autres salles
+
+print(f'ÉNIGME 19 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
 c.save()
