@@ -904,18 +904,12 @@ y += 0.5
 y = prose('C-45 précède donc directement C-42 dans l’ordre des dépôts.', xv, y)
 y += 1.4
 
-y = rubrique('POURQUOI LE TRI NE CONVIENT PAS', y, xv)
-y = prose('Le classement par passage au tri serait :', xv, y)
+y = rubrique('DÉPÔT ET TRI\u00A0: DEUX ÉTAPES DISTINCTES', y, xv)
+y = prose('La question porte sur la prise en charge initiale des courriers\u00A0: il faut donc comparer les cachets de dépôt.', xv, y)
 y += 0.5
-y = para(['C-41 → C-43 → C-45 → C-42 → C-44.'], 'SS3-SB', 12, LH_PROSE, 0.0, xv, y)
+y = prose('Dans ce lot, les cachets de tri conduisent au même ordre relatif.', xv, y)
 y += 0.5
-y = prose('Attention : avec les données actuelles, cet ordre est identique à celui des dépôts.', xv, y)
-y += 0.5
-y = prose('Les heures et certains jours diffèrent, mais pas l’ordre relatif des cinq courriers.', xv, y)
-y += 0.5
-y = prose('Il ne faut donc pas écrire que les deux classements sont différents.', xv, y)
-y += 0.5
-y = prose('La consigne demande néanmoins de raisonner sur les dépôts : le tri correspond à une autre étape du parcours postal.', xv, y)
+y = prose('Cela ne change pas la réponse, mais ces cachets renseignent une autre étape du parcours et ne prouvent pas la remise au destinataire.', xv, y)
 y += 1.4
 
 y = rubrique('À CONSERVER', y, xv)
