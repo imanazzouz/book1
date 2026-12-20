@@ -3312,4 +3312,152 @@ print(f'ÉNIGME 21 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
+# ============ PAGE 27 : DOSSIER 04 — ÉNIGME 22 — LES COMMANDES CLASSÉES (recto) ============
+from itertools import permutations as _perm22
+
+# --- logique cachée : vérification exhaustive avant composition (jamais affichée) ---
+N22 = ['encre', 'kit', 'matrice', 'papier', 'controle', 'visserie', 'plaque', 'rubans']
+_s22 = []
+for _p22 in _perm22(range(8)):
+    _r22 = {n: _p22[i] + 1 for i, n in enumerate(N22)}
+    if (_r22['encre'] == _r22['kit'] - 1 and _r22['matrice'] == _r22['kit'] + 3
+            and _r22['papier'] < _r22['encre'] and _r22['controle'] > _r22['matrice']
+            and _r22['visserie'] < _r22['papier'] and _r22['plaque'] < _r22['rubans']):
+        _s22.append(_r22)
+assert len(_s22) == 1, 'le classement complet doit être unique'
+_r22 = _s22[0]
+assert _r22['kit'] == 4                                   # les 8 positions bornent le rang du kit à 4
+assert sorted(N22, key=lambda n: _r22[n])[3] == 'kit'     # le 4e rang désigne la facture de remise en état
+assert _r22['encre'] == _r22['kit'] - 1                   # relation d'adjacence respectée
+assert _r22['matrice'] == _r22['kit'] + 3                 # deux factures intermédiaires (écart de 3 rangs)
+assert _r22['visserie'] < _r22['papier'] < _r22['encre'] # antériorités chaînées
+assert _r22['controle'] > _r22['matrice'] and _r22['plaque'] < _r22['rubans']
+FACT22 = [
+    ('F-486', 'Matrice de contrôle', 'Q-35'),
+    ('F-318', 'Papier grand format', 'Q-12'),
+    ('F-842', 'Plaque de protection', 'Q-28'),
+    ('F-604', 'Encre K-8', 'Q-63'),
+    ('F-175', 'Visserie de fixation', 'Q-54'),
+    ('F-752', 'Contrôle d\u2019atelier', 'Q-19'),
+    ('F-257', 'Kit de remise en état P-3', 'Q-47'),
+    ('F-931', 'Rubans d\u2019entraînement', 'Q-86'),
+]
+assert len(FACT22) == 8 and len({f[0] for f in FACT22}) == 8 and len({f[1] for f in FACT22}) == 8 and len({f[2] for f in FACT22}) == 8
+_l22 = [f for f in FACT22 if 'remise en état' in f[1]]
+assert len(_l22) == 1 and _l22[0][2] == 'Q-47'            # le numéro demandé figure sans ambiguïté dans cette ligne
+assert sum(1 for f in FACT22 if f[2] == 'Q-47') == 1
+
+x22 = 15.0
+IW22 = 150.8
+IX22 = x22 + 2.0          # marge interne des tableaux
+IN22 = 146.8              # largeur utile interne (17 → 163,8)
+LWA, GUT, LWB = 70.0, 4.0, 72.8
+RGA = IX22 + LWA + GUT    # 91.0
+
+# --- en-tête : repère, énigme, titre ---
+ytop = 12.0
+ytop = para(['DOSSIER 04\u00A0—\u00A0L\u2019ATELIER DES FAUX'], 'SS3-SB', 11, 12, 0.12, x22, ytop)
+ytop += 0.22
+ytop = para(['ÉNIGME 22'], 'SS3-SB', 11, 12, 0.14, x22, ytop)
+ytop += 0.12
+ytop = para(['LES COMMANDES CLASSÉES'], 'SS3-B', 20, 22, 0.015, x22, ytop)
+ytop += 0.18
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x22*MM, Y(ytop+0.125), (x22+IW22)*MM, Y(ytop+0.125))
+ytop += 0.25 + 0.22
+
+# --- court récit ---
+for i, t in enumerate([
+    "Le tiroir des commandes résiste, puis cède brusquement. Huit factures reposent sous une réglette de classement vide.",
+    "Leurs références ne suivent aucun ordre apparent. Une fiche de pointage, restée au fond, conserve plusieurs indications sur leur rangement. Le renvoi du registre technique désigne une position précise.",
+]):
+    if i:
+        ytop += 0.03
+    ytop = para(wrap2(t, 12, IW22), 'SS3', 12, 12, 0.0, x22, ytop)
+ytop += 0.02
+
+def bloc22(titre, ytop0):
+    """Titre de bloc + filet (blocs successifs pleine largeur)."""
+    y = para([titre], 'SS3-SB', 11, 11, 0.12, x22, ytop0)
+    y += 0.25
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.2*MM)
+    c.line(x22*MM, Y(y+0.1), (x22+IW22)*MM, Y(y+0.1))
+    return y + 0.2 + 0.22
+
+# --- DOCUMENT A — RENVOI DU REGISTRE ---
+ytop = bloc22('DOCUMENT A\u00A0—\u00A0RENVOI DU REGISTRE', ytop)
+QA22 = "Pour retrouver la commande du matériel de remise en état, consulter la facture classée au quatrième rang du lot."
+ytop = para(wrap2(QA22, 12, IW22 - 3), 'SS3', 12, 12, 0.0, x22 + 3, ytop)
+ytop += 0.1
+
+# --- DOCUMENT B — FACTURES DU LOT (ordre du lot volontairement inchangé) ---
+ytop = bloc22('DOCUMENT B\u00A0—\u00A0FACTURES DU LOT', ytop)
+ytop = table21(IX22, ytop, [26.0, 84.0, 36.0], ['Facture', 'Objet', 'Commande'], FACT22) + 0.05
+
+# --- DOCUMENT C — FICHE DE POINTAGE ---
+ytop = bloc22('DOCUMENT C\u00A0—\u00A0FICHE DE POINTAGE', ytop)
+CS22 = [
+    "La facture d\u2019encre K-8 précède immédiatement celle du kit de remise en état.",
+    "La facture de la matrice vient après celle du kit. Exactement deux factures les séparent.",
+    "La facture de papier est classée avant celle de l\u2019encre.",
+    "La facture du contrôle d\u2019atelier est classée après celle de la matrice.",
+    "La facture de visserie est classée avant celle du papier.",
+    "La facture de la plaque de protection est classée avant celle des rubans.",
+]
+assert len(CS22) == 6
+for i, t in enumerate(CS22):
+    if i:
+        ytop += 0.3
+    assert len(wrap2(t, 12, IW22 - 5)) <= 2, t            # contraintes sur une ou deux lignes
+    para(['\u2022'], 'SS3', 12, 12, 0.0, x22, ytop)
+    ytop = para(wrap2(t, 12, IW22 - 5), 'SS3', 12, 12, 0.0, x22 + 5, ytop)
+ytop += 0.1
+
+# --- bandeau bas en deux colonnes : règle + grille | questions + transition ---
+yband = ytop + 0.15
+y2 = para(['RÈGLE DE CLASSEMENT'], 'SS3-SB', 11, 11, 0.12, IX22, yband) + 0.25
+for i, t in enumerate([
+    "Le lot occupe huit rangs consécutifs, de 1 à 8.",
+    "Chaque facture doit être utilisée une seule fois.",
+    "\u00AB Avant \u00BB ne signifie pas nécessairement \u00AB immédiatement avant \u00BB.",
+    "Les références des factures et des commandes ne donnent pas leur ordre.",
+]):
+    if i:
+        y2 += 0.3
+    y2 = para(wrap2(t, 12, LWA), 'SS3', 12, 12, 0.0, IX22, y2)
+y2 += 0.5
+y2 = para(['À VOUS D\u2019ENQUÊTER'], 'SS3-SB', 11, 11, 0.12, IX22, y2) + 0.25
+y2 = para(wrap2("Reconstituez le classement d\u2019origine.", 12, LWA), 'SS3', 12, 12, 0.0, IX22, y2) + 0.3
+assert width_pt('_'*18, 11.5) + TRAIT*11.5*17 <= 44*MM + 0.5          # filet de réponse dans sa colonne
+y2 = table21(IX22, y2, [12.0, 44.0], ['Rang', 'Référence de la facture'],
+             [(str(k), '_'*18) for k in range(1, 9)]) + 0.05
+
+y3 = yband
+y3 = para(wrap2("Quelle facture le renvoi du registre vous demande-t-il de consulter ?", 12, LWB, 'SS3-SB'),
+          'SS3-SB', 12, 12, 0.0, RGA, y3) + 0.3
+assert width_pt('Facture\u00A0: ' + '_'*18, 12) + TRAIT*12*27 <= LWB*MM + 0.5
+y3 = para(['Facture\u00A0: ' + '_'*18], 'SS3', 12, 12, 0.0, RGA, y3) + 0.3
+y3 = para(wrap2("Quelle commande lui correspond ?", 12, LWB, 'SS3-SB'),
+          'SS3-SB', 12, 12, 0.0, RGA, y3) + 0.3
+assert width_pt('Commande\u00A0: ' + '_'*18, 12) + TRAIT*12*28 <= LWB*MM + 0.5
+y3 = para(['Commande\u00A0: ' + '_'*18], 'SS3', 12, 12, 0.0, RGA, y3) + 0.5
+y3 = para(['À CONSERVER'], 'SS3-SB', 11, 11, 0.12, RGA, y3) + 0.25
+y3 = para(wrap2("Notez l\u2019ordre des huit factures, puis la référence de la facture retenue et son numéro de commande.", 12, LWB),
+          'SS3', 12, 12, 0.0, RGA, y3) + 0.5
+y3 = para(['POUR SUIVRE LA PISTE'], 'SS3-SB', 11, 11, 0.12, RGA, y3) + 0.25
+for i, t in enumerate([
+    "Vous reportez le numéro de commande sur une feuille de recherche. Le registre technique ne renvoie pas à un opérateur, mais à un ensemble de pièces administratives.",
+    "Dans le meuble voisin, les chemises sont classées par numéro de commande. Vous cherchez celle qui correspond à votre relevé.",
+]):
+    if i:
+        y3 += 0.03
+    y3 = para(wrap2(t, 12, LWB), 'SS3', 12, 12, 0.0, RGA, y3)
+
+ytop = max(y2, y3) + 0.2
+print(f'ÉNIGME 22 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
 c.save()
