@@ -3100,4 +3100,216 @@ print(f'ÉNIGME 20 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
+# ============ PAGE 26 : DOSSIER 04 — ÉNIGME 21 — L'ENCRE ET LA DATE (verso) ============
+x21 = 12.0
+IW21 = 150.8
+IX21 = x21 + 2.0          # marge interne des tableaux
+IN21 = 146.8              # largeur utile interne (14 → 160,8)
+
+# --- en-tête : repère, énigme, titre ---
+ytop = 12.0
+ytop = para(['DOSSIER 04\u00A0—\u00A0L\u2019ATELIER DES FAUX'], 'SS3-SB', 11, 12, 0.12, x21, ytop)
+ytop += 0.22
+ytop = para(['ÉNIGME 21'], 'SS3-SB', 11, 12, 0.14, x21, ytop)
+ytop += 0.12
+ytop = para(['L\u2019ENCRE ET LA DATE'], 'SS3-B', 20, 22, 0.015, x21, ytop)
+ytop += 0.18
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x21*MM, Y(ytop+0.125), (x21+IW21)*MM, Y(ytop+0.125))
+ytop += 0.25 + 0.22
+
+# --- court récit ---
+for i, t in enumerate([
+    "Le registre s\u2019ouvre sur une épreuve glissée dans une pochette transparente. Sa fiche porte une date de production et deux résultats de contrôle.",
+    "Plus loin, les mêmes repères apparaissent dans les tableaux de l\u2019atelier. Vous retenez la page sous votre main et commencez à les comparer.",
+]):
+    if i:
+        ytop += 0.03
+    ytop = para(wrap2(t, 12, IW21), 'SS3', 12, 12, 0.0, x21, ytop)
+ytop += 0.02
+
+def bloc21(titre, ytop0):
+    """Titre de bloc + filet (blocs successifs pleine largeur)."""
+    y = para([titre], 'SS3-SB', 11, 11, 0.12, x21, ytop0)
+    y += 0.25
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.2*MM)
+    c.line(x21*MM, Y(y+0.1), (x21+IW21)*MM, Y(y+0.1))
+    return y + 0.2 + 0.22
+
+def table21(x0, ytop0, cols, headers, rows):
+    """Tableau à lignes de hauteur variable (retours à la ligne dans les cellules)."""
+    tw = sum(cols)
+    def nlines(cells):
+        n = 1
+        for cell, wc in zip(cells, cols):
+            n = max(n, len(wrap2(cell, 11.5, wc - 2.4)))
+        return n
+    heights = [max(4.0, nlines(r) * 4.05) for r in rows]
+    hh = 4.0
+    for t, wc in zip(headers, cols):
+        hh = max(hh, len(wrap2(t, 11.5, wc - 2.4)) * 4.05)
+    H = hh + sum(heights)
+    c.setStrokeGray(0.6)
+    c.setLineWidth(0.15*MM)
+    yy = ytop0
+    c.line(x0*MM, Y(yy+0.075), (x0+tw)*MM, Y(yy+0.075))
+    for h in [hh] + heights:
+        yy += h
+        c.line(x0*MM, Y(yy+0.075), (x0+tw)*MM, Y(yy+0.075))
+    _cx = 0.0
+    for wc in cols[:-1]:
+        _cx += wc
+        c.line((x0+_cx)*MM, Y(ytop0+0.075), (x0+_cx)*MM, Y(ytop0+H+0.075))
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.25*MM)
+    c.line(x0*MM, Y(ytop0+hh+0.125), (x0+tw)*MM, Y(ytop0+hh+0.125))
+    _cx = 0.0
+    for t, wc in zip(headers, cols):
+        for i, ln in enumerate(wrap2(t, 11.5, wc - 2.4)):
+            para([ln], 'SS3-SB', 11.5, 11.5, 0.0, x0+_cx+1.2, ytop0 - 0.025 + i*4.05)
+        _cx += wc
+    yy = ytop0 + hh
+    for r, h in zip(rows, heights):
+        _cx = 0.0
+        for cell, wc in zip(r, cols):
+            for i, ln in enumerate(wrap2(cell, 11.5, wc - 2.4)):
+                para([ln], 'SS3', 11.5, 11.5, 0.0, x0+_cx+1.2, yy - 0.025 + i*4.05)
+            _cx += wc
+        yy += h
+    return ytop0 + H
+
+# --- cadre de lecture ---
+ytop = bloc21('CADRE DE LECTURE', ytop)
+for i, t in enumerate([
+    "Les relevés ci-dessous décrivent tous les lots et équipements utilisés dans ce circuit de fabrication. Aucun autre équipement ni procédé n\u2019y intervient.",
+    "Les résultats de contrôle et les relevés techniques sont les références fiables de cette comparaison. La date de production déclarée sur l\u2019épreuve reste à vérifier.",
+]):
+    if i:
+        ytop += 0.05
+    ytop = para(wrap2(t, 12, IW21), 'SS3', 12, 12, 0.0, x21, ytop)
+ytop += 0.05
+ytop = para(["J0\u00A0: jour de remise de l\u2019enveloppe grise.\u00A0\u00A0J\u22121\u00A0: veille de cette remise.",
+             "J\u22122\u00A0: avant-veille.\u00A0\u00A0J\u22123\u00A0: trois jours avant cette remise."],
+            'SS3', 11.5, 11.5, 0.0, x21, ytop)
+ytop += 0.1
+
+# --- document A : fiche de contrôle de l'épreuve ---
+ytop = bloc21('DOCUMENT A\u00A0—\u00A0FICHE DE CONTRÔLE', ytop)
+stext('Épreuve\u00A0: E-17', 'SS3', 11.5, 0.0, IX21, ytop + 3.27)
+stext('Format\u00A0: grand', 'SS3', 11.5, 0.0, IX21+68.0, ytop + 3.27)
+ytop += 4.0
+stext('Date de production déclarée\u00A0: J\u22122\u00A0—\u00A017\u00A0h\u00A020', 'SS3', 11.5, 0.0, IX21, ytop + 3.27)
+ytop += 4.0
+stext('Résultat du contrôle A\u00A0: stable', 'SS3', 11.5, 0.0, IX21, ytop + 3.27)
+stext('Résultat du contrôle B\u00A0: double liseré', 'SS3', 11.5, 0.0, IX21+68.0, ytop + 3.27)
+ytop += 4.0 + 0.05
+
+# --- document B : lots d'encre (tableau + note) ---
+ytop = bloc21('DOCUMENT B\u00A0—\u00A0LOTS D\u2019ENCRE', ytop)
+TB21 = 84.0
+ybt = table21(IX21, ytop, [21.0, 28.0, 35.0], ['Lot', 'Contrôle A', 'Contrôle B'],
+              [('K-6', 'Stable', 'Liseré simple'), ('K-7', 'Altéré', 'Double liseré'),
+               ('K-8', 'Stable', 'Double liseré'), ('K-9', 'Altéré', 'Liseré simple')])
+yn = para(wrap2("Pour ce lot de documents, ces deux contrôles identifient l\u2019encre employée. Leurs résultats sont déjà relevés\u00A0: aucune manipulation n\u2019est nécessaire.", 11.5, 60.3), 'SS3', 11.5, 11.5, 0.0, IX21+TB21+2.5, ytop - 0.025)
+ytop = max(ybt, yn) + 0.05
+
+# --- document C : équipements du circuit (tableau + note) ---
+ytop = bloc21('DOCUMENT C\u00A0—\u00A0ÉQUIPEMENTS DU CIRCUIT', ytop)
+yct = table21(IX21, ytop, [24.0, 27.5, 32.5], ['Équipement', 'Lots compatibles', 'Formats acceptés'],
+              [('P-1', 'K-6, K-9', 'Petit et grand'), ('P-2', 'K-7, K-8', 'Petit uniquement'),
+               ('P-3', 'K-6, K-7, K-8', 'Petit et grand')])
+yn = para(wrap2("Le format indiqué est celui du support lors de la production. Aucune découpe ni aucun assemblage ultérieur n\u2019intervient dans ce circuit.", 11.5, 60.3), 'SS3', 11.5, 11.5, 0.0, IX21+TB21+2.5, ytop - 0.025)
+ytop = max(yct, yn) + 0.05
+
+# --- document D : registre technique (tableau pleine largeur + notes) ---
+ytop = bloc21('DOCUMENT D\u00A0—\u00A0REGISTRE TECHNIQUE', ytop)
+ytop = table21(IX21, ytop, [62.0, 84.8], ['Repère', 'Événement'],
+               [('J\u22123\u00A0—\u00A015\u00A0h\u00A000', 'Livraison du lot K-8.'),
+                ('J\u22122\u00A0—\u00A009\u00A0h\u00A000', 'Lot K-8 admis en production après contrôle.'),
+                ('J\u22122\u00A0—\u00A008\u00A0h\u00A000 à J\u22121\u00A0—\u00A010\u00A0h\u00A030', 'P-3 démonté et indisponible.'),
+                ('J\u22121\u00A0—\u00A010\u00A0h\u00A030', 'P-3 remonté, essais terminés, reprise de production autorisée.')])
+ytop += 0.1
+ytop = para(['La livraison seule n\u2019autorise pas l\u2019emploi d\u2019une encre.'], 'SS3', 11.5, 11.5, 0.0, x21, ytop)
+ytop += 0.05
+ytop = para(wrap2("Aucune production n\u2019est possible sur un équipement démonté. Les autres équipements restent disponibles pendant la période considérée.", 11.5, IW21), 'SS3', 11.5, 11.5, 0.0, x21, ytop)
+ytop += 0.03
+
+# --- bandeau 2 colonnes : à vous d'enquêter | (à conserver + pour suivre la piste) ---
+CWA, CWB = 77.0, 71.8
+c1x, c2x = x21, x21 + 79.0
+SBW = 37.5
+
+yl = ytop
+yl = para(['À VOUS D\u2019ENQUÊTER'], 'SS3-SB', 11, 11, 0.12, c1x, yl)
+yl += 0.02
+yl = para(wrap2("Quel lot et quel équipement correspondent aux caractéristiques de l\u2019épreuve\u00A0?", 12, CWA, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, c1x, yl)
+yl += 0.02
+champr([('Lot\u00A0: ', 0.0), ('_'*10, TRAIT), ('   ', 0.0), ('Équipement\u00A0: ', 0.0), ('_'*10, TRAIT)], yl, c1x)
+yl += 3.97
+yl = para(wrap2("À partir de quel jour et de quelle heure sa production devient-elle possible\u00A0?", 12, CWA, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, c1x, yl)
+yl += 0.02
+champr([('Jour\u00A0: ', 0.0), ('_'*10, TRAIT), ('   ', 0.0), ('Heure\u00A0: ', 0.0), ('_'*10, TRAIT)], yl, c1x)
+yl += 3.97
+yq = yl
+y3 = para(wrap2("La date déclarée est-elle compatible avec ces relevés\u00A0?", 12, SBW, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, c1x, yq)
+y3 += 0.02
+y3 = para(['_'*18], 'SS3', 12, 12, TRAIT, c1x, y3)
+y4 = para(wrap2("Justifiez en excluant les deux autres équipements.", 12, SBW, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, c1x+SBW+2.0, yq)
+y4 += 0.02
+for _ in range(2):
+    y4 = para(['_'*18], 'SS3', 12, 12, TRAIT, c1x+SBW+2.0, y4)
+    y4 += 0.02
+yl = max(y3, y4)
+
+y2 = ytop
+y2 = para(['À CONSERVER'], 'SS3-SB', 11, 11, 0.12, c2x, y2)
+y2 += 0.02
+y2 = para(wrap2("Notez la référence de l\u2019épreuve, le lot, l\u2019équipement, la première date possible et la date déclarée.", 12, CWB), 'SS3', 12, 12, 0.0, c2x, y2)
+y2 += 0.2
+y2 = para(['POUR SUIVRE LA PISTE'], 'SS3-SB', 11, 11, 0.12, c2x, y2)
+y2 += 0.02
+for i, t in enumerate([
+    "Dans la marge du registre, un renvoi indique\u00A0:",
+    "\u00AB\u00A0Affectation des équipements\u00A0: voir les commandes classées.\u00A0\u00BB",
+    "Vous refermez la pochette sans séparer l\u2019épreuve de sa fiche. Il reste à retrouver les commandes auxquelles ces moyens de production étaient affectés.",
+]):
+    if i:
+        y2 += 0.03
+    y2 = para(wrap2(t, 12, CWB), 'SS3', 12, 12, 0.0, c2x, y2)
+
+ytop = max(yl, y2)
+
+# --- contrôle logique interne (jamais affiché) ---
+LOT21 = {'K-6': ('Stable', 'Liseré simple'), 'K-7': ('Altéré', 'Double liseré'),
+         'K-8': ('Stable', 'Double liseré'), 'K-9': ('Altéré', 'Liseré simple')}
+EQP21 = {'P-1': (('K-6', 'K-9'), ('Petit', 'Grand')),
+         'P-2': (('K-7', 'K-8'), ('Petit',)),
+         'P-3': (('K-6', 'K-7', 'K-8'), ('Petit', 'Grand'))}
+_lots21 = [l21 for l21 in LOT21 if LOT21[l21] == ('Stable', 'Double liseré')]
+assert _lots21 == ['K-8']                                             # un seul lot aux deux résultats
+_eq21 = sorted(e21 for e21 in EQP21 if 'K-8' in EQP21[e21][0])
+assert _eq21 == ['P-2', 'P-3']                                        # le lot seul laisse deux équipements
+_gr21 = [e21 for e21 in _eq21 if 'Grand' in EQP21[e21][1]]
+assert _gr21 == ['P-3']                                               # le format les départage
+assert 'K-8' not in EQP21['P-1'][0] and 'Grand' in EQP21['P-1'][1]    # l'autre équipement au grand format n'accepte pas le lot
+assert set(EQP21) == {'P-1', 'P-2', 'P-3'}                            # aucune autre voie dans le cadre fourni
+assert set(LOT21) == {'K-6', 'K-7', 'K-8', 'K-9'}
+T21 = lambda j21, h21, m21=0: j21*1440 + h21*60 + m21                 # minutes par rapport à J0 00:00 (aucune durée supposée)
+_livr21, _adm21 = T21(-3, 15), T21(-2, 9)
+_panne21, _remont21 = T21(-2, 8), T21(-1, 10, 30)
+_decl21 = T21(-2, 17, 20)
+assert _livr21 < _adm21                                               # la livraison précède l'admission en production
+assert _panne21 < _adm21 < _remont21                                  # l'admission tombe pendant l'indisponibilité matérielle
+_borne21 = max(_adm21, _remont21)
+assert _borne21 == _remont21                                          # la disponibilité impose une borne plus tardive
+assert _decl21 < _borne21                                             # la date déclarée est incompatible avec cette borne
+assert width_pt('_'*18, 12) + TRAIT*12*17 <= SBW*MM + 0.5             # filets de réponse dans la sous-colonne
+assert width_pt('Lot\u00A0: ' + '_'*10 + '   Équipement\u00A0: ' + '_'*10, 12) + TRAIT*12*19 <= CWA*MM + 0.5
+
+print(f'ÉNIGME 21 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
 c.save()
