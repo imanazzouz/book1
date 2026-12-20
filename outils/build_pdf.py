@@ -3460,4 +3460,153 @@ print(f'ÉNIGME 22 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
+# ============ PAGE 28 : DOSSIER 04 — ÉNIGME 23 — LES COMMANDES DOUBLES (verso) ============
+
+# --- logique cachée : statuts et paire unique, vérifiés avant composition (jamais affichés) ---
+PIECES23 = {
+    'A': dict(ligne='L1', indice='01', desig='Kit de remise en état P-3', qte=1),
+    'B': dict(ligne='L1', indice='01', desig='Kit de remise en état P-3', qte=1),
+    'C': dict(ligne='L2', indice='01', desig='Jeu de galets P-2', qte=1),
+    'D': dict(ligne='L2', indice='02', desig='Jeu de galets P-2', qte=2),
+    'E': dict(ligne='L1', indice='02', desig='Kit de remise en état P-3', qte=2),
+    'F': dict(ligne='L1', indice='03', desig='Kit de remise en état P-3', qte=3),
+}
+OPS23 = [
+    ('C', 'Admission.'),
+    ('A', 'Admission.'),
+    ('B', 'Copie de consultation de A. Aucune admission distincte.'),
+    ('D', 'Admission et substitution à C.'),
+    ('F', 'Brouillon conservé. Aucune admission.'),
+    ('E', 'Admission seule. Aucune substitution enregistrée.'),
+]
+assert len(PIECES23) == 6 and len(OPS23) == 6 and {p for p, _ in OPS23} == set(PIECES23)
+_remplacees23 = {'C'}                                    # D : « substitution à C » explicitement enregistrée
+_actives23 = set()
+for _p23, _op23 in OPS23:
+    _adm23 = _op23.startswith('Admission')               # copie et brouillon : aucune admission
+    if _adm23 and _p23 not in _remplacees23:
+        _actives23.add(_p23)
+assert _actives23 == {'A', 'D', 'E'}                     # statuts tous déterminables à la clôture
+_paires23 = []
+for _i23, _x23 in enumerate(sorted(_actives23)):
+    for _y23 in sorted(_actives23)[_i23+1:]:
+        _px, _py = PIECES23[_x23], PIECES23[_y23]
+        if _px['ligne'] == _py['ligne'] and _px['desig'] == _py['desig'] and _px['qte'] != _py['qte']:
+            _paires23.append((_x23, _y23))
+assert _paires23 == [('A', 'E')]                         # une seule paire active incompatible
+assert PIECES23['A']['ligne'] == PIECES23['E']['ligne'] == 'L1'
+assert (PIECES23['A']['qte'], PIECES23['E']['qte']) == (1, 2)   # totaux différents, jamais un supplément
+assert 'C' not in _actives23 and 'D' in _actives23       # C/D : la substitution explique la différence
+assert not OPS23[2][1].startswith('Admission')           # B : copie de consultation, répétition expliquée
+assert not OPS23[4][1].startswith('Admission')           # F : brouillon, indice supérieur sans effet
+assert PIECES23['F']['indice'] > PIECES23['E']['indice'] and 'F' not in _actives23
+
+x23 = 12.0
+IW23 = 150.8
+IX23 = x23 + 2.0          # marge interne des tableaux
+IN23 = 146.8
+LWA, GUT, LWB = 88.0, 4.0, 54.8
+RGA = IX23 + LWA + GUT    # 106.0
+
+# --- en-tête : repère, énigme, titre ---
+ytop = 12.0
+ytop = para(['DOSSIER 04\u00A0—\u00A0L\u2019ATELIER DES FAUX'], 'SS3-SB', 11, 12, 0.12, x23, ytop)
+ytop += 0.18
+ytop = para(['ÉNIGME 23'], 'SS3-SB', 11, 12, 0.14, x23, ytop)
+ytop += 0.1
+ytop = para(['LES COMMANDES DOUBLES'], 'SS3-B', 20, 22, 0.015, x23, ytop)
+ytop += 0.15
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x23*MM, Y(ytop+0.125), (x23+IW23)*MM, Y(ytop+0.125))
+ytop += 0.25 + 0.18
+
+# --- court récit ---
+for i, t in enumerate([
+    "La chemise Q-47 contient six pièces. Certaines reprennent les mêmes désignations ; d\u2019autres portent un indice différent.",
+    "Vous posez la facture F-257 à côté du dossier. Avant de suivre le matériel, il faut savoir quelles instructions étaient encore valables à la clôture de la commande.",
+]):
+    if i:
+        ytop += 0.02
+    ytop = para(wrap2(t, 12, IW23), 'SS3', 12, 12, 0.0, x23, ytop)
+ytop += 0.02
+
+def bloc23(titre, ytop0):
+    """Titre de bloc + filet (blocs successifs pleine largeur)."""
+    y = para([titre], 'SS3-SB', 11, 11, 0.12, x23, ytop0)
+    y += 0.25
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.2*MM)
+    c.line(x23*MM, Y(y+0.1), (x23+IW23)*MM, Y(y+0.1))
+    return y + 0.2 + 0.18
+
+# --- DOCUMENT A — RÈGLES DU SERVICE ---
+ytop = bloc23('DOCUMENT A\u00A0—\u00A0RÈGLES DU SERVICE', ytop)
+RA23 = [
+    "Une pièce devient active lorsqu\u2019elle est admise.",
+    "Une nouvelle pièce ne remplace une ancienne que si une substitution est explicitement enregistrée. Un indice supérieur ne suffit pas.",
+    "Une copie de consultation n\u2019ajoute aucune instruction. Un brouillon non admis n\u2019est pas actif.",
+    "Pour une même ligne de commande, la quantité indiquée est un total, jamais un supplément. Deux pièces actives doivent donc donner la même désignation et la même quantité.",
+    "Des lignes différentes peuvent porter sur des matériels différents.",
+]
+assert len(RA23) == 5
+for i, t in enumerate(RA23):
+    if i:
+        ytop += 0.2
+    ytop = para(wrap2(t, 12, IW23), 'SS3', 12, 12, 0.0, x23, ytop)
+ytop += 0.05
+
+# --- DOCUMENT B — PIÈCES DE LA COMMANDE Q-47 ---
+ytop = bloc23('DOCUMENT B\u00A0—\u00A0PIÈCES DE LA COMMANDE Q-47', ytop)
+ytop = table21(IX23, ytop, [14.0, 12.0, 14.0, 68.0, 38.0],
+               ['Pièce', 'Ligne', 'Indice', 'Désignation', 'Quantité totale'],
+               [(p, d['ligne'], d['indice'], d['desig'], str(d['qte'])) for p, d in PIECES23.items()]) + 0.05
+
+# --- DOCUMENT C — REGISTRE DES OPÉRATIONS ---
+ytop = bloc23('DOCUMENT C\u00A0—\u00A0REGISTRE DES OPÉRATIONS', ytop)
+ytop = para(wrap2("Ce relevé contient toutes les opérations du dossier jusqu\u2019à sa clôture.", 12, IW23),
+            'SS3', 12, 12, 0.0, x23, ytop) + 0.25
+ytop = table21(IX23, ytop, [18.0, 128.0], ['Pièce', 'Opération enregistrée'], OPS23) + 0.25
+ytop = para(wrap2("Les pièces remplacées restent dans la chemise pour conserver l\u2019historique.", 12, IW23),
+            'SS3', 12, 12, 0.0, x23, ytop) + 0.05
+
+# --- bandeau bas en deux colonnes : questions + à conserver | pour suivre la piste ---
+yband = ytop + 0.1
+y2 = para(['À VOUS D\u2019ENQUÊTER'], 'SS3-SB', 11, 11, 0.12, IX23, yband) + 0.2
+assert width_pt('_'*40, 12) + TRAIT*12*39 <= LWA*MM + 0.5        # filets de réponse dans la colonne
+assert width_pt('Pièces\u00A0: ' + '_'*10 + ' et ' + '_'*10, 12) + TRAIT*12*25 <= LWA*MM + 0.5
+assert width_pt('Ligne concernée\u00A0: ' + '_'*10, 12) + TRAIT*12*27 <= LWA*MM + 0.5
+for t in [
+    "Quelles pièces sont encore actives à la clôture ?",
+    '_'*40,
+    "Quelles sont les deux pièces actives incompatibles ?",
+    "Pièces\u00A0: " + '_'*10 + " et " + '_'*10,
+    "Ligne concernée\u00A0: " + '_'*10,
+    "Quelle contradiction subsiste ?",
+    '_'*40,
+    "Pourquoi la différence entre C et D ne constitue-t-elle pas la même anomalie ?",
+    '_'*40,
+]:
+    font23 = 'SS3-SB' if t.startswith('Quell') else 'SS3'
+    y2 = para(wrap2(t, 12, LWA, font23), font23, 12, 12, 0.0, IX23, y2) + 0.12
+y2 += 0.1
+y2 = para(['À CONSERVER'], 'SS3-SB', 11, 11, 0.12, IX23, y2) + 0.15
+y2 = para(wrap2("Notez les deux pièces incompatibles, la ligne concernée, les quantités contradictoires et l\u2019opération qui aurait été nécessaire pour remplacer régulièrement l\u2019une par l\u2019autre.", 12, LWA),
+          'SS3', 12, 12, 0.0, IX23, y2)
+
+y3 = para(['POUR SUIVRE LA PISTE'], 'SS3-SB', 11, 11, 0.12, RGA, yband) + 0.2
+for i, t in enumerate([
+    "Le registre conserve deux instructions que les règles du service ne permettent pas de concilier. Il ne dit pas laquelle a été suivie.",
+    "Dans la chemise, un intercalaire porte la mention : « Modèles de fabrication — conditions d\u2019emploi ».",
+    "Vous le dépliez. Pour comprendre ce qui a pu être produit, il faut maintenant identifier le modèle applicable.",
+]):
+    if i:
+        y3 += 0.03
+    y3 = para(wrap2(t, 12, LWB), 'SS3', 12, 12, 0.0, RGA, y3)
+
+ytop = max(y2, y3) + 0.15
+print(f'ÉNIGME 23 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
 c.save()
