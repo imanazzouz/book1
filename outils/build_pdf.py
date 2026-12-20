@@ -2165,11 +2165,12 @@ ytop += 0.15
 
 # --- document A : copie de la dépêche (six emplacements de réponse, tous vides) ---
 doc_top, cy = cadre(x15, 'DOCUMENT A\u00A0—\u00A0COPIE DE LA DÉPÊCHE', ytop, pad=1.2)
-for segs in [
-    [('1. ', 0.0), ('_'*20, TRAIT), (' LE ', 0.0), ('_'*20, TRAIT), ('.', 0.0)],
+GAB_15 = [
+    [('1. ', 0.0), ('_'*20, TRAIT), (' L\u2019', 0.0), ('_'*20, TRAIT), ('.', 0.0)],
     [('2. ', 0.0), ('_'*20, TRAIT), (' LE ', 0.0), ('_'*20, TRAIT), ('.', 0.0)],
     [('3. NE ', 0.0), ('_'*20, TRAIT), (' PAS LE ', 0.0), ('_'*20, TRAIT), ('.', 0.0)],
-]:
+]
+for segs in GAB_15:
     champr(segs, cy, x15+2.25)
     cy += 8.0
 cy = cy - 8.0 + 5.64 + 0.3
@@ -2265,8 +2266,10 @@ assert _s15[0] == ('CONSERVEZ', 'ORIGINAL', 'DÉPLACEZ', 'DOUBLE', 'DÉTRUISEZ',
 assert all(len(_sols_15(tuple(False if j == k else True for j in range(4)))) > 1 for k in range(4))  # chaque observation utile
 assert _sols_15(neg3=False) == []                            # la négation de l'instruction 3 est indispensable
 assert len(set(MOTS_15)) == 6 and set(MOTS_15) == set(VERBES_15) | set(NOMS_15)   # six mots, six emplacements, une seule fois
-# NB contrôle « français final » : la ligne 1 résolue donne « CONSERVEZ LE ORIGINAL »
-# (élision « l'original » impossible avec l'article « LE » imprimé, verbatim) — signalé au rapport.
+assert GAB_15[0][2] == (' L\u2019', 0.0) and all(' LE ' not in s for s, _ in GAB_15[0])   # gabarit 1 : « L’ » imprimé, jamais « LE »
+assert GAB_15[1][2] == (' LE ', 0.0) and GAB_15[2][2] == (' PAS LE ', 0.0)                # gabarits 2 et 3 inchangés
+# NB contrôle « français final » : la ligne 1 résolue donne « CONSERVEZ L’ORIGINAL »
+# (article imprimé « L’ » avec élision, correction ciblée) — contrôle satisfait.
 print(f'ÉNIGME 15 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
