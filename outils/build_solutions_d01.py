@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Solutions — Dossiers 01 et 02 — Énigmes 01 à 12.
-Document de solutions SÉPARÉ du livre de jeu (14 pages, 177,8 × 254 mm).
-Couverture + solutions des énigmes 01 à 06 (dossier 01) + page de séparation
-du dossier 02 + solutions des énigmes 07 à 12 (dossier 02).
+"""Solutions — Dossiers 01 à 03 — Énigmes 01 à 19.
+Document de solutions SÉPARÉ du livre de jeu (21 pages, 177,8 × 254 mm).
+Couverture + solutions 01 à 06 (dossier 01) + séparation + solutions 07 à 12
+(dossier 02) + solutions 13 à 19 (dossier 03).
 Génère pages/solutions/solutions-dossier-01.pdf (fichier unique regroupé).
 """
 import os
@@ -26,7 +26,7 @@ OUT = '/home/user/book1/pages/solutions/solutions-dossier-01.pdf'
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 
 c = canvas.Canvas(OUT, pagesize=(W, H))
-c.setTitle('Solutions — Dossiers 01 et 02 — Énigmes 01 à 12')
+c.setTitle('Solutions — Dossiers 01 à 03 — Énigmes 01 à 19')
 c.setFillColorRGB(1, 1, 1)
 c.rect(0, 0, W, H, stroke=0, fill=1)
 c.setFillColorRGB(0, 0, 0)
@@ -823,5 +823,414 @@ print(f'PAGE 14 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
 c.showPage()
 
+# -*- coding: utf-8 -*-
+# =====================================================================
+# D3HEAD — en-tête des pages du dossier 03
+# =====================================================================
+D3HEAD = 'SOLUTIONS — DOSSIER 03 — LE COURRIER INTERCEPTÉ'
+
+# =====================================================================
+# PAGE 15 — ÉNIGME 13 (recto)
+# =====================================================================
+xr = 15.0
+y = entete(xr, 'ÉNIGME 13', 'LA LETTRE DÉCALÉE', head=D3HEAD)
+
+y = rubrique('RÉPONSE', y, xr)
+y = prose('La lettre concerne le dossier R-214, mais elle a été classée dans R-241.', xr, y)
+y += 0.5
+y = prose('Elle est signée par Lucie Morel et porte la référence de courrier C-42.', xr, y)
+y += 1.4
+
+y = rubrique('RAISONNEMENT', y, xr)
+y = prose('Les mentions du document ont des fonctions différentes :', xr, y)
+y += 0.4
+y = bullets(['Lucie Morel est la signataire.',
+             'R-214 est le dossier concerné par la lettre.',
+             'C-42 est la référence du courrier.',
+             'R-241 est le dossier dans lequel la lettre a été retrouvée.'], xr, y)
+y += 0.5
+y = prose('Pour contrôler le classement, il faut comparer le dossier concerné au dossier de rangement.', xr, y)
+y += 0.5
+y = prose('R-214 et R-241 sont deux références différentes. La lettre ne se trouve donc pas dans le dossier auquel elle se rapporte.', xr, y)
+y += 0.5
+y = prose('Le mot « décalée » désigne ici un déplacement documentaire. Il n’annonce pas un décalage de lettres à déchiffrer.', xr, y)
+y += 1.4
+
+y = rubrique('CE QUE L’ON PEUT CONCLURE', y, xr)
+y = prose('Une anomalie de classement est établie.', xr, y)
+y += 0.5
+y = prose('En revanche, ces seules mentions ne permettent pas de déterminer qui a déplacé la lettre ni si ce déplacement était volontaire.', xr, y)
+y += 1.4
+
+y = rubrique('À CONSERVER', y, xr)
+for t in ['Signataire : Lucie Morel.',
+          'Dossier concerné : R-214.',
+          'Dossier de rangement : R-241.',
+          'Référence du courrier : C-42.',
+          'Dépôt : J−1, avant la remise de l’enveloppe grise.']:
+    y = para([t], 'SS3', 12, LH_LIST, 0.0, xr, y)
+print(f'PAGE 15 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 16 — ÉNIGME 14 (verso)
+# =====================================================================
+xv = 12.0
+y = entete(xv, 'ÉNIGME 14', 'LES ENVELOPPES DATÉES', head=D3HEAD)
+
+y = rubrique('RÉPONSE', y, xv)
+y = prose('L’ordre des dépôts, du plus ancien au plus récent, est :', xv, y)
+y += 0.5
+y = para(['C-41 → C-43 → C-45 → C-42 → C-44.'], 'SS3-SB', 12, LH_PROSE, 0.0, xv, y)
+y += 0.5
+y = prose('Le pli déposé immédiatement avant C-42 est C-45.', xv, y)
+y += 1.4
+
+y = rubrique('RAISONNEMENT', y, xv)
+y = prose('Il faut utiliser les cachets de dépôt, et non les cachets de tri.', xv, y)
+y += 0.8
+y = table(xv, y, [60.0, 90.8], [('Courrier', 'Dépôt'),
+                                ('C-41', 'J−2 — 16 h 40'),
+                                ('C-43', 'J−1 — 09 h 10'),
+                                ('C-45', 'J−1 — 14 h 50'),
+                                ('C-42', 'J−1 — 18 h 25'),
+                                ('C-44', 'J0 — 08 h 15')])
+y += 1.0
+y = prose('On compare d’abord les jours.', xv, y)
+y += 0.5
+y = prose('À l’intérieur de J−1, les heures donnent l’ordre : 09 h 10, puis 14 h 50, puis 18 h 25.', xv, y)
+y += 0.5
+y = prose('C-45 précède donc directement C-42 dans l’ordre des dépôts.', xv, y)
+y += 1.4
+
+y = rubrique('POURQUOI LE TRI NE CONVIENT PAS', y, xv)
+y = prose('Le classement par passage au tri serait :', xv, y)
+y += 0.5
+y = para(['C-41 → C-43 → C-45 → C-42 → C-44.'], 'SS3-SB', 12, LH_PROSE, 0.0, xv, y)
+y += 0.5
+y = prose('Attention : avec les données actuelles, cet ordre est identique à celui des dépôts.', xv, y)
+y += 0.5
+y = prose('Les heures et certains jours diffèrent, mais pas l’ordre relatif des cinq courriers.', xv, y)
+y += 0.5
+y = prose('Il ne faut donc pas écrire que les deux classements sont différents.', xv, y)
+y += 0.5
+y = prose('La consigne demande néanmoins de raisonner sur les dépôts : le tri correspond à une autre étape du parcours postal.', xv, y)
+y += 1.4
+
+y = rubrique('À CONSERVER', y, xv)
+for t in ['Pli à examiner : C-45.',
+          'Dépôt : J−1 — 14 h 50.']:
+    y = para([t], 'SS3', 12, LH_LIST, 0.0, xv, y)
+print(f'PAGE 16 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 17 — ÉNIGME 15 (recto)
+# =====================================================================
+xr = 15.0
+y = entete(xr, 'ÉNIGME 15', 'LE TÉLÉGRAMME LACUNAIRE', head=D3HEAD)
+
+y = rubrique('RÉPONSE', y, xr)
+for t in ['1. CONSERVEZ L’ORIGINAL.',
+          '2. DÉPLACEZ LE DOUBLE.',
+          '3. NE DÉTRUISEZ PAS LE REGISTRE.']:
+    y = para([t], 'SS3-SB', 12, LH_PROSE, 0.0, xr, y)
+y += 1.4
+
+y = rubrique('RAISONNEMENT', y, xr)
+y = prose('Aucune instruction n’autorise la destruction d’un document.', xr, y)
+y += 0.5
+y = prose('Le verbe DÉTRUISEZ doit donc occuper la troisième instruction, où il est encadré par la négation : « NE … PAS ».', xr, y)
+y += 0.5
+y = prose('La première instruction concerne la pièce unique : il s’agit de l’ORIGINAL.', xr, y)
+y += 0.5
+y = prose('Le déplacement ne concerne pas l’original. Le premier verbe est donc CONSERVEZ.', xr, y)
+y += 0.5
+y = prose('Il reste DÉPLACEZ pour la deuxième instruction.', xr, y)
+y += 0.5
+y = prose('Le DOUBLE n’est pas l’objet de la troisième instruction. Il appartient donc à la deuxième.', xr, y)
+y += 0.5
+y = prose('Le dernier nom disponible, REGISTRE, complète la troisième instruction.', xr, y)
+y += 0.5
+y = prose('Les six mots sont ainsi utilisés une seule fois.', xr, y)
+y += 1.4
+
+y = rubrique('CE QUE L’ON PEUT CONCLURE', y, xr)
+y = prose('La dépêche demande de conserver l’original, de déplacer le double et de ne pas détruire le registre.', xr, y)
+y += 0.5
+y = prose('Elle ne prouve pas que ces instructions ont été exécutées et ne donne aucun lieu de conservation.', xr, y)
+y += 1.4
+
+y = rubrique('À CONSERVER', y, xr)
+y = para(['Les trois instructions complètes.'], 'SS3', 12, LH_LIST, 0.0, xr, y)
+print(f'PAGE 17 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 18 — ÉNIGME 16 (verso)
+# =====================================================================
+xv = 12.0
+y = entete(xv, 'ÉNIGME 16', 'LE CASIER DES SYMBOLES', head=D3HEAD)
+
+y = rubrique('RÉPONSE', y, xv)
+y = para(['Il faut ouvrir le compartiment 05.'], 'SS3-SB', 12, LH_PROSE, 0.0, xv, y)
+y += 1.4
+
+y = rubrique('RAISONNEMENT', y, xv)
+y = prose('Le renvoi demande une réponse jointe au courrier.', xv, y)
+y += 0.5
+y = prose('Dans la légende du meuble, cette catégorie correspond au triangle vide.', xv, y)
+y += 0.5
+y = prose('Deux compartiments portent ce symbole :', xv, y)
+y += 0.3
+y = bullets(['le compartiment 02, marqué J0 ;',
+             'le compartiment 05, marqué J−1.'], xv, y)
+y += 0.5
+y = prose('Le pli de la dépêche est C-45. L’énigme 14 établit qu’il a été déposé à J−1, à 14 h 50.', xv, y)
+y += 0.5
+y = prose('Le compartiment recherché doit donc réunir :', xv, y)
+y += 0.3
+y = bullets(['le triangle vide ;',
+             'le repère J−1.'], xv, y)
+y += 0.5
+y = prose('Seul le compartiment 05 satisfait ces deux critères.', xv, y)
+y += 1.4
+
+y = rubrique('CE QUE L’ON PEUT CONCLURE', y, xv)
+y = prose('Le classement conduit à une réponse rattachée au courrier.', xv, y)
+y += 0.5
+y = prose('Il ne prouve ni son authenticité ni la réception effective du courrier par son destinataire.', xv, y)
+y += 0.5
+y = prose('Le repère J−1 concerne le dépôt du courrier initial, pas la rédaction de la réponse.', xv, y)
+y += 1.4
+
+y = rubrique('À CONSERVER', y, xv)
+for t in ['Compartiment : 05.',
+          'Catégorie : réponses jointes.',
+          'Symbole : triangle vide.',
+          'Jour de dépôt : J−1.']:
+    y = para([t], 'SS3', 12, LH_LIST, 0.0, xv, y)
+print(f'PAGE 18 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 19 — ÉNIGME 17 (recto)
+# =====================================================================
+xr = 15.0
+y = entete(xr, 'ÉNIGME 17', 'LA RÉPONSE FALSIFIÉE', head=D3HEAD)
+
+y = rubrique('RÉPONSE', y, xr)
+y = prose('La réponse B, concernant C-45, est incompatible avec la chronologie de circulation.', xr, y)
+y += 1.4
+
+y = rubrique('TABLEAU DE VÉRIFICATION', y, xr)
+t17_cols = [18.5, 19.5, 32.5, 43.0, 37.3]
+t17_hdr = [['Réponse'], ['Courrier'], ['Passage au tri'], ['Réponse enregistrée'], ['Chronologie', 'possible']]
+t17_rows = [('A', 'C-42', 'J0 — 09 h 00', 'J0 — 09 h 20', 'Oui'),
+            ('B', 'C-45', 'J0 — 08 h 35', 'J−1 — 16 h 10', 'Non'),
+            ('C', 'C-43', 'J−1 — 15 h 40', 'J−1 — 16 h 10', 'Oui')]
+pad17 = 0.2
+row17 = LH_LIST * MMp + 2 * pad17
+hdr17 = 2 * LH_LIST * MMp + 2 * pad17
+tab_top = y
+c.setStrokeGray(0.4)
+c.setLineWidth(0.2 * MM)
+c.rect(xr * MM, Y(tab_top + hdr17 + 3 * row17), sum(t17_cols) * MM, (hdr17 + 3 * row17) * MM, stroke=1, fill=0)
+c.setLineWidth(0.25 * MM)
+c.line(xr * MM, Y(tab_top + hdr17), (xr + sum(t17_cols)) * MM, Y(tab_top + hdr17))
+c.setStrokeGray(0.6)
+c.setLineWidth(0.15 * MM)
+cx = xr
+for wcol in t17_cols[:-1]:
+    cx += wcol
+    c.line(cx * MM, Y(tab_top), cx * MM, Y(tab_top + hdr17 + 3 * row17))
+for k in range(3):
+    c.line(xr * MM, Y(tab_top + hdr17 + k * row17), (xr + sum(t17_cols)) * MM, Y(tab_top + hdr17 + k * row17))
+cx = xr
+for hdr_lines, wcol in zip(t17_hdr, t17_cols):
+    for k, hl in enumerate(hdr_lines):
+        line1(hl, 'SS3-SB', 12, LH_LIST, 0.0, cx + 2.0, tab_top + pad17 + k * LH_LIST * MMp)
+    cx += wcol
+for r, row in enumerate(t17_rows):
+    cx = xr
+    rt = tab_top + hdr17 + r * row17
+    for j, cell in enumerate(row):
+        line1(cell, 'SS3', 12, LH_LIST, 0.0, cx + 2.0, rt + pad17)
+        cx += t17_cols[j]
+y = tab_top + hdr17 + 3 * row17
+y += 1.4
+
+y = rubrique('RAISONNEMENT', y, xr)
+y = prose('Chaque réponse affirme que l’original physique a déjà été reçu et ouvert au moment de son enregistrement.', xr, y)
+y += 0.5
+y = prose('Or les plis doivent obligatoirement passer au bureau de tri avant leur remise.', xr, y)
+y += 0.5
+y = prose('Pour B, la réception est affirmée dès J−1 à 16 h 10, alors que C-45 ne passe au tri qu’à J0 à 08 h 35.', xr, y)
+y += 0.5
+y = prose('La réception décrite ne peut donc pas avoir été acquise au moment indiqué.', xr, y)
+y += 0.5
+y = prose('Pour A et C, l’enregistrement est postérieur au passage au tri. Leur chronologie est possible, sans que cela suffise à prouver leur authenticité.', xr, y)
+y += 1.4
+
+y = rubrique('CE QUE L’ON PEUT CONCLURE', y, xr)
+y = prose('La réponse B ne peut pas être exacte dans l’état où elle est enregistrée.', xr, y)
+y += 0.5
+y = prose('Ces documents ne permettent pas encore de déterminer si son texte a été inventé, sa date altérée ou son rattachement modifié.', xr, y)
+y += 0.5
+y = prose('Ils ne permettent pas non plus de désigner un responsable.', xr, y)
+y += 1.4
+
+y = rubrique('À CONSERVER', y, xr)
+for t in ['Réponse écartée : B.',
+          'Courrier : C-45.',
+          'Réponse enregistrée : J−1 — 16 h 10.',
+          'Passage au tri : J0 — 08 h 35.']:
+    y = para([t], 'SS3', 12, LH_LIST, 0.0, xr, y)
+print(f'PAGE 19 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 20 — ÉNIGME 18 (verso)
+# =====================================================================
+xv = 12.0
+y = entete(xv, 'ÉNIGME 18', 'LE PLI JAMAIS DISTRIBUÉ', head=D3HEAD)
+
+y = rubrique('RÉPONSE', y, xv)
+y = prose('Le pli C-45 correspond à la fiche B.', xv, y)
+y += 0.5
+y = prose('Il a été retourné à son expéditeur sans remise au destinataire.', xv, y)
+y += 1.4
+
+y = rubrique('CORRESPONDANCES COMPLÈTES', y, xv)
+y = table(xv, y, [32.0, 15.0, 36.0, 24.0, 43.8], [('Courrier', 'Fiche', 'Service', 'Feuillets', 'Dépôt'),
+                                                   ('C-41', 'D', 'Inventaire', '2', 'J−2'),
+                                                   ('C-42', 'E', 'Inventaire', '3', 'J−1'),
+                                                   ('C-43', 'C', 'Greffe', '2', 'J−1'),
+                                                   ('C-44', 'A', 'Greffe', '3', 'J0'),
+                                                   ('C-45', 'B', 'Inventaire', '2', 'J−1')])
+y += 1.0
+
+y = rubrique('RAISONNEMENT', y, xv)
+y = prose('Chaque rapprochement exige de vérifier les trois caractéristiques.', xv, y)
+y += 0.5
+y = prose('C-41 et C-45 ont le même service destinataire et le même nombre de feuillets. Le jour de dépôt les distingue :', xv, y)
+y += 0.3
+y = bullets(['J−2 pour C-41 ;', 'J−1 pour C-45.'], xv, y)
+y += 0.5
+y = prose('La fiche B appartient donc à C-45.', xv, y)
+y += 0.5
+y = prose('Elle décrit le parcours : « Tri → mise à l’écart sur instruction → retour définitif à l’expéditeur. »', xv, y)
+y += 0.5
+y = prose('Elle précise : « Aucune remise au destinataire. »', xv, y)
+y += 0.5
+y = prose('La clôture du mouvement est enregistrée à J0, à 11 h 05.', xv, y)
+y += 1.4
+
+y = rubrique('LES DEUX MENTIONS DÉCISIVES', y, xv)
+y = prose('Le « retour définitif à l’expéditeur » établit qu’il ne s’agit pas d’une livraison simplement en attente.', xv, y)
+y += 0.5
+y = prose('La « mise à l’écart sur instruction » établit une intervention dans l’acheminement.', xv, y)
+y += 1.4
+
+y = rubrique('CE QUE L’ON PEUT CONCLURE', y, xv)
+y = prose('Le pli n’a pas été remis à son destinataire dans le parcours retracé par cette fiche.', xv, y)
+y += 0.5
+y = prose('L’identité de l’auteur de l’instruction, celle de l’exécutant et leur motif restent inconnus.', xv, y)
+y += 1.4
+
+y = rubrique('À CONSERVER', y, xv)
+for t in ['Courrier : C-45.',
+          'Fiche : B.',
+          'Parcours : mise à l’écart sur instruction, puis retour définitif sans remise.',
+          'Clôture : J0 — 11 h 05.',
+          'Pièce suivante : note de rendez-vous jointe au retour.']:
+    y = para([t], 'SS3', 12, LH_LIST, 0.0, xv, y)
+print(f'PAGE 20 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 21 — ÉNIGME 19 (recto) — page dense : interlignes resserrés
+# =====================================================================
+xr = 15.0
+LP, LL = 13.5, 13.0
+y = entete(xr, 'ÉNIGME 19', 'LE RENDEZ-VOUS HORS REGISTRE', head=D3HEAD)
+
+y = rubrique('RÉPONSE', y, xr)
+y = para(['La note décrit un rendez-vous en salle If, à J−1, de 18 h 15 à 18 h 45.'], 'SS3', 12, LP, 0.0, xr, y)
+y += 0.3
+y = para(['Aucune ligne du registre ne correspond à cette salle et à ce créneau réunis.'], 'SS3', 12, LP, 0.0, xr, y)
+y += 1.0
+
+y = rubrique('RAISONNEMENT — LA SALLE', y, xr)
+y = para(['La salle doit :'], 'SS3', 12, LP, 0.0, xr, y)
+y += 0.15
+y = bullets(['ne pas donner sur l’extérieur ;',
+             'posséder une table fixée au sol ;',
+             'n’avoir qu’une porte.'], xr, y, lh=LL, gap=0.02)
+y += 0.3
+y = para(['Aulne est éliminée parce qu’elle donne sur l’extérieur.'], 'SS3', 12, LP, 0.0, xr, y)
+y += 0.15
+y = para(['Orme est éliminée parce que sa table est mobile.'], 'SS3', 12, LP, 0.0, xr, y)
+y += 0.15
+y = para(['Saule est éliminée parce qu’elle possède deux portes.'], 'SS3', 12, LP, 0.0, xr, y)
+y += 0.15
+y = para(['Seule la salle If satisfait les trois conditions.'], 'SS3', 12, LP, 0.0, xr, y)
+y += 1.0
+
+y = rubrique('RAISONNEMENT — LE CRÉNEAU', y, xr)
+for t in ['L’échange dure trente minutes, après la relève de 18 h et avant la ronde de 19 h.',
+          'Le départ doit se faire sur un quart d’heure, mais ni à l’heure pile ni à la demie.',
+          '18 h 00 et 18 h 30 sont donc exclus.',
+          'Un départ à 18 h 45 ferait terminer l’échange à 19 h 15, après la ronde.',
+          'Il reste 18 h 15, pour une fin à 18 h 45.']:
+    y = para(wrap(t, 12, 150.8), 'SS3', 12, LP, 0.0, xr, y)
+    y += 0.15
+y += 0.85
+
+y = rubrique('RAISONNEMENT — LE REGISTRE', y, xr)
+y = para(['La salle If figure au registre :'], 'SS3', 12, LP, 0.0, xr, y)
+y += 0.15
+y = bullets(['de 17 h 30 à 18 h 00 ;',
+             'de 18 h 45 à 19 h 00.'], xr, y, lh=LL, gap=0.02)
+y += 0.3
+y = para(wrap('Le créneau 18 h 15–18 h 45 figure également, mais pour Aulne et Saule.', 12, 150.8), 'SS3', 12, LP, 0.0, xr, y)
+y += 0.15
+y = para(wrap('Aucune inscription ne réunit la salle If et le créneau 18 h 15–18 h 45.', 12, 150.8), 'SS3', 12, LP, 0.0, xr, y)
+y += 1.0
+
+y = rubrique('CE QUE L’ON PEUT CONCLURE', y, xr)
+for t in ['La note affirme qu’un échange s’est tenu selon ces dispositions.',
+          'L’extrait complet du registre ne contient aucune inscription correspondante.',
+          'Cela établit la non-inscription du rendez-vous décrit, mais ne permet pas de vérifier indépendamment tous les faits relatés dans la note ni d’identifier les participants.']:
+    y = para(wrap(t, 12, 150.8), 'SS3', 12, LP, 0.0, xr, y)
+    y += 0.15
+y += 0.85
+
+y = rubrique('LA PISTE VERS L’ORIGINAL', y, xr)
+for t in ['La note indique que l’emplacement de conservation de l’original figure sur la fiche de fabrication du double.',
+          'Le document à rechercher est donc cette fiche.',
+          'Cette information conduit vers l’atelier, sans révéler encore le lieu de conservation de l’original.']:
+    y = para(wrap(t, 12, 150.8), 'SS3', 12, LP, 0.0, xr, y)
+    y += 0.15
+y += 0.85
+
+y = rubrique('À CONSERVER', y, xr)
+for t in ['Jour : J−1.',
+          'Salle : If.',
+          'Créneau : 18 h 15–18 h 45.',
+          'Constat : aucune inscription correspondante.',
+          'Document à rechercher : fiche de fabrication du double.']:
+    y = para([t], 'SS3', 12, LL, 0.0, xr, y)
+print(f'PAGE 21 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
 c.save()
+
 print('PDF écrit :', OUT)
