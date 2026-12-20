@@ -1223,11 +1223,26 @@ body {
   .page-enigme18 .tab-rapprochement th { font-weight: 600; border-bottom: 0.3mm solid #000; }
 
 /* === Énigme 19 (page 24) === */
-.page-enigme19 .duo-docs { display: flex; gap: 4mm; align-items: stretch; }
-.page-enigme19 .duo-bc { width: 83.5mm; }
-.page-enigme19 .duo-cc { width: 63.3mm; }
-.page-enigme19 .duo-fin-g { width: 78mm; }
-.page-enigme19 .duo-fin-d { width: 68.8mm; }
+/* Correctifs de mise en page ciblés én19 : documents B et C empilés pleine largeur,
+   titres et cellules qui passent à la ligne naturellement, aucun masquage. */
+.page-enigme19 .doc,
+.page-enigme19 .duo-fin-g,
+.page-enigme19 .duo-fin-d,
+.page-enigme19 .mission-bloc,
+.page-enigme19 .champ,
+.page-enigme19 .champ-zone { box-sizing: border-box; }
+.page-enigme19 .duo-docs { display: flex; gap: 2mm; align-items: stretch; }
+.page-enigme19 .duo-docs > * { min-width: 0; }
+.page-enigme19 .duo-docs--docs { display: block; }
+.page-enigme19 .duo-docs--docs > .doc { width: 100%; margin-left: 0; }
+.page-enigme19 .duo-bc { width: 100%; }
+.page-enigme19 .duo-cc { width: 100%; }
+.page-enigme19 .duo-fin-g { width: 77mm; flex: none; }
+.page-enigme19 .duo-fin-d { width: 71.8mm; flex: none; }
+.page-enigme19 .doc-titre,
+.page-enigme19 .tab th,
+.page-enigme19 .tab td { white-space: normal; overflow-wrap: break-word; }
+.page-enigme19 .tab { width: 100%; table-layout: fixed; }
 .page-enigme19 .note-ligne { margin: .4mm 0; }
 .page-enigme19 .note-citation { margin: 1mm 0 1mm 3mm; }
 .page-enigme19 .legende-note { font-size: 11.5pt; margin-top: 1.2mm; }
@@ -2824,11 +2839,12 @@ body {
       <div class="para-doc legende-note">Départs sur un quart d’heure : h 00, h 15, h 30 ou h 45.</div>
     </div>
 
-    <div class="duo-docs">
+    <div class="duo-docs duo-docs--docs">
       <div class="doc duo-bc">
         <div class="doc-titre">DOCUMENT B — DESCRIPTIF DES SALLES</div>
         <div class="doc-filet"></div>
         <table class="tab">
+          <colgroup><col style="width:15%"><col style="width:35.5%"><col style="width:33%"><col style="width:16.5%"></colgroup>
           <tr><th>Salle</th><th>Vue sur l’extérieur</th><th>Table</th><th>Portes</th></tr>
           <tr><td>Aulne</td><td>Oui</td><td>Fixée au sol</td><td>1</td></tr>
           <tr><td>Orme</td><td>Non</td><td>Mobile</td><td>1</td></tr>
@@ -2842,6 +2858,7 @@ body {
         <div class="para-doc">J−1 — extrait complet de 17 h 30 à 19 h.</div>
         <div class="para-doc">Toute réunion doit être inscrite avec sa salle et son créneau.</div>
         <table class="tab">
+          <colgroup><col style="width:26%"><col style="width:37%"><col style="width:37%"></colgroup>
           <tr><th>Salle</th><th>Début</th><th>Fin</th></tr>
           <tr><td>If</td><td>17 h 30</td><td>18 h 00</td></tr>
           <tr><td>Orme</td><td>18 h 00</td><td>18 h 30</td></tr>

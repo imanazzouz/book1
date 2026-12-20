@@ -2763,9 +2763,19 @@ c.showPage()
 
 # ============ PAGE 24 : DOSSIER 03 — ÉNIGME 19 — LE RENDEZ-VOUS HORS REGISTRE (verso) ============
 x19 = 12.0
-BG9 = 4.0
 
-ytop = entete(x19, 'LE RENDEZ-VOUS HORS REGISTRE', '19', mention='DOSSIER 03\u00A0—\u00A0LE COURRIER INTERCEPTÉ')
+# --- en-tête (contenu identique à entete(), espacements verticaux resserrés) ---
+ytop = 12.0
+ytop = para(['DOSSIER 03\u00A0—\u00A0LE COURRIER INTERCEPTÉ'], 'SS3-SB', 11, 13, 0.12, x19, ytop)
+ytop += 1.7
+ytop = para(['ÉNIGME 19'], 'SS3-SB', 11, 13, 0.14, x19, ytop)
+ytop += 0.75
+ytop = para(['LE RENDEZ-VOUS HORS REGISTRE'], 'SS3-B', 20, 24, 0.015, x19, ytop)
+ytop += 1.4
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x19*MM, Y(ytop+0.125), (x19+150.8)*MM, Y(ytop+0.125))
+ytop += 0.25 + 1.35
 
 # --- récit ---
 for i, t in enumerate([
@@ -2773,12 +2783,13 @@ for i, t in enumerate([
     "Vous ouvrez le registre des réunions à la journée indiquée.",
 ]):
     if i:
-        ytop += 0.1
-    ytop = para(wrap2(t, 12, 150.8), 'SS3', 12, 12.5, 0.0, x19, ytop)
-ytop += 0.12
+        ytop += 0.03
+    ytop = para(wrap2(t, 12, 150.8), 'SS3', 12, 12, 0.0, x19, ytop)
+ytop += 0.04
 
 # --- document A : note jointe au retour (pleine largeur) ---
-doc_top, cy = cadre(x19, 'DOCUMENT A\u00A0—\u00A0NOTE JOINTE AU RETOUR', ytop, pad=0.85)
+doc_top, cy = cadre(x19, ['DOCUMENT A\u00A0—\u00A0NOTE JOINTE AU RETOUR'], ytop, pad=0.7)
+cy -= 0.4
 blocs_note = [
     ["J\u22121.",
      "La salle ne donne pas sur l\u2019extérieur.",
@@ -2793,118 +2804,107 @@ blocs_note = [
 ]
 for bi, bloc in enumerate(blocs_note):
     if bi:
-        cy += 0.35
+        cy += 0.12
     for t in bloc:
-        cy = para(wrap2(t, 12, 146.3), 'SS3', 12, 12.5, 0.0, x19+2.25, cy)
-cy += 0.35
-cy = para(wrap2("Départs sur un quart d\u2019heure\u00A0: h\u00A000, h\u00A015, h\u00A030 ou h\u00A045.", 11.5, 146.3), 'SS3', 11.5, 12, 0.0, x19+2.25, cy)
-ytop = fermer_cadre(x19, doc_top, cy, pad=0.85) + 0.12
+        cy = para(wrap2(t, 12, 146.3), 'SS3', 12, 12, 0.0, x19+2.25, cy)
+cy += 0.15
+cy = para(wrap2("Départs sur un quart d\u2019heure\u00A0: h\u00A000, h\u00A015, h\u00A030 ou h\u00A045.", 11.5, 146.3), 'SS3', 11.5, 11.5, 0.0, x19+2.25, cy)
+ytop = fermer_cadre(x19, doc_top, cy, pad=0.7) + 0.04
 
-# --- bandeau 1 : document B (descriptif des salles) | document C (registre) ---
-M8_W, B8_W = 83.5, 63.3
-doc_top, cy = cadre(x19, 'DOCUMENT B\u00A0—\u00A0DESCRIPTIF DES SALLES', ytop, pad=0.85, width=M8_W)
-tb8 = [11.0, 33.0, 22.0, 13.0]
-c.setStrokeGray(0.6)
-c.setLineWidth(0.15*MM)
-for r in range(6):
-    c.line(x19*MM, Y(cy + r*4.05 + 0.075), (x19+79.0)*MM, Y(cy + r*4.05 + 0.075))
-_cx = 0.0
-for w8 in tb8[:-1]:
-    _cx += w8
-    c.line((x19+_cx)*MM, Y(cy+0.075), (x19+_cx)*MM, Y(cy + 5*4.05 + 0.075))
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-c.line(x19*MM, Y(cy + 4.05 + 0.125), (x19+79.0)*MM, Y(cy + 4.05 + 0.125))
-_cx = 0.0
-for h8, w8 in zip(['Salle', 'Vue sur l\u2019extérieur', 'Table', 'Portes'], tb8):
-    stext(h8, 'SS3-SB', 11.5, 0.0, x19+_cx+1.2, cy + 0.2 + (11.5*ASC + (12 - 11.5*CONTENT)/2) * MMp)
-    _cx += w8
-for r, row in enumerate([('Aulne', 'Oui', 'Fixée au sol', '1'), ('Orme', 'Non', 'Mobile', '1'),
-                         ('If', 'Non', 'Fixée au sol', '1'), ('Saule', 'Non', 'Fixée au sol', '2')]):
-    yy = cy + (r+1)*4.05 + 0.2
+# --- blocs successifs pleine largeur : document B (descriptif des salles) puis document C (registre) ---
+PW9 = 146.3
+PX9 = x19 + 2.25
+ROW9 = 4.0
+
+def table9(x0, ytop0, cols, headers, rows, pitch=ROW9):
+    tw = sum(cols)
+    c.setStrokeGray(0.6)
+    c.setLineWidth(0.15*MM)
+    for r in range(len(rows)+2):
+        c.line(x0*MM, Y(ytop0 + r*pitch + 0.075), (x0+tw)*MM, Y(ytop0 + r*pitch + 0.075))
     _cx = 0.0
-    for cell, w8 in zip(row, tb8):
-        para([cell], 'SS3', 11.5, 12, 0.0, x19+_cx+1.2, yy)
-        _cx += w8
-cy = cy + 5*4.05 + 0.25
-yB1 = fermer_cadre(x19, doc_top, cy, pad=0.85, width=M8_W)
+    for wc in cols[:-1]:
+        _cx += wc
+        c.line((x0+_cx)*MM, Y(ytop0+0.075), (x0+_cx)*MM, Y(ytop0 + (len(rows)+1)*pitch + 0.075))
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.25*MM)
+    c.line(x0*MM, Y(ytop0 + pitch + 0.125), (x0+tw)*MM, Y(ytop0 + pitch + 0.125))
+    _cx = 0.0
+    for h9, wc in zip(headers, cols):
+        stext(h9, 'SS3-SB', 11.5, 0.0, x0+_cx+1.2, ytop0 + 0.12 + (11.5*ASC + (12 - 11.5*CONTENT)/2) * MMp)
+        _cx += wc
+    for r, row in enumerate(rows):
+        yy = ytop0 + (r+1)*pitch + 0.12
+        _cx = 0.0
+        for cell, wc in zip(row, cols):
+            para([cell], 'SS3', 11.5, 12, 0.0, x0+_cx+1.2, yy)
+            _cx += wc
+    return ytop0 + (len(rows)+1)*pitch + 0.1
 
-xr9 = x19 + M8_W + BG9
-doc_top, cy = cadre(xr9, 'DOCUMENT C\u00A0—\u00A0REGISTRE DES RÉUNIONS', ytop, pad=0.85, width=B8_W)
+doc_top, cy = cadre(x19, ['DOCUMENT B\u00A0—\u00A0DESCRIPTIF DES SALLES'], ytop, pad=0.7)
+cy -= 0.4
+cy = table9(PX9, cy, [22.0, 52.0, 48.0, 24.3],
+            ['Salle', 'Vue sur l\u2019extérieur', 'Table', 'Portes'],
+            [('Aulne', 'Oui', 'Fixée au sol', '1'), ('Orme', 'Non', 'Mobile', '1'),
+             ('If', 'Non', 'Fixée au sol', '1'), ('Saule', 'Non', 'Fixée au sol', '2')])
+ytop = fermer_cadre(x19, doc_top, cy, pad=0.7) + 0.04
+
+doc_top, cy = cadre(x19, ['DOCUMENT C\u00A0—\u00A0REGISTRE DES RÉUNIONS'], ytop, pad=0.7)
+cy -= 0.4
 for t in ["J\u22121\u00A0—\u00A0extrait complet de 17\u00A0h\u00A030 à 19\u00A0h.",
           "Toute réunion doit être inscrite avec sa salle et son créneau."]:
-    cy = para(wrap2(t, 12, B8_W-4.5), 'SS3', 12, 12.5, 0.0, xr9+2.25, cy)
-cy += 0.15
-tbc = [12.0, 15.0, 15.0]
-c.setStrokeGray(0.6)
-c.setLineWidth(0.15*MM)
-for r in range(7):
-    c.line(xr9*MM, Y(cy + r*4.05 + 0.075), (xr9+42.0)*MM, Y(cy + r*4.05 + 0.075))
-for _cx in (12.0, 27.0):
-    c.line((xr9+_cx)*MM, Y(cy+0.075), (xr9+_cx)*MM, Y(cy + 6*4.05 + 0.075))
-c.setStrokeGray(0.4)
-c.setLineWidth(0.25*MM)
-c.line(xr9*MM, Y(cy + 4.05 + 0.125), (xr9+42.0)*MM, Y(cy + 4.05 + 0.125))
-_cx = 0.0
-for h8, w8 in zip(['Salle', 'Début', 'Fin'], tbc):
-    stext(h8, 'SS3-SB', 11.5, 0.0, xr9+_cx+1.2, cy + 0.2 + (11.5*ASC + (12 - 11.5*CONTENT)/2) * MMp)
-    _cx += w8
+    cy = para(wrap2(t, 12, PW9), 'SS3', 12, 12, 0.0, PX9, cy)
+cy += 0.04
 REG19 = [('If', '17\u00A0h\u00A030', '18\u00A0h\u00A000'), ('Orme', '18\u00A0h\u00A000', '18\u00A0h\u00A030'),
          ('Aulne', '18\u00A0h\u00A015', '18\u00A0h\u00A045'), ('Saule', '18\u00A0h\u00A015', '18\u00A0h\u00A045'),
          ('If', '18\u00A0h\u00A045', '19\u00A0h\u00A000')]
-for r, row in enumerate(REG19):
-    yy = cy + (r+1)*4.05 + 0.2
-    _cx = 0.0
-    for cell, w8 in zip(row, tbc):
-        para([cell], 'SS3', 11.5, 12, 0.0, xr9+_cx+1.2, yy)
-        _cx += w8
-cy = cy + 6*4.05 + 0.25
-yB2 = fermer_cadre(xr9, doc_top, cy, pad=0.85, width=B8_W)
-ytop = max(yB1, yB2) + 0.12
+cy = table9(PX9, cy, [38.0, 54.0, 54.3],
+            ['Salle', 'Début', 'Fin'],
+            REG19)
+ytop = fermer_cadre(x19, doc_top, cy, pad=0.7) + 0.04
 
 # --- bandeau 2 : à vous d'enquêter | (à conserver + transition de fin de dossier) ---
-M9_W, B9_W = 78.0, 68.8
+M9_W, B9_W = 77.0, 71.8
+PCH9 = 3.95
 yl = ytop
 yl = para(['À VOUS D\u2019ENQUÊTER'], 'SS3-SB', 11, 11, 0.12, x19, yl)
-yl += 0.1
-yl = para(wrap2("Quelle salle la note décrit-elle\u00A0?", 12, M9_W-4.5, 'SS3-SB'), 'SS3-SB', 12, 12.5, 0.0, x19, yl)
-yl += 0.1
+yl += 0.02
+yl = para(wrap2("Quelle salle la note décrit-elle\u00A0?", 12, M9_W-4.5, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, x19, yl)
+yl += 0.02
 champr([('Salle\u00A0: ', 0.0), ('_'*24, TRAIT)], yl, x19)
-yl += 4.235 + 0.1
-yl = para(wrap2("Quel créneau respecte toutes les indications\u00A0?", 12, M9_W-4.5, 'SS3-SB'), 'SS3-SB', 12, 12.5, 0.0, x19, yl)
-yl += 0.1
+yl += PCH9 + 0.02
+yl = para(wrap2("Quel créneau respecte toutes les indications\u00A0?", 12, M9_W-4.5, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, x19, yl)
+yl += 0.02
 champr([('De ', 0.0), ('_'*7, TRAIT), (' à ', 0.0), ('_'*7, TRAIT), (', le jour ', 0.0), ('_'*7, TRAIT), ('.', 0.0)], yl, x19)
-yl += 4.235
-yl += 0.1
-yl = para(wrap2("Le rendez-vous décrit figure-t-il au registre\u00A0?", 12, M9_W-4.5, 'SS3-SB'), 'SS3-SB', 12, 12.5, 0.0, x19, yl)
-yl += 0.1
+yl += PCH9 + 0.02
+yl = para(wrap2("Le rendez-vous décrit figure-t-il au registre\u00A0?", 12, M9_W-4.5, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, x19, yl)
+yl += 0.02
 yl = para(['_'*35], 'SS3', 12, 12, TRAIT, x19, yl)
-yl += 0.1
-yl = para(wrap2("Justifiez en comparant la salle et le créneau, et non l\u2019un des deux seulement.", 12, M9_W-4.5, 'SS3-SB'), 'SS3-SB', 12, 12.5, 0.0, x19, yl)
-yl += 0.1
+yl += 0.02
+yl = para(wrap2("Justifiez en comparant la salle et le créneau, et non l\u2019un des deux seulement.", 12, M9_W-4.5, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, x19, yl)
+yl += 0.02
 yl = para(['_'*35], 'SS3', 12, 12, TRAIT, x19, yl)
-yl += 0.1
+yl += 0.02
 yl = para(['_'*35], 'SS3', 12, 12, TRAIT, x19, yl)
-yl += 4.235
 
-xr9b = x19 + M9_W + BG9
+xr9b = x19 + M9_W + 2.0
 yr = ytop
 yr = para(['À CONSERVER'], 'SS3-SB', 11, 11, 0.12, xr9b, yr)
-yr += 0.1
-yr = para(wrap2("Notez la salle, le créneau et le document à rechercher pour poursuivre la piste de l\u2019original.", 12, B9_W-4.5), 'SS3', 12, 12.5, 0.0, xr9b, yr)
-yr += 0.2
+yr += 0.02
+yr = para(wrap2("Notez la salle, le créneau et le document à rechercher pour poursuivre la piste de l\u2019original.", 12, B9_W-4.5), 'SS3', 12, 12, 0.0, xr9b, yr)
+yr += 0.06
 c.setStrokeGray(0.4)
 c.setLineWidth(0.25*MM)
 c.line(xr9b*MM, Y(yr+0.125), (xr9b+B9_W)*MM, Y(yr+0.125))
-yr += 0.45
+yr += 0.22
 for i, t in enumerate([
     "La note affirme qu\u2019un échange a eu lieu. Le registre n\u2019en porte pas l\u2019inscription correspondante.",
     "Vous ignorez encore qui était présent. Mais la dernière ligne vous donne une piste différente\u00A0: pour retrouver l\u2019original, il faudra examiner la fabrication de son double.",
     "Votre prochaine étape sera l\u2019atelier.",
 ]):
     if i:
-        yr += 0.1
-    yr = para(wrap2(t, 12, B9_W-4.5), 'SS3', 12, 12.5, 0.0, xr9b, yr)
+        yr += 0.03
+    yr = para(wrap2(t, 12, B9_W-4.5), 'SS3', 12, 12, 0.0, xr9b, yr)
 ytop = max(yl, yr)
 
 # --- contrôle logique interne (jamais affiché) ---
