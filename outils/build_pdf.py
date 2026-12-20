@@ -2928,4 +2928,176 @@ print(f'ÉNIGME 19 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
+# ============ PAGE 25 : DOSSIER 04 — ÉNIGME 20 — LES TAMPONS INVERSÉS (recto) ============
+import math
+x20 = 15.0
+PX20 = x20 + 2.25
+IW20 = 146.3
+
+# --- en-tête (contenu identique à entete(), espacements verticaux resserrés) ---
+ytop = 12.0
+ytop = para(['DOSSIER 04\u00A0—\u00A0L\u2019ATELIER DES FAUX'], 'SS3-SB', 11, 13, 0.12, x20, ytop)
+ytop += 1.7
+ytop = para(['ÉNIGME 20'], 'SS3-SB', 11, 13, 0.14, x20, ytop)
+ytop += 0.75
+ytop = para(['LES TAMPONS INVERSÉS'], 'SS3-B', 20, 24, 0.015, x20, ytop)
+ytop += 1.4
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x20*MM, Y(ytop+0.125), (x20+150.8)*MM, Y(ytop+0.125))
+ytop += 0.25 + 1.35
+
+# --- récit ---
+for i, t in enumerate([
+    "L\u2019atelier de tamponnage ouvre au bout du couloir des archives. La pièce est basse, éclairée par une verrière unique.",
+    "Sur l\u2019établi, des manches de bois, des rouleaux et des flacons d\u2019encre sont rangés près d\u2019une presse à main.",
+    "Sur la table du fond, une planche de contrôle est posée près de six fiches de lot, chacune marquée de trois empreintes.",
+]):
+    if i:
+        ytop += 0.03
+    ytop = para(wrap2(t, 12, 150.8), 'SS3', 12, 12, 0.0, x20, ytop)
+ytop += 0.04
+
+# --- document A : notice de contrôle (pleine largeur) ---
+doc_top, cy = cadre(x20, ['DOCUMENT A\u00A0—\u00A0NOTICE DE CONTRÔLE'], ytop, pad=0.7)
+cy -= 0.4
+for i, t in enumerate([
+    "Tous les dessins sont des empreintes prises côté encre.",
+    "Seules trois configurations de marques sont admises pour ce lot.",
+    "Une seule rotation doit aligner les trois marques d\u2019une empreinte sur un même modèle.",
+    "La comparaison se fait sans retourner le dessin.",
+    "L\u2019épaisseur des traits et la taille des marques ne comptent pas.",
+]):
+    if i:
+        cy += 0.12
+    cy = para(wrap2(t, 12, IW20), 'SS3', 12, 12, 0.0, PX20, cy)
+ytop = fermer_cadre(x20, doc_top, cy, pad=0.7) + 0.04
+
+# --- figures : cercles identiques, huit repères radiaux, trois marques à la lisière ---
+# Positions 0 = haut, 1 à 7 sens horaire ; triplet = (disque plein ; anneau simple ; double anneau).
+# Ces numéros de construction ne sont jamais affichés.
+FIG_R = 11.0
+
+def empreinte(cx, cy, triplet, label=None):
+    """Une figure : cercle ⌀22 mm, huit repères identiques à cheval, trois marques centrées sur la lisière."""
+    c.setStrokeGray(0.0)
+    c.setFillGray(0.0)
+    c.setLineWidth(0.25*MM)
+    for k in range(8):
+        th = math.radians(90.0 - 45.0*k)
+        c.line((cx + (FIG_R-0.55)*math.cos(th))*MM, Y(cy - (FIG_R-0.55)*math.sin(th)),
+               (cx + (FIG_R+0.55)*math.cos(th))*MM, Y(cy - (FIG_R+0.55)*math.sin(th)))
+    c.setLineWidth(0.35*MM)
+    c.circle(cx*MM, Y(cy), FIG_R*MM, stroke=1, fill=0)
+    c.setLineWidth(0.3*MM)
+    for kind, pos in zip(('plein', 'anneau', 'double'), triplet):
+        th = math.radians(90.0 - 45.0*pos)
+        mx, my = cx + FIG_R*math.cos(th), cy - FIG_R*math.sin(th)
+        if kind == 'plein':
+            c.circle(mx*MM, Y(my), 1.4*MM, stroke=0, fill=1)
+        elif kind == 'anneau':
+            c.circle(mx*MM, Y(my), 1.4*MM, stroke=1, fill=0)
+        else:
+            c.circle(mx*MM, Y(my), 1.5*MM, stroke=1, fill=0)
+            c.circle(mx*MM, Y(my), 0.775*MM, stroke=1, fill=0)
+    if label:
+        stext(label, 'SS3-SB', 11, 0.02, cx + 14.0, cy + 1.35)
+
+def rang20(x0, ytop0, cellw, items):
+    for i, (triplet, label) in enumerate(items):
+        empreinte(x0 + (i + 0.5)*cellw - 8.0, ytop0 + 12.8, triplet, label)
+    return ytop0 + 25.6
+
+MOD20 = {1: (0, 2, 5), 2: (0, 3, 5), 3: (0, 1, 4)}
+IMP20 = {'A': (2, 5, 7), 'B': (3, 5, 0), 'C': (5, 6, 1),
+         'D': (4, 2, 7), 'E': (7, 2, 4), 'F': (1, 2, 5)}
+
+# --- document B : modèles de référence (une rangée de trois) ---
+doc_top, cy = cadre(x20, ['DOCUMENT B\u00A0—\u00A0MODÈLES DE RÉFÉRENCE'], ytop, pad=0.7)
+cy -= 0.4
+cy = rang20(PX20, cy, IW20/3.0, [(MOD20[m], 'Modèle %d' % m) for m in (1, 2, 3)])
+ytop = fermer_cadre(x20, doc_top, cy, pad=0.7) + 0.04
+
+# --- document C : empreintes du lot (deux rangées de trois) ---
+doc_top, cy = cadre(x20, ['DOCUMENT C\u00A0—\u00A0EMPREINTES DU LOT'], ytop, pad=0.7)
+cy -= 0.4
+cy = rang20(PX20, cy, IW20/3.0, [(IMP20[l], l) for l in 'ABC'])
+cy += 0.8
+cy = rang20(PX20, cy, IW20/3.0, [(IMP20[l], l) for l in 'DEF'])
+ytop = fermer_cadre(x20, doc_top, cy, pad=0.7) + 0.04
+
+# --- bandeau 3 colonnes : à vous d'enquêter | à conserver | après comparaison ---
+CW20 = (150.8 - 2*2.4)/3.0
+c1x, c2x, c3x = x20, x20 + CW20 + 2.4, x20 + 2*(CW20 + 2.4)
+PCH20 = 3.95
+
+yl = ytop
+yl = para(['À VOUS D\u2019ENQUÊTER'], 'SS3-SB', 11, 11, 0.12, c1x, yl)
+yl += 0.02
+yl = para(wrap2("Quelle empreinte n\u2019appartient pas au lot\u00A0?", 12, CW20, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, c1x, yl)
+yl += 0.02
+champr([('Empreinte\u00A0: ', 0.0), ('_'*11, TRAIT)], yl, c1x)
+yl += PCH20 + 0.02
+yl = para(wrap2("À quel modèle se rattache-t-elle\u00A0?", 12, CW20, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, c1x, yl)
+yl += 0.02
+champr([('Modèle\u00A0: ', 0.0), ('_'*11, TRAIT)], yl, c1x)
+yl += PCH20 + 0.02
+yl = para(wrap2("Expliquez ce qui vous a permis de l\u2019écarter.", 12, CW20, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, c1x, yl)
+yl += 0.02
+for _ in range(2):
+    yl = para(['_'*21], 'SS3', 12, 12, TRAIT, c1x, yl)
+    yl += 0.02
+
+y2 = ytop
+y2 = para(['À CONSERVER'], 'SS3-SB', 11, 11, 0.12, c2x, y2)
+y2 += 0.02
+y2 = para(wrap2("Reportez les trois marques autour du cercle, dans l\u2019ordre.", 12, CW20), 'SS3', 12, 12, 0.0, c2x, y2)
+y2 += 0.06
+# planche de report : cercle et repères identiques, marques à tracer par l\u2019enquêteur
+empreinte(c2x + CW20/2.0, y2 + 12.05, (), None)
+y2 += 24.1 + 0.06
+champr([('Lettre\u00A0: ', 0.0), ('_'*11, TRAIT)], y2, c2x)
+y2 += PCH20 + 0.02
+champr([('Modèle\u00A0: ', 0.0), ('_'*11, TRAIT)], y2, c2x)
+y2 += PCH20
+
+y3 = ytop
+y3 = para(['APRÈS COMPARAISON'], 'SS3-SB', 11, 11, 0.12, c3x, y3)
+y3 += 0.02
+for i, t in enumerate([
+    "Replacez la planche près des chemises de pliage, comme repère de contrôle.",
+    "Ouvrez le registre «\u00A0Encres — équipements — interventions\u00A0» à la période concernée.",
+]):
+    if i:
+        y3 += 0.03
+    y3 = para(wrap2(t, 12, CW20), 'SS3', 12, 12, 0.0, c3x, y3)
+
+ytop = max(yl, y2, y3)
+
+# --- contrôle logique interne (jamais affiché) ---
+def _rot20(t):
+    """Représentant canonique de l'orbite d'une marque par glissement circulaire mod 8."""
+    return min(((t[0]-s) % 8, (t[1]-s) % 8, (t[2]-s) % 8) for s in range(8))
+
+def _refl20(t):
+    return ((-t[0]) % 8, (-t[1]) % 8, (-t[2]) % 8)
+
+assert len({_rot20(MOD20[m]) for m in MOD20}) == 3                  # trois configurations distinctes
+assert _rot20(IMP20['A']) == _rot20(MOD20[2])
+assert _rot20(IMP20['B']) == _rot20(MOD20[1])
+assert _rot20(IMP20['C']) == _rot20(MOD20[3])
+assert _rot20(IMP20['E']) == _rot20(MOD20[2])
+assert _rot20(IMP20['F']) == _rot20(MOD20[3])
+assert all(_rot20(IMP20['D']) != _rot20(MOD20[m]) for m in MOD20)   # D : aucune rotation vers un modèle
+assert _rot20(_refl20(IMP20['D'])) == _rot20(MOD20[1])              # D retourné rejoint un unique modèle (non affiché)
+assert _rot20(_refl20(IMP20['D'])) != _rot20(MOD20[2])
+assert _rot20(_refl20(IMP20['D'])) != _rot20(MOD20[3])
+assert sorted(i20 for i20 in IMP20
+              if _rot20(IMP20[i20]) in {_rot20(MOD20[m]) for m in MOD20}) == ['A', 'B', 'C', 'E', 'F']  # D unique intruse
+assert width_pt('_'*21, 12) + TRAIT*12*20 <= CW20*MM + 0.5          # filets de réponse dans la colonne
+
+print(f'ÉNIGME 20 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
 c.save()
