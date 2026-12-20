@@ -170,7 +170,7 @@ xr = 15.0
 y = 12.0
 y = para(['SOLUTIONS'], 'SS3-B', 20, 24, 0.015, xr, y)
 y += 2.5
-y = para(['Dossiers 01 et 02 — Énigmes 01 à 12'], 'SS3-SB', 14, 17, 0.10, xr, y)
+y = para(['Dossiers 01 à 03 — Énigmes 01 à 19'], 'SS3-SB', 14, 17, 0.10, xr, y)
 y += 2.0
 c.setStrokeGray(0.4)
 c.setLineWidth(0.2 * MM)
@@ -182,11 +182,11 @@ y = para(['AVERTISSEMENT'], 'SS3-SB', 12, 14, 0.08, xr, y)
 y += 1.2
 box_top = y
 y += 2.5
-y = prose('Ce document révèle les réponses et le raisonnement des douze énigmes des dossiers 01 et 02.', xr + 2.5, y)
+y = prose('Ce document révèle les réponses et le raisonnement des dix-neuf énigmes des dossiers 01 à 03.', xr + 2.5, y)
 y += 2.0
 y = prose('Consultez uniquement la solution dont vous avez besoin : les suivantes peuvent dévoiler des éléments que vous n’avez pas encore découverts.', xr + 2.5, y)
 y += 2.0
-y = prose('Ce corrigé est indépendant du livre de jeu. Aucun élément des dossiers 03 et suivants n’y est révélé.', xr + 2.5, y)
+y = prose('Ce corrigé est indépendant du livre de jeu. Il ne contient pas les solutions des énigmes 20 à 40.', xr + 2.5, y)
 y += 2.5
 c.setStrokeGray(0.4)
 c.setLineWidth(0.25 * MM)
