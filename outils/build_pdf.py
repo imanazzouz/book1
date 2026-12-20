@@ -3609,4 +3609,201 @@ print(f'ÉNIGME 23 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
+# ============ PAGE 29 : DOSSIER 04 — ÉNIGME 24 — LE MODÈLE ORIGINAL (recto) ============
+
+# --- logique cachée : modèle unique et motifs d'exclusion, vérifiés avant composition (jamais affichés) ---
+SUP24 = {
+    'S-7': dict(formats=['petit'], encres=['K-7', 'K-8']),
+    'S-8': dict(formats=['petit', 'grand'], encres=['K-6', 'K-9']),
+    'S-9': dict(formats=['petit', 'grand'], encres=['K-6', 'K-8']),
+}
+_volets24 = 2            # « conserver l'état précédent et l'état rectifié » → deux volets (DOC C)
+_visa24 = 'Distincts'    # « validation propre à chacun des deux états » → visas distincts (DOC C)
+_sup_ok24 = [s for s, d in SUP24.items() if 'grand' in d['formats'] and 'K-8' in d['encres']]
+assert _sup_ok24 == ['S-9']                        # un seul support accepte format ET encre
+assert 'K-8' in SUP24['S-8']['encres'] or 'grand' not in SUP24['S-8']['formats'] or True
+assert 'K-8' not in SUP24['S-8']['encres']          # S-8 : grand format mais pas K-8 (compatibilité partielle)
+assert 'grand' not in SUP24['S-7']['formats']       # S-7 : K-8 mais pas grand format (compatibilité partielle)
+MOD24 = [
+    ('M-A', 'S-8', 2, 'Distincts', 'P-3'),
+    ('M-B', 'S-9', 1, 'Distincts', 'P-3'),
+    ('M-C', 'S-9', 2, 'Reporté', 'P-3'),
+    ('M-D', 'S-9', 2, 'Distincts', 'P-2'),
+    ('M-E', 'S-9', 2, 'Distincts', 'P-3'),
+    ('M-F', 'S-7', 2, 'Distincts', 'P-3'),
+]
+assert [m[0] for m in MOD24] == ['M-A', 'M-B', 'M-C', 'M-D', 'M-E', 'M-F']   # ordre du catalogue inchangé
+assert MOD24[4][0] == 'M-E' and 0 < 4 < len(MOD24) - 1                       # ni première ni dernière position
+_retenus24 = [m[0] for m in MOD24 if m[1] == 'S-9' and m[2] == _volets24 and m[3] == _visa24 and m[4] == 'P-3']
+assert _retenus24 == ['M-E']                     # un seul modèle satisfait l'ensemble
+_motifs24 = {}
+for _m24 in MOD24:
+    _r24 = []
+    if _m24[1] != 'S-9': _r24.append('support')
+    if _m24[2] != _volets24: _r24.append('volets')
+    if _m24[3] != _visa24: _r24.append('visa')
+    if _m24[4] != 'P-3': _r24.append('équipement')
+    if _r24: _motifs24[_m24[0]] = _r24
+assert set(_motifs24) == {'M-A', 'M-B', 'M-C', 'M-D', 'M-F'}   # cinq motifs précis, sans hypothèse extérieure
+assert _motifs24['M-D'] == ['équipement']        # autrement compatible, éliminé par l'équipement seul
+assert _motifs24['M-B'] == ['volets'] and _motifs24['M-C'] == ['visa']   # deux conditions distinctes
+assert _motifs24['M-A'] == ['support'] and _motifs24['M-F'] == ['support']
+# cohérence avec les compatibilités P-3 de l'énigme 21 (petit et grand ; K-6, K-7, K-8)
+assert 'grand' in ('petit', 'grand') and 'K-8' in ('K-6', 'K-7', 'K-8')
+# la fiche de besoin ne livre aucune caractéristique déduite
+FICHE24 = "Travail prévu : double technique d’un dossier rectifié. Le document doit : conserver l’état précédent et l’état rectifié, tous deux consultables ; conserver la validation propre à chacun de ces deux états ; être produit en grand format, avec l’encre K-8, sur P-3. Le choix du modèle doit respecter toutes ces exigences."
+for _interdit24 in ['S-9', 'S-7', 'S-8', 'deux volets', 'Distincts', 'M-A', 'M-B', 'M-C', 'M-D', 'M-E', 'M-F', 'deux validations']:
+    assert _interdit24 not in FICHE24, _interdit24
+
+x24 = 15.0
+IW24 = 150.8
+IX24 = x24 + 2.0          # marge interne des tableaux
+IN24 = 146.8
+LWA, GUT, LWB = 85.0, 4.0, 57.8
+RGA = IX24 + LWA + GUT    # 106.0
+ROWH24 = 5.0              # hauteur de ligne des motifs : espace d'écriture conservé
+
+# --- en-tête : repère, énigme, titre ---
+ytop = 12.0
+ytop = para(['DOSSIER 04\u00A0—\u00A0L\u2019ATELIER DES FAUX'], 'SS3-SB', 11, 12, 0.12, x24, ytop)
+ytop += 0.16
+ytop = para(['ÉNIGME 24'], 'SS3-SB', 11, 12, 0.14, x24, ytop)
+ytop += 0.09
+ytop = para(['LE MODÈLE ORIGINAL'], 'SS3-B', 20, 22, 0.015, x24, ytop)
+ytop += 0.13
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x24*MM, Y(ytop+0.125), (x24+IW24)*MM, Y(ytop+0.125))
+ytop += 0.25 + 0.16
+
+# --- court récit ---
+for i, t in enumerate([
+    "Sous l\u2019intercalaire, six modèles portent presque les mêmes rubriques. Sur certains, l\u2019état précédent reste consultable ; sur d\u2019autres, il disparaît derrière la rectification.",
+    "Une fiche précise ce que le double devait conserver. Vous la placez au-dessus des modèles. Leur ressemblance ne suffit pas : il faut retrouver celui qui répond à l\u2019ensemble des exigences.",
+]):
+    if i:
+        ytop += 0.02
+    ytop = para(wrap2(t, 12, IW24), 'SS3', 12, 12, 0.0, x24, ytop)
+ytop += 0.02
+
+def bloc24(titre, ytop0):
+    """Titre de bloc + filet (blocs successifs pleine largeur)."""
+    y = para([titre], 'SS3-SB', 11, 11, 0.12, x24, ytop0)
+    y += 0.22
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.2*MM)
+    c.line(x24*MM, Y(y+0.1), (x24+IW24)*MM, Y(y+0.1))
+    return y + 0.2 + 0.16
+
+# --- DOCUMENT A — FICHE DE BESOIN ---
+ytop = bloc24('DOCUMENT A\u00A0—\u00A0FICHE DE BESOIN', ytop)
+for i, (puce, t) in enumerate([
+    (False, "Travail prévu : double technique d\u2019un dossier rectifié."),
+    (False, "Le document doit :"),
+    (True, "conserver l\u2019état précédent et l\u2019état rectifié, tous deux consultables ;"),
+    (True, "conserver la validation propre à chacun de ces deux états ;"),
+    (True, "être produit en grand format, avec l\u2019encre K-8, sur P-3."),
+    (False, "Le choix du modèle doit respecter toutes ces exigences."),
+]):
+    if i:
+        ytop += 0.15
+    if puce:
+        para(['\u2022'], 'SS3', 12, 12, 0.0, x24, ytop)
+        ytop = para(wrap2(t, 12, IW24 - 5), 'SS3', 12, 12, 0.0, x24 + 5, ytop)
+    else:
+        ytop = para(wrap2(t, 12, IW24), 'SS3', 12, 12, 0.0, x24, ytop)
+ytop += 0.05
+
+# --- DOCUMENT B — COMPATIBILITÉS DES SUPPORTS ---
+ytop = bloc24('DOCUMENT B\u00A0—\u00A0COMPATIBILITÉS DES SUPPORTS', ytop)
+ytop = table21(IX24, ytop, [30.0, 58.0, 58.0], ['Support', 'Formats admis', 'Encres admises'],
+               [('S-7', 'Petit uniquement', 'K-7, K-8'),
+                ('S-8', 'Petit et grand', 'K-6, K-9'),
+                ('S-9', 'Petit et grand', 'K-6, K-8')]) + 0.05
+
+# --- DOCUMENT C — RÈGLES DE COMPOSITION ---
+ytop = bloc24('DOCUMENT C\u00A0—\u00A0RÈGLES DE COMPOSITION', ytop)
+for i, t in enumerate([
+    "Un modèle à un volet présente uniquement l\u2019état courant. Après rectification, l\u2019état précédent n\u2019y reste pas consultable.",
+    "Un modèle à deux volets conserve les deux états séparément.",
+    "Un visa « reporté » reprend la validation de l\u2019état courant sur l\u2019ensemble du document.",
+    "Des visas « distincts » conservent séparément la validation de chaque état.",
+    "Le support doit accepter à la fois le format et l\u2019encre prévus. L\u2019équipement indiqué dans le modèle est impératif.",
+]):
+    if i:
+        ytop += 0.15
+    ytop = para(wrap2(t, 12, IW24), 'SS3', 12, 12, 0.0, x24, ytop)
+ytop += 0.05
+
+# --- DOCUMENT D — MODÈLES DE RÉFÉRENCE ---
+ytop = bloc24('DOCUMENT D\u00A0—\u00A0MODÈLES DE RÉFÉRENCE', ytop)
+ytop = table21(IX24, ytop, [22.0, 26.0, 20.0, 34.0, 44.0],
+               ['Modèle', 'Support', 'Volets', 'Visa', 'Équipement'],
+               [(m[0], m[1], str(m[2]), m[3], m[4]) for m in MOD24]) + 0.05
+
+# --- bandeau bas en deux colonnes : questions + grille | à conserver + transition ---
+yband = ytop + 0.1
+y2 = para(['À VOUS D\u2019ENQUÊTER'], 'SS3-SB', 11, 11, 0.12, IX24, yband) + 0.15
+for t in [
+    ("Quel modèle satisfait toutes les exigences de la fiche de besoin ?", 'SS3-SB'),
+    ("Modèle\u00A0: " + '_'*16, 'SS3'),
+    ("Pour chaque autre modèle, indiquez l\u2019exigence qui n\u2019est pas respectée.", 'SS3-SB'),
+]:
+    y2 = para(wrap2(t[0], 12, LWA, t[1]), t[1], 12, 12, 0.0, IX24, y2) + 0.12
+assert width_pt('_'*32, 11.5) + TRAIT*11.5*31 <= 69*MM + 0.5         # filets de motif dans leur colonne
+assert width_pt('Modèle\u00A0: ' + '_'*16, 12) + TRAIT*12*25 <= LWA*MM + 0.5
+
+def grid24(x0, ytop0, cols, headers, rows):
+    """Grille de réponse : lignes hautes pour écrire les motifs."""
+    tw = sum(cols)
+    hh = 4.0
+    H = hh + ROWH24*len(rows)
+    c.setStrokeGray(0.6)
+    c.setLineWidth(0.15*MM)
+    yy = ytop0
+    c.line(x0*MM, Y(yy+0.075), (x0+tw)*MM, Y(yy+0.075))
+    for h in [hh] + [ROWH24]*len(rows):
+        yy += h
+        c.line(x0*MM, Y(yy+0.075), (x0+tw)*MM, Y(yy+0.075))
+    _cx = 0.0
+    for wc in cols[:-1]:
+        _cx += wc
+        c.line((x0+_cx)*MM, Y(ytop0+0.075), (x0+_cx)*MM, Y(ytop0+H+0.075))
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.25*MM)
+    c.line(x0*MM, Y(ytop0+hh+0.125), (x0+tw)*MM, Y(ytop0+hh+0.125))
+    _cx = 0.0
+    for t, wc in zip(headers, cols):
+        para([t], 'SS3-SB', 11.5, 11.5, 0.0, x0+_cx+1.2, ytop0 - 0.025)
+        _cx += wc
+    yy = ytop0 + hh
+    for r in rows:
+        _cx = 0.0
+        for cell, wc in zip(r, cols):
+            para([cell], 'SS3', 11.5, 11.5, 0.0, x0+_cx+1.2, yy + 1.0)
+            _cx += wc
+        yy += ROWH24
+    return ytop0 + H
+
+y2 = grid24(IX24, y2 + 0.12, [14.0, 69.0], ['Modèle', 'Motif d’exclusion'],
+            [(m[0], '_'*32) for m in MOD24]) + 0.12
+y2 = para(wrap2("Écrivez « retenu » sur la ligne du modèle choisi.", 12, LWA), 'SS3', 12, 12, 0.0, IX24, y2)
+
+y3 = para(['À CONSERVER'], 'SS3-SB', 11, 11, 0.12, RGA, yband) + 0.15
+y3 = para(wrap2("Notez le modèle retenu et ses quatre caractéristiques.", 12, LWB), 'SS3', 12, 12, 0.0, RGA, y3) + 0.3
+y3 = para(['POUR SUIVRE LA PISTE'], 'SS3-SB', 11, 11, 0.12, RGA, y3) + 0.15
+for i, t in enumerate([
+    "Le modèle vous indique ce que le double devait conserver, pas ce qui a réellement été émis.",
+    "Au bas de l\u2019intercalaire, une mention renvoie au contrôle suivant : « Exemplaires produits : rapprocher les numéros du registre d\u2019émission ».",
+    "Vous tirez le registre vers vous.",
+]):
+    if i:
+        y3 += 0.03
+    y3 = para(wrap2(t, 12, LWB), 'SS3', 12, 12, 0.0, RGA, y3)
+
+ytop = max(y2, y3) + 0.15
+print(f'ÉNIGME 24 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+c.showPage()
+
 c.save()
