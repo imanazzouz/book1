@@ -4121,5 +4121,140 @@ for _f26 in ['pi\u00e8ce c', 'ex-738 est', 'faussaire', 'coupable', 'auteur',
     assert _f26 not in _scan26
 c.showPage()
 
+# ============ PAGE 32 : DOSSIER 05 — ÉNIGME 27 — QUATRE VERSIONS (verso) ============
+x27 = 12.0
+IW27 = 150.8
+
+# --- en-tête ---
+ytop = 12.0
+ytop = para(['DOSSIER 05\u00A0\u2014\u00A0LES T\u00c9MOINS DE MINUIT'], 'SS3-SB', 11, 13, 0.12, x27, ytop)
+ytop += 0.12
+ytop = para(['\u00c9NIGME 27'], 'SS3-SB', 11, 13, 0.14, x27, ytop)
+ytop += 0.06
+ytop = para(['QUATRE VERSIONS'], 'SS3-B', 20, 21, 0.015, x27, ytop)
+ytop += 0.15
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x27*MM, Y(ytop+0.125), (x27+IW27)*MM, Y(ytop+0.125))
+ytop += 0.25 + 1.6
+
+# --- introduction narrative ---
+for i, t in enumerate([
+    "\u00c0 minuit, le Bureau n\u2019\u00e9tait pas vide.",
+    "Quatre personnes ont \u00e9t\u00e9 entendues s\u00e9par\u00e9ment. Chacune se souvient d\u2019une partie de la m\u00eame sc\u00e8ne.",
+    "Vous \u00e9talez les d\u00e9positions sur la table. Les voix ne sont pas les m\u00eames. Les bruits, si.",
+    "Les six bruits se sont produits une seule fois chacun, sans simultan\u00e9it\u00e9. Une seule indication d\u2019ordre est inexacte.",
+]):
+    if i:
+        ytop += 0.8
+    ytop = para(wrap2(t, 12, IW27), 'SS3', 12, 12, 0.0, x27, ytop)
+ytop += 3.2
+
+# --- les quatre d\u00e9positions (grille 2 \u00d7 2) ---
+CW27 = (IW27 - 4.5) / 2.0
+PAD27 = 2.2
+def hcarte27(t):
+    n = len(wrap2(t, 12, CW27 - 2*PAD27))
+    return 2.2 + 3.88 + 0.35 + 4.233 + 0.95 + n*4.233 + 2.35, n
+
+def carte27(x0, ytop0, w, h, ref, nom, t):
+    lines = wrap2(t, 12, w - 2*PAD27)
+    c.setStrokeGray(0.0)
+    c.setLineWidth(0.2*MM)
+    c.rect(x0*MM, Y(ytop0+h), w*MM, h*MM, stroke=1, fill=0)
+    y = ytop0 + 2.2
+    y = para([ref], 'SS3-SB', 11, 11, 0.12, x0+PAD27, y)
+    y += 0.35
+    y = para([nom], 'SS3-SB', 12, 12, 0.0, x0+PAD27, y)
+    y += 0.30
+    c.setStrokeGray(0.0)
+    c.setLineWidth(0.1*MM)
+    c.line((x0+PAD27)*MM, Y(y+0.05), (x0+w-PAD27)*MM, Y(y+0.05))
+    y += 0.05 + 0.60
+    y = para(lines, 'SS3', 12, 12, 0.0, x0+PAD27, y)
+    assert y <= ytop0 + h + 0.01, (ref, y - ytop0, h)
+    return ytop0 + h
+
+DEP27 = [
+    ('D\u00c9POSITION 01', 'AGN\u00c8S BOREL',
+     "\u00ab\u00a0La cloche avait d\u00e9j\u00e0 sonn\u00e9 quand j\u2019ai entendu le verrou. Quant au t\u00e9l\u00e9phone, je suis certaine qu\u2019il a sonn\u00e9 avant les pas dans le couloir.\u00a0\u00bb"),
+    ('D\u00c9POSITION 02', 'SALOM\u00c9 RIVET',
+     "\u00ab\u00a0Les pas\u00a0? Oui, je m\u2019en souviens. Le verrou avait claqu\u00e9 avant. Et la cloche avait sonn\u00e9 avant le t\u00e9l\u00e9phone. L\u00e0-dessus, je n\u2019ai aucun doute.\u00a0\u00bb"),
+    ('D\u00c9POSITION 03', 'VICTOR LENOIR',
+     "\u00ab\u00a0Le t\u00e9l\u00e9phone a sonn\u00e9 avant que le verrou ne claque. Je me rappelle aussi l\u2019ascenseur\u00a0: je l\u2019ai entendu juste apr\u00e8s les pas, sans aucun autre bruit entre les deux.\u00a0\u00bb"),
+    ('D\u00c9POSITION 04', 'CAMILLE',
+     "\u00ab\u00a0J\u2019ai entendu le verrou, puis le t\u00e9l\u00e9phone, dans cet ordre. Le dernier bruit, c\u2019\u00e9tait du verre qui se brisait. L\u2019ascenseur s\u2019\u00e9tait d\u00e9j\u00e0 fait entendre.\u00a0\u00bb"),
+]
+_hc = [hcarte27(d[2]) for d in DEP27]
+_hrow1 = max(_hc[0][0], _hc[1][0])
+_hrow2 = max(_hc[2][0], _hc[3][0])
+ytop = carte27(x27, ytop, CW27, _hrow1, *DEP27[0])
+carte27(x27+CW27+4.5, ytop-_hrow1, CW27, _hrow1, *DEP27[1])
+ytop += 4.5
+ytop = carte27(x27, ytop, CW27, _hrow2, *DEP27[2])
+carte27(x27+CW27+4.5, ytop-_hrow2, CW27, _hrow2, *DEP27[3])
+ytop += 5.0
+
+# --- reconstitution ---
+ytop = bloc25(x27, IW27, ['RECONSTITUEZ LA SC\u00c8NE'], ytop)
+ytop += 0.8
+ytop = para(wrap2("Quels t\u00e9moins se contredisent directement\u00a0?", 12, IW27, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, x27, ytop)
+ytop += 0.5
+champr([('_'*20, TRAIT), (' et ', 0.0), ('_'*20, TRAIT)], ytop, x27)
+ytop += 4.2
+ytop += 1.2
+ytop = para(wrap2("Reconstituez les deux chronologies compatibles avec les autres indications.", 12, IW27, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, x27, ytop)
+ytop += 0.9
+ytop = para(wrap2("Utilisez les codes suivants\u00a0:", 12, IW27), 'SS3', 12, 12, 0.0, x27, ytop)
+ytop += 0.4
+for _l27 in (('CL\u00a0: cloche', 'VE\u00a0: verrou', 'T\u00c9\u00a0: t\u00e9l\u00e9phone'),
+             ('PA\u00a0: pas', 'AS\u00a0: ascenseur', 'VR\u00a0: verre bris\u00e9')):
+    for _cx27, _it27 in zip((x27, x27+52.0, x27+104.0), _l27):
+        para([_it27], 'SS3', 12, 12, 0.0, _cx27, ytop)
+    ytop += 4.233 + 0.3
+ytop += 2.7
+
+def fleche27(x1, x2, ym):
+    c.setStrokeGray(0.0)
+    c.setLineWidth(0.25*MM)
+    c.line(x1*MM, Y(ym), (x2-1.9)*MM, Y(ym))
+    c.line((x2-1.9)*MM, Y(ym+1.25), x2*MM, Y(ym))
+    c.line((x2-1.9)*MM, Y(ym-1.25), x2*MM, Y(ym))
+
+CASE_L, CASE_H, FL_L = 17.5, 10.0, 6.9
+def chrono27(x0, ytop0, lettre):
+    stext(lettre, 'SS3-SB', 12, 0.02, x0+1.2, ytop0 + 7.1)
+    bx = x0 + 6.5
+    for k in range(6):
+        c.setStrokeGray(0.0)
+        c.setLineWidth(0.2*MM)
+        c.rect(bx*MM, Y(ytop0+CASE_H), CASE_L*MM, CASE_H*MM, stroke=1, fill=0)
+        if k < 5:
+            fleche27(bx+CASE_L+0.4, bx+CASE_L+FL_L-0.4, ytop0+CASE_H/2.0)
+        bx += CASE_L + FL_L
+    assert bx - FL_L <= x0 + IW27 + 0.01, bx
+    return ytop0 + CASE_H
+
+ytop = chrono27(x27, ytop, 'A')
+ytop += 6.5
+ytop = chrono27(x27, ytop, 'B')
+ytop += 3.2
+
+ytop = para(wrap2("Peut-on d\u00e9j\u00e0 d\u00e9terminer quelle version est inexacte\u00a0? Justifiez votre r\u00e9ponse dans votre carnet.", 12, IW27, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, x27, ytop)
+
+# --- transition ---
+ytop += 2.2
+c.setStrokeGray(0.4)
+c.setLineWidth(0.15*MM)
+c.line(x27*MM, Y(ytop+0.075), (x27+IW27)*MM, Y(ytop+0.075))
+ytop += 0.15 + 2.2
+ytop = para(wrap2("Le gardien, lui, affirme avoir travers\u00e9 le couloir cette nuit-l\u00e0.", 12, IW27), 'SS3', 12, 12, 0.0, x27, ytop)
+ytop += 0.35
+ytop = para(wrap2("Vous d\u00e9pliez le plan du b\u00e2timent.", 12, IW27), 'SS3', 12, 12, 0.0, x27, ytop)
+
+print(f'\u00c9NIGME 27 : fin du contenu \u00e0 {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+assert len(wrap2(DEP27[2][2], 12, CW27 - 2*PAD27)) == _hc[2][1]
+c.showPage()
 
 c.save()
