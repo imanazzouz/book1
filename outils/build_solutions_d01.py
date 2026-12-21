@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Solutions — Dossiers 01 à 03 — Énigmes 01 à 19.
-Document de solutions SÉPARÉ du livre de jeu (21 pages, 177,8 × 254 mm).
+"""Solutions — Dossiers 01 à 04 — Énigmes 01 à 26.
+Document de solutions SÉPARÉ du livre de jeu (28 pages, 177,8 × 254 mm).
 Couverture + solutions 01 à 06 (dossier 01) + séparation + solutions 07 à 12
-(dossier 02) + solutions 13 à 19 (dossier 03).
+(dossier 02) + solutions 13 à 19 (dossier 03) + solutions 20 à 26 (dossier 04).
 Génère pages/solutions/solutions-dossier-01.pdf (fichier unique regroupé).
 """
 import os
@@ -26,7 +26,7 @@ OUT = '/home/user/book1/pages/solutions/solutions-dossier-01.pdf'
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 
 c = canvas.Canvas(OUT, pagesize=(W, H))
-c.setTitle('Solutions — Dossiers 01 à 03 — Énigmes 01 à 19')
+c.setTitle('Solutions — Dossiers 01 à 04 — Énigmes 01 à 26')
 c.setFillColorRGB(1, 1, 1)
 c.rect(0, 0, W, H, stroke=0, fill=1)
 c.setFillColorRGB(0, 0, 0)
@@ -170,7 +170,7 @@ xr = 15.0
 y = 12.0
 y = para(['SOLUTIONS'], 'SS3-B', 20, 24, 0.015, xr, y)
 y += 2.5
-y = para(['Dossiers 01 à 03 — Énigmes 01 à 19'], 'SS3-SB', 14, 17, 0.10, xr, y)
+y = para(['Dossiers 01 à 04 — Énigmes 01 à 26'], 'SS3-SB', 14, 17, 0.10, xr, y)
 y += 2.0
 c.setStrokeGray(0.4)
 c.setLineWidth(0.2 * MM)
@@ -182,11 +182,11 @@ y = para(['AVERTISSEMENT'], 'SS3-SB', 12, 14, 0.08, xr, y)
 y += 1.2
 box_top = y
 y += 2.5
-y = prose('Ce document révèle les réponses et le raisonnement des dix-neuf énigmes des dossiers 01 à 03.', xr + 2.5, y)
+y = prose('Ce document révèle les réponses et le raisonnement des vingt-six énigmes des dossiers 01 à 04.', xr + 2.5, y)
 y += 2.0
 y = prose('Consultez uniquement la solution dont vous avez besoin : les suivantes peuvent dévoiler des éléments que vous n’avez pas encore découverts.', xr + 2.5, y)
 y += 2.0
-y = prose('Ce corrigé est indépendant du livre de jeu. Il ne contient pas les solutions des énigmes 20 à 40.', xr + 2.5, y)
+y = prose('Ce corrigé est indépendant du livre de jeu. Il ne contient pas les solutions des énigmes 27 à 40.', xr + 2.5, y)
 y += 2.5
 c.setStrokeGray(0.4)
 c.setLineWidth(0.25 * MM)
@@ -1222,6 +1222,480 @@ for t in ['Jour : J−1.',
           'Document à rechercher : fiche de fabrication du double.']:
     y = para([t], 'SS3', 12, LL, 0.0, xr, y)
 print(f'PAGE 21 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+
+# =====================================================================
+# D4HEAD — en-tête des pages du dossier 04 (ajout : énigmes 20 à 26)
+# =====================================================================
+D4HEAD = 'SOLUTIONS — DOSSIER 04 — L’ATELIER DES FAUX'
+
+
+def tablew(x, y, cols, rows, size=11.5, lh_pt=12.5):
+    """Tableau à cellules multi-lignes (texte 11,5 pt), hauteur de ligne adaptée."""
+    pad = 0.25
+    lh = lh_pt * MMp
+    tw = sum(cols)
+    data = []
+    for i, row in enumerate(rows):
+        font = 'SS3-SB' if i == 0 else 'SS3'
+        lines = [wrap(str(cell), size, cols[j] - 4.0, font) for j, cell in enumerate(row)]
+        n = max(len(ls) for ls in lines)
+        data.append((font, lines, n * lh + 2 * pad))
+    total_h = sum(d[2] for d in data)
+    tab_top = y
+    yy = tab_top
+    for i, (font, lines, h) in enumerate(data):
+        cx = x
+        for j, ls in enumerate(lines):
+            para(ls, font, size, lh_pt, 0.0, cx + 2.0, yy + pad)
+            cx += cols[j]
+        yy += h
+        if i < len(data) - 1:
+            c.setStrokeGray(0.4 if i == 0 else 0.6)
+            c.setLineWidth((0.25 if i == 0 else 0.15) * MM)
+            c.line(x * MM, Y(yy), (x + tw) * MM, Y(yy))
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.2 * MM)
+    c.rect(x * MM, Y(tab_top + total_h), tw * MM, total_h * MM, stroke=1, fill=0)
+    cx = x
+    for wcol in cols[:-1]:
+        cx += wcol
+        c.setStrokeGray(0.6)
+        c.setLineWidth(0.15 * MM)
+        c.line(cx * MM, Y(tab_top), cx * MM, Y(tab_top + total_h))
+    return tab_top + total_h
+
+
+# =====================================================================
+# PAGE 22 — ÉNIGME 20 (verso) — interlignes resserrés (page dense)
+# =====================================================================
+xv = 12.0
+LP, LL = 13.5, 13.0
+y = entete(xv, 'ÉNIGME 20', 'LES TAMPONS INVERSÉS', head=D4HEAD)
+
+y = rubrique('RÉPONSE', y, xv)
+y = para(['L’empreinte D ne correspond à aucun modèle par simple rotation.'], 'SS3', 12, LP, 0.0, xv, y)
+y += 0.15
+y = prose('Sa disposition correspond à une image réfléchie du modèle M1, éventuellement tournée.', xv, y, lh=LP)
+y += 1.0
+
+y = rubrique('RAISONNEMENT', y, xv)
+y = para(['Il faut comparer les trois marques ensemble :'], 'SS3', 12, LP, 0.0, xv, y)
+y += 0.15
+y = bullets(['le disque plein ;', 'l’anneau simple ;', 'le double anneau.'], xv, y, lh=LL, gap=0.02)
+y += 0.3
+y = prose('Une rotation change leur orientation sur la feuille, mais conserve les écarts et l’ordre circulaire des marques.', xv, y, lh=LP)
+y += 0.15
+y = prose('On peut commencer par aligner mentalement les disques pleins. Les deux autres marques doivent alors coïncider simultanément.', xv, y, lh=LP)
+y += 0.15
+y = para(['Les cinq empreintes conformes se rattachent aux modèles suivants :'], 'SS3', 12, LP, 0.0, xv, y)
+y += 0.4
+y = tablew(xv, y, [30.0, 30.0, 90.8], [('Empreinte', 'Modèle', 'Rotation horaire du modèle'),
+                                      ('A', 'M2', '90°'),
+                                      ('B', 'M1', '135°'),
+                                      ('C', 'M3', '225°'),
+                                      ('E', 'M2', '315°'),
+                                      ('F', 'M3', '45°')])
+y += 0.5
+y = prose('Aucune rotation de M1, M2 ou M3 ne permet de retrouver D.', xv, y, lh=LP)
+y += 0.15
+y = para(['Pour M1, en partant du disque plein dans le sens horaire :'], 'SS3', 12, LP, 0.0, xv, y)
+y += 0.15
+y = bullets(['l’anneau simple se situe deux intervalles plus loin ;',
+             'le double anneau se situe cinq intervalles plus loin.'], xv, y, lh=LL, gap=0.02)
+y += 0.3
+y = prose('Dans D, ces positions relatives deviennent respectivement six et trois intervalles. Cette disposition est celle d’une réflexion, pas d’une simple rotation.', xv, y, lh=LP)
+y += 1.0
+
+y = rubrique('CE QUE L’ON PEUT CONCLURE', y, xv)
+y = prose('D est incompatible avec les modèles admis par la règle de rotation.', xv, y, lh=LP)
+y += 0.15
+y = prose('Cette anomalie ne suffit pas à identifier le procédé physique qui l’a produite, une machine ou un opérateur.', xv, y, lh=LP)
+y += 0.15
+y = prose('Tous les dessins représentent des empreintes vues du côté imprimé : il ne faut pas introduire une inversion supplémentaire liée à la face d’un tampon.', xv, y, lh=LP)
+y += 1.0
+
+y = rubrique('À CONSERVER', y, xv)
+for t in ['Empreinte : D.',
+          'Modèle de comparaison : M1.',
+          'Anomalie : disposition réfléchie, non explicable par rotation seule.']:
+    y = para([t], 'SS3', 12, LL, 0.0, xv, y)
+print(f'PAGE 22 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 23 — ÉNIGME 21 (recto)
+# =====================================================================
+xr = 15.0
+y = entete(xr, 'ÉNIGME 21', 'L’ENCRE ET LA DATE', head=D4HEAD)
+
+y = rubrique('RÉPONSE', y, xr)
+for t in ['Lot d’encre : K-8.',
+          'Équipement : P-3.',
+          'Première production possible : J−1 — 10 h 30.']:
+    y = para([t], 'SS3', 12, LP, 0.0, xr, y)
+y += 0.15
+y = prose('La date déclarée sur E-17, J−2 à 17 h 20, est incompatible avec les relevés.', xr, y, lh=LP)
+y += 1.0
+
+y = rubrique('RAISONNEMENT', y, xr)
+y = para(['1. Identifier l’encre.'], 'SS3', 12, LP, 0.0, xr, y)
+y += 0.15
+y = para(['Les résultats sont :'], 'SS3', 12, LP, 0.0, xr, y)
+y += 0.15
+y = bullets(['contrôle A : stable ;', 'contrôle B : double liseré.'], xr, y, lh=LL, gap=0.02)
+y += 0.3
+y = prose('Seul K-8 réunit ces deux caractéristiques.', xr, y, lh=LP)
+y += 0.4
+y = para(['2. Identifier l’équipement.'], 'SS3', 12, LP, 0.0, xr, y)
+y += 0.15
+for t in ['P-1 accepte le grand format, mais pas K-8.',
+          'P-2 accepte K-8, mais seulement le petit format.',
+          'Seul P-3 accepte à la fois K-8 et le grand format.']:
+    y = prose(t, xr, y, lh=LP)
+    y += 0.15
+y += 0.25
+y = para(['3. Croiser les disponibilités.'], 'SS3', 12, LP, 0.0, xr, y)
+y += 0.15
+for t in ['La livraison de K-8 à J−3, à 15 h, ne suffit pas : son emploi n’est autorisé qu’à J−2, à 09 h.',
+          'Mais P-3 est démonté de J−2 à 08 h jusqu’à J−1 à 10 h 30.',
+          'La production ne devient donc possible qu’à la remise en service de P-3, à J−1 à 10 h 30.']:
+    y = prose(t, xr, y, lh=LP)
+    y += 0.15
+y += 0.25
+y = para(['4. Comparer les dates.'], 'SS3', 12, LP, 0.0, xr, y)
+y += 0.15
+y = prose('La date déclarée, J−2 à 17 h 20, se situe pendant l’indisponibilité de P-3.', xr, y, lh=LP)
+y += 0.15
+y = prose('Elle ne peut pas être la date de production de l’épreuve dans le circuit décrit.', xr, y, lh=LP)
+y += 1.0
+
+y = rubrique('CE QUE L’ON PEUT CONCLURE', y, xr)
+y = prose('La date déclarée n’est pas compatible avec les conditions matérielles documentées.', xr, y, lh=LP)
+y += 0.15
+y = prose('J−1 à 10 h 30 est une borne de production possible, pas la date effective de fabrication.', xr, y, lh=LP)
+y += 0.15
+y = prose('À ce stade, le lien matériel entre E-17 et un exemplaire précis n’est pas encore établi.', xr, y, lh=LP)
+y += 1.0
+
+y = rubrique('À CONSERVER', y, xr)
+for t in ['Épreuve : E-17.',
+          'Encre : K-8.',
+          'Équipement : P-3.',
+          'Première production possible : J−1 — 10 h 30.',
+          'Date déclarée incompatible : J−2 — 17 h 20.']:
+    y = para([t], 'SS3', 12, LL, 0.0, xr, y)
+print(f'PAGE 23 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 24 — ÉNIGME 22 (verso)
+# =====================================================================
+xv = 12.0
+y = entete(xv, 'ÉNIGME 22', 'LES COMMANDES CLASSÉES', head=D4HEAD)
+
+y = rubrique('RÉPONSE', y, xv)
+y = tablew(xv, y, [16.0, 27.0, 107.8], [('Rang', 'Facture', 'Objet'),
+                                        ('1', 'F-175', 'Visserie de fixation'),
+                                        ('2', 'F-318', 'Papier grand format'),
+                                        ('3', 'F-604', 'Encre K-8'),
+                                        ('4', 'F-257', 'Kit de remise en état P-3'),
+                                        ('5', 'F-842', 'Plaque de protection'),
+                                        ('6', 'F-931', 'Rubans d’entraînement'),
+                                        ('7', 'F-486', 'Matrice de contrôle'),
+                                        ('8', 'F-752', 'Contrôle d’atelier')])
+y += 0.5
+y = para(['La facture demandée est F-257.'], 'SS3', 12, LP, 0.0, xv, y)
+y += 0.15
+y = para(['Elle correspond à la commande Q-47.'], 'SS3', 12, LP, 0.0, xv, y)
+y += 1.0
+
+y = rubrique('RAISONNEMENT', y, xv)
+y = prose('La position du kit permet de bloquer le classement.', xv, y, lh=LP)
+y += 0.15
+y = para(['Avant le kit doivent se trouver :'], 'SS3', 12, LP, 0.0, xv, y)
+y += 0.15
+y = bullets(['l’encre, immédiatement avant lui ;',
+             'le papier, avant l’encre ;',
+             'la visserie, avant le papier.'], xv, y, lh=LL, gap=0.02)
+y += 0.3
+y = prose('Le kit ne peut donc pas être placé avant le quatrième rang.', xv, y, lh=LP)
+y += 0.15
+y = para(['Après le kit doivent se trouver :'], 'SS3', 12, LP, 0.0, xv, y)
+y += 0.15
+y = bullets(['deux factures intermédiaires ;',
+             'la matrice ;',
+             'le contrôle d’atelier, après la matrice.'], xv, y, lh=LL, gap=0.02)
+y += 0.3
+y = prose('Il faut donc au moins quatre rangs après le kit.', xv, y, lh=LP)
+y += 0.15
+y = prose('Dans un lot de huit factures, le kit ne peut pas être placé après le quatrième rang.', xv, y, lh=LP)
+y += 0.15
+y = prose('Il occupe nécessairement le rang 4.', xv, y, lh=LP)
+y += 0.15
+y = prose('L’encre est donc au rang 3. Le papier et la visserie occupent les rangs 2 et 1.', xv, y, lh=LP)
+y += 0.15
+y = prose('La matrice est au rang 7, puisque deux factures la séparent du kit. Le contrôle occupe le rang 8.', xv, y, lh=LP)
+y += 0.15
+y = prose('Les rangs 5 et 6 reviennent à la plaque et aux rubans. La plaque précédant les rubans, leur ordre est fixé.', xv, y, lh=LP)
+y += 0.15
+y = prose('Le renvoi demande le quatrième rang : F-257, commande Q-47.', xv, y, lh=LP)
+y += 1.0
+
+y = rubrique('CE QUE L’ON PEUT CONCLURE', y, xv)
+y = prose('La commande à examiner est identifiée.', xv, y, lh=LP)
+y += 0.15
+y = prose('Ce classement ne prouve ni l’ordre des livraisons ni l’utilisation effective du matériel.', xv, y, lh=LP)
+y += 1.0
+
+y = rubrique('À CONSERVER', y, xv)
+for t in ['Le classement complet.',
+          'Facture retenue : F-257.',
+          'Commande : Q-47.']:
+    y = para([t], 'SS3', 12, LL, 0.0, xv, y)
+print(f'PAGE 24 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 25 — ÉNIGME 23 (recto)
+# =====================================================================
+xr = 15.0
+y = entete(xr, 'ÉNIGME 23', 'LES COMMANDES DOUBLES', head=D4HEAD)
+
+y = rubrique('RÉPONSE', y, xr)
+y = para(['Les pièces actives à la clôture sont A, D et E.'], 'SS3', 12, LP, 0.0, xr, y)
+y += 0.15
+y = prose('Les pièces incompatibles sont A et E : elles concernent toutes deux la ligne L1, mais indiquent respectivement un et deux kits de remise en état P-3.', xr, y, lh=LP)
+y += 1.0
+
+y = rubrique('RAISONNEMENT', y, xr)
+y = prose('Il faut reconstruire les statuts à la clôture.', xr, y, lh=LP)
+y += 0.4
+y = tablew(xr, y, [16.0, 42.0, 92.8], [('Pièce', 'Statut à la clôture', 'Justification'),
+                                        ('A', 'Active', 'Admission sans remplacement enregistré.'),
+                                        ('B', 'Copie de consultation', 'Reproduction de A, sans admission distincte.'),
+                                        ('C', 'Remplacée', 'D lui a été explicitement substituée.'),
+                                        ('D', 'Active', 'Admission et substitution à C.'),
+                                        ('E', 'Active', 'Admission sans substitution à A.'),
+                                        ('F', 'Brouillon', 'Aucune admission.')])
+y += 0.5
+y = prose('Un indice supérieur ne remplace pas automatiquement une pièce précédente.', xr, y, lh=LP)
+y += 0.15
+y = prose('E porte l’indice 02, mais aucune substitution à A n’est enregistrée. A reste donc active en même temps que E.', xr, y, lh=LP)
+y += 0.15
+y = prose('Les quantités sont des totaux, et non des suppléments. Les deux instructions ne peuvent pas être conciliées sur la même ligne.', xr, y, lh=LP)
+y += 1.0
+
+y = rubrique('POURQUOI LES AUTRES CAS SONT DIFFÉRENTS', y, xr)
+for l1, l2 in [('A et B :', 'B est une copie de consultation, pas une seconde instruction active.'),
+               ('C et D :', 'la substitution est explicite. La différence de quantité relève d’un remplacement enregistré.'),
+               ('E et F :', 'F n’est pas admise. Son indice 03 ne lui donne aucun effet.')]:
+    y = para([l1], 'SS3-SB', 12, LL, 0.0, xr + 4.0, y)
+    y = prose(l2, xr + 4.0, y, lh=LL)
+    y += 0.3
+y += 0.4
+
+y = rubrique('CE QUE L’ON PEUT CONCLURE', y, xr)
+y = prose('Le dossier conserve deux instructions actives incompatibles pour L1.', xr, y, lh=LP)
+y += 0.15
+y = prose('Pour remplacer régulièrement A par E, une substitution explicite aurait dû être enregistrée.', xr, y, lh=LP)
+y += 0.15
+y = prose('Ces documents ne prouvent pas que deux kits ont été livrés ou utilisés.', xr, y, lh=LP)
+y += 1.0
+
+y = rubrique('À CONSERVER', y, xr)
+for t in ['Commande : Q-47.',
+          'Pièces incompatibles : A et E.',
+          'Ligne : L1.',
+          'Quantités totales : 1 et 2.',
+          'Opération absente : substitution explicite de E à A.']:
+    y = para([t], 'SS3', 12, LL, 0.0, xr, y)
+print(f'PAGE 25 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 26 — ÉNIGME 24 (verso)
+# =====================================================================
+xv = 12.0
+y = entete(xv, 'ÉNIGME 24', 'LE MODÈLE ORIGINAL', head=D4HEAD)
+
+y = rubrique('RÉPONSE', y, xv)
+y = para(['Le modèle à retenir est M-E.'], 'SS3', 12, LP, 0.0, xv, y)
+y += 0.15
+y = para(['Ses caractéristiques sont :'], 'SS3', 12, LP, 0.0, xv, y)
+y += 0.15
+y = bullets(['support S-9 ;', 'deux volets ;', 'visas distincts ;', 'équipement P-3.'], xv, y, lh=LL, gap=0.02)
+y += 1.0
+
+y = rubrique('RAISONNEMENT', y, xv)
+y = prose('Le besoin impose de conserver l’état précédent et l’état rectifié. Il faut donc deux volets.', xv, y, lh=LP)
+y += 0.15
+y = prose('Il impose aussi de conserver la validation propre à chaque état. Il faut donc des visas distincts : un visa reporté ne suffit pas.', xv, y, lh=LP)
+y += 0.15
+y = para(['Le support doit accepter simultanément le grand format et l’encre K-8 :'], 'SS3', 12, LP, 0.0, xv, y)
+y += 0.15
+y = bullets(['S-7 accepte K-8, mais pas le grand format ;',
+             'S-8 accepte le grand format, mais pas K-8 ;',
+             'seul S-9 accepte les deux.'], xv, y, lh=LL, gap=0.02)
+y += 0.3
+y = prose('Enfin, l’équipement prévu est P-3.', xv, y, lh=LP)
+y += 1.0
+
+y = rubrique('TABLEAU D’EXCLUSION', y, xv)
+y = tablew(xv, y, [24.0, 126.8], [('Modèle', 'Conclusion'),
+                                   ('M-A', 'Exclu : S-8 n’accepte pas K-8.'),
+                                   ('M-B', 'Exclu : un seul volet ne conserve pas les deux états.'),
+                                   ('M-C', 'Exclu : un visa reporté ne conserve pas séparément leurs validations.'),
+                                   ('M-D', 'Exclu : l’équipement indiqué est P-2 au lieu de P-3.'),
+                                   ('M-E', 'Retenu : toutes les exigences sont respectées.'),
+                                   ('M-F', 'Exclu : S-7 n’accepte pas le grand format.')])
+y += 1.0
+
+y = rubrique('CE QUE L’ON PEUT CONCLURE', y, xv)
+y = prose('M-E est le modèle de référence applicable au besoin décrit.', xv, y, lh=LP)
+y += 0.15
+y = prose('Cela ne prouve pas qu’il a réellement été respecté lors de la production d’un exemplaire.', xv, y, lh=LP)
+y += 0.15
+y = prose('La mention imprimée d’un modèle ne garantit ni la conformité du document ni l’authenticité de son contenu.', xv, y, lh=LP)
+y += 1.0
+
+y = rubrique('À CONSERVER', y, xv)
+y = para(['M-E : S-9, deux volets, visas distincts, P-3.'], 'SS3', 12, LL, 0.0, xv, y)
+print(f'PAGE 26 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 27 — ÉNIGME 25 (recto)
+# =====================================================================
+xr = 15.0
+y = entete(xr, 'ÉNIGME 25', 'LE NUMÉRO DE TROP', head=D4HEAD)
+
+y = rubrique('RÉPONSE', y, xr)
+y = para(['La pièce C porte une mention injustifiée.'], 'SS3', 12, LP, 0.0, xr, y)
+y += 0.15
+y = para(['Son numéro est EX-738.'], 'SS3', 12, LP, 0.0, xr, y)
+y += 0.15
+y = prose('Elle affiche « Admis à l’émission », alors que seule sa réservation est enregistrée.', xr, y, lh=LP)
+y += 1.0
+
+y = rubrique('RAISONNEMENT', y, xr)
+y = prose('Il faut reconstruire les statuts après l’opération 07.', xr, y, lh=LP)
+y += 0.4
+y = tablew(xr, y, [15.0, 24.0, 111.8], [('Pièce', 'Numéro', 'Vérification'),
+                                         ('A', 'EX-736', 'Admission explicite à l’opération 04.'),
+                                         ('B', 'EX-731', 'Copie de consultation autorisée à l’opération 05.'),
+                                         ('C', 'EX-738', 'Réservation seulement : aucune admission.'),
+                                         ('D', 'EX-733', 'Annulé à l’opération 04 ; conservation autorisée comme archive.'),
+                                         ('E', 'EX-734', 'Admis, puis suspendu ; suspension levée à l’opération 06.'),
+                                         ('F', 'EX-731', 'Admission enregistrée à l’opération 02.')])
+y += 1.0
+
+y = rubrique('POURQUOI LES AUTRES SITUATIONS SONT RÉGULIÈRES', y, xr)
+for t in ['B et F portent le même numéro, mais pas le même statut : B est une copie autorisée de l’exemplaire admis.',
+          'D est annulée, mais porte bien la mention « Annulé — archive ». Sa conservation est permise.',
+          'E a été suspendue, mais cette suspension a ensuite été levée.',
+          'EX-736 est un remplacement explicitement admis. Son absence de la première liste d’admission n’est donc pas une anomalie.']:
+    y = prose(t, xr, y, lh=LP)
+    y += 0.15
+y += 0.6
+
+y = rubrique('CE QUE L’ON PEUT CONCLURE', y, xr)
+y = prose('EX-738 revendique une admission que le registre complet ne lui accorde pas.', xr, y, lh=LP)
+y += 0.15
+y = prose('La réservation d’un numéro ne vaut pas autorisation d’émission.', xr, y, lh=LP)
+y += 0.15
+y = prose('Cela ne prouve pas que le feuillet a quitté l’atelier ni qu’il a été distribué.', xr, y, lh=LP)
+y += 1.0
+
+y = rubrique('À CONSERVER', y, xr)
+for t in ['Pièce : C.',
+          'Numéro : EX-738.',
+          'Mention injustifiée : « Admis à l’émission ».',
+          'Opération enregistrée : réservation.',
+          'Autorisation absente : admission à l’émission.']:
+    y = para([t], 'SS3', 12, LL, 0.0, xr, y)
+print(f'PAGE 27 : fin du contenu à {y:.1f} mm (limite 239 mm)')
+assert y <= 238.5
+c.showPage()
+
+# =====================================================================
+# PAGE 28 — ÉNIGME 26 (verso) — page dense : interlignes et espaces resserrés
+# =====================================================================
+xv = 12.0
+LP6, LL6 = 12.7, 12.5
+y = entete(xv, 'ÉNIGME 26', 'LA PREUVE MATÉRIELLE', head=D4HEAD)
+
+y = rubrique('RÉPONSE', y, xv)
+y = prose('EX-738 présente un état modifié accompagné d’une validation reprise de l’état antérieur, et non d’une validation indépendante.', xv, y, lh=LP6)
+y += 0.06
+y = prose('Il revendique pourtant la conformité à cet état antérieur, le respect du modèle M-E et une admission non enregistrée.', xv, y, lh=LP6)
+y += 0.06
+y = prose('Sa production dans le circuit décrit ne peut pas être antérieure à J−1, à 10 h 30.', xv, y, lh=LP6)
+y += 0.06
+y = prose('Agnès Borel et Victor Lenoir possèdent chacun les trois habilitations du circuit normal. Cela ne permet pas de désigner l’auteur.', xv, y, lh=LP6)
+y += 0.5
+
+y = rubrique('RAISONNEMENT', y, xv)
+y = para(['1. Relier les pièces.'], 'SS3-SB', 12, LL6, 0.0, xv, y)
+y += 0.02
+y = prose('Le contrôle matériel établit que la zone E-17 appartient à la même feuille que EX-738.', xv, y, lh=LP6)
+y += 0.06
+y = prose('Les résultats de l’énigme 21 s’appliquent donc au feuillet : K-8, grand format, P-3, avec une première production possible à J−1 à 10 h 30.', xv, y, lh=LP6)
+y += 0.06
+y = prose('La date déclarée de J−2 à 17 h 20 reste incompatible avec ces conditions.', xv, y, lh=LP6)
+y += 0.15
+y = para(['2. Examiner la validation.'], 'SS3-SB', 12, LL6, 0.0, xv, y)
+y += 0.02
+y = prose('Le premier volet reprend la naissance au 14 mars 1987 ; le second porte le 14 mars 1997.', xv, y, lh=LP6)
+y += 0.06
+y = prose('La validation du premier état est reproduite sur le second. Elle ne constitue pas une validation indépendante de la donnée modifiée.', xv, y, lh=LP6)
+y += 0.06
+y = prose('M-E exige pourtant des validations distinctes. Le feuillet ne respecte donc pas cette condition, malgré sa référence imprimée.', xv, y, lh=LP6)
+y += 0.06
+y = prose('La mention « Double conforme à l’état antérieur » est également incompatible avec la donnée modifiée.', xv, y, lh=LP6)
+y += 0.15
+y = para(['3. Contrôler l’admission.'], 'SS3-SB', 12, LL6, 0.0, xv, y)
+y += 0.02
+y = prose('Le registre de l’énigme 25 réserve EX-738, mais ne l’admet jamais à l’émission.', xv, y, lh=LP6)
+y += 0.06
+y = prose('Le feuillet revendique ainsi une autorisation absente du registre.', xv, y, lh=LP6)
+y += 0.15
+y = para(['4. Situer l’empreinte.'], 'SS3-SB', 12, LL6, 0.0, xv, y)
+y += 0.02
+y = prose('L’empreinte D relie au même feuillet l’anomalie géométrique de l’énigme 20. Elle ne suffit pas à expliquer le mécanisme de l’inversion.', xv, y, lh=LP6)
+y += 0.15
+y = para(['5. Croiser les habilitations.'], 'SS3-SB', 12, LL6, 0.0, xv, y)
+y += 0.02
+y = prose('Seuls Agnès Borel et Victor Lenoir possèdent PROD, REPORT et ÉMISSION.', xv, y, lh=LP6)
+y += 0.06
+for t in ['Salomé Rivet ne possède pas REPORT.',
+          'Camille ne possède pas ÉMISSION.',
+          'Nora ne possède pas PROD.']:
+    y = para([t], 'SS3', 12, LL6, 0.0, xv + 4.0, y)
+y += 0.5
+
+y = rubrique('PORTÉE DE LA PREUVE', y, xv)
+y = prose('La chaîne établit une reproduction altérée présentée comme régulièrement validée et admise.', xv, y, lh=LP6)
+y += 0.06
+y = prose('Elle ne désigne pas l’auteur : une capacité d’intervention ne prouve pas son exercice. Une action collective ou hors du circuit normal n’est pas exclue.', xv, y, lh=LP6)
+y += 0.06
+y = prose('La contradiction de Q-47 ne prouve toujours pas une livraison supplémentaire.', xv, y, lh=LP6)
+y += 0.5
+
+y = rubrique('À CONSERVER', y, xv)
+for t in ['EX-738 : état modifié, validation reportée, conformité et admission injustifiées.',
+          'P-3 ; production possible à partir de J−1 — 10 h 30.',
+          'Profils disposant des trois habilitations : Agnès Borel et Victor Lenoir.',
+          'Responsabilité : non établie.']:
+    y = para([t], 'SS3', 12, LL6, 0.0, xv, y)
+print(f'PAGE 28 : fin du contenu à {y:.1f} mm (limite 239 mm)')
 assert y <= 238.5
 c.showPage()
 
