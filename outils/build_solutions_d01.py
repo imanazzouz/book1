@@ -1682,7 +1682,7 @@ for t in ['Salomé Rivet ne possède pas REPORT.',
 y += 0.5
 
 y = rubrique('PORTÉE DE LA PREUVE', y, xv)
-y = prose('La chaîne établit une reproduction altérée présentée comme régulièrement validée et admise.', xv, y, lh=LP6)
+y = prose('La chaîne établit une reproduction altérée présentée comme un double régulièrement validé.', xv, y, lh=LP6)
 y += 0.06
 y = prose('Elle ne désigne pas l’auteur : une capacité d’intervention ne prouve pas son exercice. Une action collective ou hors du circuit normal n’est pas exclue.', xv, y, lh=LP6)
 y += 0.06
