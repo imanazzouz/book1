@@ -4396,4 +4396,141 @@ assert ytop <= 238.5, ytop
 assert len(LIEUX28) == 9 and sum(len(r) for r in DURH28) + sum(len(c33) for c33 in DURV28) == 12
 c.showPage()
 
+# ============ PAGE 34 : DOSSIER 05 — ÉNIGME 29 — LE RENDEZ-VOUS DÉPLACÉ (verso) ============
+x34 = 12.0
+IW34 = 150.8
+
+# --- en-tête + introduction ---
+ytop = 12.0
+ytop = para(['DOSSIER 05\u00A0\u2014\u00A0LES T\u00c9MOINS DE MINUIT'], 'SS3-SB', 11, 13, 0.12, x34, ytop)
+ytop += 0.12
+ytop = para(['\u00c9NIGME 29'], 'SS3-SB', 11, 13, 0.14, x34, ytop)
+ytop += 0.06
+ytop = para(['LE RENDEZ-VOUS D\u00c9PLAC\u00c9'], 'SS3-B', 20, 20, 0.015, x34, ytop)
+ytop += 0.15
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x34*MM, Y(ytop+0.125), (x34+IW34)*MM, Y(ytop+0.125))
+ytop += 0.25 + 0.5
+for i, t in enumerate([
+    "Le feuillet n\u2019est pas sign\u00e9. Les heures et les lieux sont encore lisibles, mais les intitul\u00e9s ont presque enti\u00e8rement disparu.",
+    "Au verso, une correction \u00e0 l\u2019encre noire a travers\u00e9 le papier.",
+    "Dans la chemise du pli C-45, deux fragments de courrier semblent faire \u00e9cho \u00e0 ces lignes.",
+]):
+    if i:
+        ytop += 0.3
+    ytop = para(wrap2(t, 12, IW34), 'SS3', 12, 12, 0.0, x34, ytop)
+ytop += 0.9
+
+# --- agenda de poche (feuillet vectoriel) ---
+ag_top = ytop
+AGL, AGR = x34 + 2.2, x34 + IW34 - 2.2     # contenu intérieur
+y = ytop + 1.5
+stext_cx('AGENDA DE POCHE', 'SS3-SB', 12, 0.02, x34 + IW34/2.0, y + 3.0)
+stext_cx('J\u22121 \u2014 PROGRAMME INITIAL', 'SS3-SB', 11, 0.06, x34 + IW34/2.0, y + 7.6)
+# trace de correction au verso (traits sobres, aucun chiffre lisible)
+tv_x, tv_y = AGR - 30.0, y - 0.6
+c.setStrokeGray(0.0)
+c.setLineWidth(0.15*MM)
+c.rect(tv_x*MM, Y(tv_y+11.0), 30.0*MM, 11.0*MM, stroke=1, fill=0)
+stext_cx('AU VERSO', 'SS3-SB', 11, 0.04, tv_x+15.0, tv_y + 9.2)
+for k in range(2):
+    yb = tv_y + 4.6 - k*2.8
+    c.line((tv_x+7.0)*MM, Y(yb), (tv_x+16.0)*MM, Y(yb))
+    c.line((tv_x+7.6)*MM, Y(yb+1.15), (tv_x+15.4)*MM, Y(yb-1.15))
+y = ytop + 11.6
+c.setStrokeGray(0.4)
+c.setLineWidth(0.15*MM)
+c.line((x34+8.0)*MM, Y(y+0.6), (x34+8.0)*MM, Y(y+5*7.5-0.2))
+LIG29 = [
+    ('22\u00a0h\u00a055', 'Hall'),
+    ('23\u00a0h\u00a010', 'Vestiaire'),
+    ('23\u00a0h\u00a025', 'Archives'),
+    ('23\u00a0h\u00a040', 'Loge'),
+    ('23\u00a0h\u00a050', 'Atelier'),
+]
+for k, (hh29, lieu29) in enumerate(LIG29):
+    yy = y + k*7.5
+    para([hh29], 'SS3-SB', 12, 12, 0.0, x34+12.0, yy + 1.6)
+    para([lieu29], 'SS3', 12, 12, 0.0, x34+34.0, yy + 1.6)
+    champr([('_'*33, TRAIT)], yy + 1.6 - 2*MMp, x34+68.0)
+y += 5*7.5 + 0.8
+c.setStrokeGray(0.4)
+c.setLineWidth(0.1*MM)
+c.line(AGL*MM, Y(y+0.05), AGR*MM, Y(y+0.05))
+y += 0.25
+y = para(['Annotations conserv\u00e9es dans la marge\u00A0:'], 'SS3', 12, 12, 0.0, AGL, y)
+ANN29 = [
+    "Le contr\u00f4le des acc\u00e8s pr\u00e9c\u00e8de imm\u00e9diatement la remise des scell\u00e9s.",
+    "Une seule activit\u00e9 s\u00e9pare la remise des scell\u00e9s du rendez-vous.",
+    "La rel\u00e8ve est pr\u00e9vue avant le contr\u00f4le des acc\u00e8s.",
+    "La v\u00e9rification du registre vient apr\u00e8s la remise des scell\u00e9s.",
+    "Le rendez-vous est pr\u00e9vu apr\u00e8s la v\u00e9rification du registre.",
+]
+for t29 in ANN29:
+    y = para(wrap2('\u2022\u00a0' + t29, 12, IW34-4.4), 'SS3', 12, 12, 0.0, AGL, y)
+    y += 0.25
+y = para(wrap2("Chaque activit\u00e9 occupe une seule ligne. Chaque ligne correspond \u00e0 une activit\u00e9 diff\u00e9rente.", 12, IW34-4.4), 'SS3', 12, 12, 0.0, AGL, y)
+ag_bot = y + 1.4
+c.setStrokeGray(0.0)
+c.setLineWidth(0.2*MM)
+c.rect(x34*MM, Y(ag_bot), IW34*MM, (ag_bot-ag_top)*MM, stroke=1, fill=0)
+ytop = ag_bot + 1.2
+
+# --- fragments de correspondance ---
+def fragment34(ytop0, ref, sous, paras):
+    xc = x34 + 4.0
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.15*MM)
+    nl = [len(wrap2(p, 12, IW34-8.0)) for p in paras]
+    h = 0.3 + 3.88 + 0.25 + 3.88 + 0.3 + sum(nl)*4.233 + 0.3*(len(paras)-1)
+    c.line((xc-2.2)*MM, Y(ytop0+0.2), (xc-2.2)*MM, Y(ytop0+h-0.2))
+    y = ytop0 + 0.3
+    y = para([ref], 'SS3-SB', 11, 11, 0.12, xc, y)
+    y += 0.25
+    y = para([sous], 'SS3', 11, 11, 0.0, xc, y)
+    y += 0.3
+    for i, p in enumerate(paras):
+        if i:
+            y += 0.3
+        y = para(wrap2(p, 12, IW34-8.0), 'SS3', 12, 12, 0.0, xc, y)
+    return ytop0 + h
+
+ytop = fragment34(ytop, 'FRAGMENT 01', 'Correspondance jointe au retour du pli C-45', [
+    "\u00ab\u00a0Apr\u00e8s notre \u00e9change en salle If, il faudra nous revoir cette nuit. Pour ce second rendez-vous, gardez d\u2019abord l\u2019heure et le lieu inscrits dans votre agenda.\u00a0\u00bb",
+]) + 1.0
+ytop = fragment34(ytop, 'FRAGMENT 02', 'Rectificatif adress\u00e9 au m\u00eame destinataire', [
+    "\u00ab\u00a0Changement de programme. Retardez notre second rendez-vous d\u2019une dur\u00e9e \u00e9gale \u00e0 l\u2019intervalle entre le contr\u00f4le des acc\u00e8s et la remise des scell\u00e9s.",
+    "Retrouvons-nous l\u00e0 o\u00f9 devait avoir lieu le contr\u00f4le des acc\u00e8s. Le reste du programme ne change pas.\u00a0\u00bb",
+]) + 1.2
+
+# --- reconstitution ---
+ytop = bloc25(x34, IW34, ['RECONSTITUEZ LE RENDEZ-VOUS'], ytop)
+ytop += 0.35
+ytop = para(wrap2("Compl\u00e9tez les cinq lignes de l\u2019agenda, puis retrouvez les deux versions du rendez-vous.", 12, IW34), 'SS3', 12, 12, 0.0, x34, ytop)
+ytop += 0.3
+for _lab29 in ('Initialement\u00A0:', 'Apr\u00e8s modification\u00A0:'):
+    ytop = para([_lab29], 'SS3-SB', 12, 12, 0.0, x34, ytop)
+    champr([('Jour\u00a0: ', 0.0), ('_'*6, TRAIT), ('    Heure\u00a0: ', 0.0), ('_'*6, TRAIT),
+            ('    Lieu\u00a0: ', 0.0), ('_'*13, TRAIT)], ytop - 14*MMp, x34 + 43.0)
+    ytop += 0.3
+ytop = para(wrap2("De combien de minutes le second rendez-vous a-t-il \u00e9t\u00e9 retard\u00e9\u00a0?", 12, IW34, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, x34, ytop)
+ytop += 0.3
+champr([('_'*16, TRAIT), (' minutes', 0.0)], ytop, x34)
+ytop += 12*MMp + 0.7
+
+# --- transition ---
+c.setStrokeGray(0.4)
+c.setLineWidth(0.15*MM)
+c.line(x34*MM, Y(ytop+0.075), (x34+IW34)*MM, Y(ytop+0.075))
+ytop += 0.15 + 0.3
+ytop = para(wrap2("En retournant le feuillet, vous distinguez deux petites empreintes dans le papier.", 12, IW34), 'SS3', 12, 12, 0.0, x34, ytop)
+ytop += 0.3
+ytop = para(wrap2("Deux cl\u00e9s ont \u00e9t\u00e9 press\u00e9es contre la couverture du carnet.", 12, IW34), 'SS3', 12, 12, 0.0, x34, ytop)
+
+print(f'\u00c9NIGME 29 : fin du contenu \u00e0 {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+assert len(LIG29) == 5 and len(ANN29) == 5
+c.showPage()
+
 c.save()
