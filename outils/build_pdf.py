@@ -4257,4 +4257,143 @@ assert ytop <= 238.5, ytop
 assert len(wrap2(DEP27[2][2], 12, CW27 - 2*PAD27)) == _hc[2][1]
 c.showPage()
 
+# ============ PAGE 33 : DOSSIER 05 — ÉNIGME 28 — LE TRAJET DU GARDIEN (recto) ============
+x33 = 15.0
+IW33 = 150.8
+
+# --- en-tête + introduction ---
+ytop = 12.0
+ytop = para(['DOSSIER 05\u00A0\u2014\u00A0LES T\u00c9MOINS DE MINUIT'], 'SS3-SB', 11, 13, 0.12, x33, ytop)
+ytop += 0.12
+ytop = para(['\u00c9NIGME 28'], 'SS3-SB', 11, 13, 0.14, x33, ytop)
+ytop += 0.06
+ytop = para(['LE TRAJET DU GARDIEN'], 'SS3-B', 20, 20, 0.015, x33, ytop)
+ytop += 0.15
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x33*MM, Y(ytop+0.125), (x33+IW33)*MM, Y(ytop+0.125))
+ytop += 0.25 + 0.5
+for i, t in enumerate([
+    "Le plan se d\u00e9plie avec un craquement sec. Dans la marge, le gardien a not\u00e9 son heure de d\u00e9part.",
+    "Huit minutes s\u00e9parent les deux extr\u00e9mit\u00e9s de sa ronde.",
+]):
+    if i:
+        ytop += 0.3
+    ytop = para(wrap2(t, 12, IW33), 'SS3', 12, 12, 0.0, x33, ytop)
+ytop += 1.0
+
+# --- d\u00e9position du gardien (encadr\u00e9 sobre) ---
+doc_top, cy = cadre(x33, ['D\u00c9POSITION DU GARDIEN'], ytop, pad=0.7)
+cy = para(wrap2("\u00ab\u00a0J\u2019ai quitt\u00e9 la loge \u00e0 23\u00a0h\u00a057. Je suis pass\u00e9 par le hall, puis directement par les archives. Apr\u00e8s le contr\u00f4le, j\u2019ai pris le couloir sud pour rejoindre la sortie. Je n\u2019ai pas fait de d\u00e9tour.\u00a0\u00bb", 12, IW33-4.5), 'SS3', 12, 12, 0.0, x33+2.25, cy)
+ytop = fermer_cadre(x33, doc_top, cy, pad=0.7) + 0.5
+
+# --- plan de circulation ---
+ytop = bloc25(x33, IW33, ['PLAN DE CIRCULATION'], ytop)
+ytop += 0.35
+
+PLW33, CH33, GX33, GY33 = 142.0, 18.0, 14.0, 8.5
+PLX33 = x33 + (IW33 - PLW33)/2.0
+c.setFillGray(0.0)
+PLY33 = ytop
+LIEUX28 = [('A','LOGE'), ('B','HALL'), ('C','ESCALIER'),
+           ('D','VESTIAIRE'), ('E','ARCHIVES'), ('F','ATELIER'),
+           ('G','R\u00c9SERVE'), ('H','COULOIR SUD'), ('I','SORTIE')]
+def case33(i, j, lettre, nom):
+    c.setFillGray(0.0)
+    x = PLX33 + j*(38.0+GX33)
+    y = PLY33 + i*(CH33+GY33)
+    c.setStrokeGray(0.0)
+    c.setLineWidth(0.2*MM)
+    c.rect(x*MM, Y(y+CH33), 38.0*MM, CH33*MM, stroke=1, fill=0)
+    stext_cx(lettre, 'SS3-SB', 12, 0.02, x+19.0, y+12.4)
+    stext_cx(nom, 'SS3-SB', 11, 0.02, x+19.0, y+5.3)
+
+def duree33(cx, ym, val):
+    c.setFillGray(1.0)
+    c.rect((cx-3.1)*MM, Y(ym+2.0), 6.2*MM, 4.0*MM, stroke=0, fill=1)
+    c.setFillGray(0.0)
+    stext_cx(str(val), 'SS3', 11.5, 0.0, cx, ym+1.3)
+
+DURH28 = [[2, 1], [2, 2], [1, 3]]      # passages horizontaux par rang\u00e9e
+DURV28 = [[1, 1, 2], [2, 1, 3]]      # passages verticaux par colonne
+c.setStrokeGray(0.0)
+c.setLineWidth(0.25*MM)
+for i in range(3):
+    for j in range(2):
+        x1 = PLX33 + j*(38.0+GX33) + 38.0
+        ym = PLY33 + i*(CH33+GY33) + CH33/2.0
+        c.line(x1*MM, Y(ym), (x1+GX33)*MM, Y(ym))
+        duree33(x1+GX33/2.0, ym, DURH28[i][j])
+for i in range(2):
+    for j in range(3):
+        xm = PLX33 + j*(38.0+GX33) + 19.0
+        y1 = PLY33 + i*(CH33+GY33) + CH33
+        c.line(xm*MM, Y(y1), xm*MM, Y(y1+GY33))
+        duree33(xm, y1+GY33/2.0, DURV28[i][j])
+for k, (lettre, nom) in enumerate(LIEUX28):
+    case33(k//3, k%3, lettre, nom)
+ytop = PLY33 + 3*CH33 + 2*GY33 + 0.35
+ytop = para(wrap2("Chaque nombre indique la dur\u00e9e exacte d\u2019un trajet, en minutes. Les passages sont utilisables dans les deux sens. Aucun autre passage n\u2019existe.", 12, IW33), 'SS3', 12, 12, 0.0, x33, ytop)
+ytop += 0.5
+
+# --- relev\u00e9s automatiques ---
+ytop = bloc25(x33, IW33, ['RELEV\u00c9S AUTOMATIQUES'], ytop)
+ytop += 0.35
+_y0r = ytop
+c.setStrokeGray(0.4)
+c.setLineWidth(0.15*MM)
+c.line((x33+1.5)*MM, Y(_y0r+1.0), (x33+1.5)*MM, Y(_y0r+2*0.5+3*12*MMp+0.5))
+for i, (rep28, det28) in enumerate([
+    ('23\u00a0h\u00a057', 'D\u00e9part de la loge.'),
+    ('Archives', 'Arr\u00eat obligatoire d\u2019une minute.'),
+    ('00\u00a0h\u00a005', 'Arriv\u00e9e \u00e0 la sortie.'),
+]):
+    y = _y0r + i*(12*MMp + 0.3)
+    para([rep28], 'SS3-SB', 11, 11, 0.02, x33+4.0, y)
+    para([det28], 'SS3', 12, 12, 0.0, x33+24.0, y)
+ytop = _y0r + 3*12*MMp + 2*0.3 + 0.5
+
+# --- registre des acc\u00e8s (encadr\u00e9 distinct) ---
+doc_top, cy = cadre(x33, ['REGISTRE DES ACC\u00c8S'], ytop, pad=0.7)
+cy = para(wrap2("Passage Hall \u2014 Archives neutralis\u00e9 de 23\u00a0h\u00a055 \u00e0 00\u00a0h\u00a001.", 12, IW33-4.5), 'SS3', 12, 12, 0.0, x33+2.25, cy)
+cy += 0.2
+cy = para(wrap2("Aucune travers\u00e9e n\u2019est possible pendant la fermeture. Le passage peut \u00eatre emprunt\u00e9 d\u00e8s 00\u00a0h\u00a001.", 12, IW33-4.5), 'SS3', 12, 12, 0.0, x33+2.25, cy)
+ytop = fermer_cadre(x33, doc_top, cy, pad=0.7) + 0.2
+ytop = para(wrap2("Les relev\u00e9s sont fiables. Une attente est possible, mais les dur\u00e9es de d\u00e9placement ne peuvent pas \u00eatre r\u00e9duites.", 12, IW33), 'SS3', 12, 12, 0.0, x33, ytop)
+ytop += 0.5
+
+# --- reconstituez la ronde ---
+ytop = bloc25(x33, IW33, ['RECONSTITUEZ LA RONDE'], ytop)
+ytop += 0.35
+ytop = para(wrap2("Le trajet d\u00e9clar\u00e9 est-il possible\u00a0?", 12, IW33, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, x33, ytop)
+for _bx28, _lb28 in ((88.0, 'Oui'), (118.0, 'Non')):
+    c.setStrokeGray(0.0)
+    c.setLineWidth(0.2*MM)
+    c.rect((_bx28)*MM, Y(ytop-3.85), 3.4*MM, 3.4*MM, stroke=1, fill=0)
+    stext(_lb28, 'SS3', 12, 0.0, _bx28+5.2, ytop-0.95)
+ytop += 4.233 + 0.2
+_q2 = wrap2("\u00c0 quelle heure le gardien aurait-il pu arriver au plus t\u00f4t en suivant exactement ce trajet\u00a0?", 12, IW33-60.0, 'SS3-SB')
+ytop = para(_q2, 'SS3-SB', 12, 12, 0.0, x33, ytop)
+champr([('Heure\u00a0: ', 0.0), ('_'*12, TRAIT)], ytop - 14*MMp, x33+90.0)
+ytop += 0.2
+_q3 = wrap2("Retrouvez le seul itin\u00e9raire compatible avec tous les relev\u00e9s. Tracez-le sur le plan.", 12, IW33, 'SS3-SB')
+ytop = para(_q3, 'SS3-SB', 12, 12, 0.0, x33, ytop)
+ytop += 0.25
+champr([('Parcours\u00a0: ', 0.0), ('_'*16, TRAIT)], ytop, x33)
+stext("Justifiez votre conclusion dans votre carnet.", 'SS3', 12, 0.0, x33+72.0, ytop + (12*ASC + (16-12*CONTENT)/2)*MMp)
+ytop += 12*MMp + 0.25
+
+# --- transition ---
+ytop += 0.2
+c.setStrokeGray(0.4)
+c.setLineWidth(0.15*MM)
+c.line(x33*MM, Y(ytop+0.075), (x33+IW33)*MM, Y(ytop+0.075))
+ytop += 0.15 + 0.2
+ytop = para(wrap2("En repliant le plan, vous d\u00e9couvrez un feuillet de poche. Une heure y a \u00e9t\u00e9 ray\u00e9e, puis remplac\u00e9e par une autre.", 12, IW33), 'SS3', 12, 12, 0.0, x33, ytop)
+
+print(f'\u00c9NIGME 28 : fin du contenu \u00e0 {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+assert len(LIEUX28) == 9 and sum(len(r) for r in DURH28) + sum(len(c33) for c33 in DURV28) == 12
+c.showPage()
+
 c.save()
