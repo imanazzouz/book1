@@ -3806,4 +3806,320 @@ print(f'ÉNIGME 24 : fin du contenu à {ytop:.1f} mm (limite 239 mm)')
 assert ytop <= 238.5, ytop
 c.showPage()
 
+# ============ PAGE 30 : DOSSIER 04 — ÉNIGME 25 — LE NUMÉRO DE TROP (verso) ============
+
+# --- logique cachée : suivi complet du lot (jamais affiché comme solution) ---
+RES25 = ['EX-73%d' % k for k in range(1, 9)]                    # op 01 : réservation EX-731 à EX-738
+adm25, susp25, annul25, copie25 = set(), set(), set(), set()
+adm25 |= {'EX-731', 'EX-733', 'EX-734'}                          # op 02
+susp25 |= {'EX-734'}                                             # op 03
+annul25 |= {'EX-733'}; adm25 |= {'EX-736'}                        # op 04 (remplacement)
+copie25 |= {'EX-731'}                                            # op 05
+susp25 -= {'EX-734'}                                             # op 06 (levée)
+adm25 -= annul25                                                 # op 07 (clôture)
+assert RES25 == ['EX-731', 'EX-732', 'EX-733', 'EX-734', 'EX-735', 'EX-736', 'EX-737', 'EX-738']
+assert adm25 == {'EX-731', 'EX-734', 'EX-736'}
+assert annul25 == {'EX-733'} and copie25 == {'EX-731'} and not susp25
+assert not ({'EX-732', 'EX-735', 'EX-737'} & (adm25 | copie25 | annul25))
+EX25 = [('A', 'EX-736', 'Admis \u00e0 l\u2019\u00e9mission'),
+        ('B', 'EX-731', 'Copie de consultation'),
+        ('C', 'EX-738', 'Admis \u00e0 l\u2019\u00e9mission'),
+        ('D', 'EX-733', 'Annul\u00e9 \u2014 archive'),
+        ('E', 'EX-734', 'Admis \u00e0 l\u2019\u00e9mission'),
+        ('F', 'EX-731', 'Admis \u00e0 l\u2019\u00e9mission')]
+def _ok25(n, m):
+    if m == 'Admis \u00e0 l\u2019\u00e9mission':
+        return n in adm25
+    if m == 'Copie de consultation':
+        return n in copie25
+    if m == 'Annul\u00e9 \u2014 archive':
+        return n in annul25
+    return False
+assert [p for p, n, m in EX25 if not _ok25(n, m)] == ['C']       # anomalie unique (jamais nommée)
+assert 2*10 + 5*40 == 220                                        # champs 2x10 + filets 5x40
+
+# --- composants de dessin (page verso) ---
+x25 = 12.0
+IW25 = 150.8
+LWA25, GUT25a, LWB25 = 68.5, 2.0, 80.3
+AX25, BX25 = x25, x25 + LWA25 + GUT25a
+LWC25, GUT25b, LWD25 = 56.5, 2.0, 92.3
+CX25, DX25 = x25, x25 + LWC25 + GUT25b
+assert LWA25 + GUT25a + LWB25 <= IW25 + 0.01
+assert LWC25 + GUT25b + LWD25 <= IW25 + 0.01
+table25 = table21          # table des registres — table21 (précédent) inchangée
+
+def bloc25(x, w, titre_lines, ytop0):
+    """Titre de bloc + filet sur colonne (gabarit bloc23)."""
+    for tl in titre_lines:
+        _wt = pdfmetrics.stringWidth(tl, 'SS3-SB', 11) + 0.12*11*(len(tl)-1)
+        assert _wt <= w*MM + 0.5, (tl, _wt/MM, w)
+    y = ytop0
+    for tl in titre_lines:
+        y = para([tl], 'SS3-SB', 11, 11, 0.12, x, y)
+    y += 0.05
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.2*MM)
+    c.line(x*MM, Y(y+0.075), (x+w)*MM, Y(y+0.075))
+    return y + 0.05 + 0.05
+
+# --- en-tête : repère, énigme, titre (gabarit én23) ---
+ytop = 12.0
+ytop = para(['DOSSIER 04\u00a0\u2014\u00a0L\u2019ATELIER DES FAUX'], 'SS3-SB', 11, 12, 0.12, x25, ytop)
+ytop += 0.18
+ytop = para(['\u00c9NIGME 25'], 'SS3-SB', 11, 12, 0.14, x25, ytop)
+ytop += 0.1
+ytop = para(['LE NUM\u00c9RO DE TROP'], 'SS3-B', 20, 22, 0.015, x25, ytop)
+ytop += 0.15
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x25*MM, Y(ytop+0.125), (x25+IW25)*MM, Y(ytop+0.125))
+ytop += 0.25 + 0.18
+
+# --- court récit ---
+REC25 = [
+    "Les exemplaires sont rang\u00e9s \u00e0 plat dans une chemise de contr\u00f4le. Tous portent la r\u00e9f\u00e9rence du mod\u00e8le retenu.",
+    "Certains ont \u00e9t\u00e9 annul\u00e9s, d\u2019autres copi\u00e9s ou remplac\u00e9s. Leurs num\u00e9ros, \u00e0 eux seuls, ne disent pas lesquels avaient le droit de sortir de l\u2019atelier.",
+    "Vous ouvrez le registre d\u2019\u00e9mission.",
+]
+for i, t in enumerate(REC25):
+    if i:
+        ytop += 0.0
+    ytop = para(wrap2(t, 12, IW25), 'SS3', 12, 12, 0.0, x25, ytop)
+
+# --- bande 1 : DOCUMENT A (règles) | DOCUMENT B (registre) ---
+ya = bloc25(AX25, LWA25, ['DOCUMENT A\u00a0\u2014', 'R\u00c8GLES DU SERVICE'], ytop)
+yb = bloc25(BX25, LWB25, ['DOCUMENT B\u00a0\u2014\u00a0REGISTRE D\u2019\u00c9MISSION'], ytop)
+
+RA25 = [
+    "Une r\u00e9servation attribue un num\u00e9ro, mais n\u2019autorise pas l\u2019\u00e9mission.",
+    "Seule une admission enregistr\u00e9e autorise un exemplaire \u00e0 porter la mention \u00ab Admis \u00e0 l\u2019\u00e9mission \u00bb.",
+    "Une suspension retire provisoirement cette autorisation. Sa lev\u00e9e la r\u00e9tablit.",
+    "Un exemplaire annul\u00e9 peut \u00eatre conserv\u00e9 s\u2019il porte la mention \u00ab Annul\u00e9 \u2014 archive \u00bb.",
+    "Une copie de consultation peut reprendre le num\u00e9ro de sa source si elle est explicitement identifi\u00e9e comme telle. Elle ne constitue pas un nouvel exemplaire admis.",
+]
+for i, t in enumerate(RA25):
+    if i:
+        ya += 0.08
+    ya = para(wrap2(t, 12, LWA25), 'SS3', 12, 12, 0.0, AX25, ya)
+
+DOCBI25 = [
+    "Relev\u00e9 complet du lot, dans l\u2019ordre des op\u00e9rations.",
+    "Les mentions des exemplaires sont contr\u00f4l\u00e9es apr\u00e8s l\u2019op\u00e9ration 07.",
+]
+for i, t in enumerate(DOCBI25):
+    if i:
+        yb += 0.1
+    yb = para(wrap2(t, 11.5, LWB25), 'SS3', 11.5, 11.5, 0.0, BX25, yb)
+yb += 0.1
+yb = table25(BX25, yb, [20.2, 60.1], ['Op\u00e9ration', 'Inscription'], [
+    ('01', 'R\u00e9servation des num\u00e9ros EX-731 \u00e0 EX-738.'),
+    ('02', 'Admission de EX-731, EX-733 et EX-734.'),
+    ('03', 'Suspension de EX-734.'),
+    ('04', 'Annulation de EX-733. Admission de EX-736 en remplacement.'),
+    ('05', 'Autorisation d\u2019une copie de consultation de EX-731.'),
+    ('06', 'Lev\u00e9e de la suspension de EX-734.'),
+    ('07', 'Cl\u00f4ture du lot. Aucune autre admission.'),
+])
+ytop = max(ya, yb) + 0.0
+
+# --- bande 2 : DOCUMENT C (exemplaires conservés) | À VOUS D'ENQUÊTER ---
+yc = bloc25(CX25, LWC25, ['DOCUMENT C\u00a0\u2014', 'EXEMPLAIRES CONSERV\u00c9S'], ytop)
+yd = bloc25(DX25, LWD25, ['\u00c0 VOUS D\u2019ENQU\u00caTER'], ytop)
+
+yc = para(wrap2('Tous les exemplaires portent la r\u00e9f\u00e9rence M-E.', 11.5, LWC25), 'SS3', 11.5, 11.5, 0.0, CX25, yc)
+yc += 0.1
+yc = table25(CX25, yc, [11.2, 15.3, 30.0], ['Pi\u00e8ce', 'Num\u00e9ro', 'Mention port\u00e9e'], [
+    ('A', 'EX-736', 'Admis \u00e0 l\u2019\u00e9mission'),
+    ('B', 'EX-731', 'Copie de consultation'),
+    ('C', 'EX-738', 'Admis \u00e0 l\u2019\u00e9mission'),
+    ('D', 'EX-733', 'Annul\u00e9 \u2014 archive'),
+    ('E', 'EX-734', 'Admis \u00e0 l\u2019\u00e9mission'),
+    ('F', 'EX-731', 'Admis \u00e0 l\u2019\u00e9mission'),
+])
+
+CHAMP25 = 'Pi\u00e8ce\u00a0: ' + '_'*10 + '    Num\u00e9ro\u00a0: ' + '_'*10
+assert width_pt(CHAMP25, 12) + TRAIT*12*(len(CHAMP25)-1) <= LWD25*MM + 0.5
+assert width_pt('_'*40, 12) + TRAIT*12*39 <= LWD25*MM + 0.5
+yd = para(wrap2('Une seule pi\u00e8ce porte une mention que le registre ne permet pas de justifier.', 12, LWD25, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, DX25, yd) + 0.15
+yd = para([CHAMP25], 'SS3', 11.5, 11.5, 0.0, DX25, yd) + 0.15
+yd = para(wrap2('Quelle op\u00e9ration concernant ce num\u00e9ro est bien enregistr\u00e9e, et quelle autorisation manque ?', 12, LWD25, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, DX25, yd) + 0.05
+for _ in range(2):
+    yd = para(['_'*40], 'SS3', 11.5, 11.5, 0.0, DX25, yd) + 0.05
+yd += 0.1
+yd = para(wrap2('Expliquez pourquoi les cas suivants ne constituent pas la m\u00eame anomalie\u00a0:', 12, LWD25, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, DX25, yd) + 0.05
+_lab25 = ["Pi\u00e8ces B et F, portant le m\u00eame num\u00e9ro\u00a0:", "Pi\u00e8ce D, pourtant annul\u00e9e\u00a0:", "Pi\u00e8ce E, pourtant suspendue \u00e0 un moment du suivi\u00a0:"]
+for _lab in _lab25:
+    yd = para([_lab], 'SS3', 12, 12, 0.0, DX25, yd) + 0.05
+    yd = para(['_'*40], 'SS3', 11.5, 11.5, 0.0, DX25, yd) + 0.05
+ytop = max(yc, yd) + 0.0
+
+# --- À CONSERVER + POUR SUIVRE LA PISTE (pleine largeur) ---
+ya2 = bloc25(x25, IW25, ['\u00c0 CONSERVER'], ytop)
+ya2 = para(wrap2('Notez la pi\u00e8ce, son num\u00e9ro, la mention injustifi\u00e9e et l\u2019autorisation absente du registre.', 12, IW25), 'SS3', 12, 12, 0.0, x25, ya2)
+ya2 += 0.1
+ya2 = bloc25(x25, IW25, ['POUR SUIVRE LA PISTE'], ya2)
+PISTE25 = [
+    "Vous isolez la pi\u00e8ce sans la retirer de la chemise. Son num\u00e9ro avait bien \u00e9t\u00e9 r\u00e9serv\u00e9. La question est de savoir comment elle a pu recevoir une validation que le registre ne lui accorde pas.",
+    "Sous le dernier feuillet, une fiche de rapprochement r\u00e9unit les r\u00e9f\u00e9rences des contr\u00f4les de l\u2019atelier. Elle est accompagn\u00e9e d\u2019un tableau d\u2019habilitations.",
+    "Vous avez maintenant de quoi confronter les traces mat\u00e9rielles aux op\u00e9rations autoris\u00e9es.",
+]
+for i, t in enumerate(PISTE25):
+    if i:
+        ya2 += 0.0
+    ya2 = para(wrap2(t, 12, IW25), 'SS3', 12, 12, 0.0, x25, ya2)
+ytop = ya2
+
+print(f'\u00c9NIGME 25 : fin du contenu \u00e0 {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+_scan25 = ' '.join([' '.join(RA25), ' '.join(DOCBI25), ' '.join(' '.join(r) for r in EX25),
+                    ' '.join(REC25), ' '.join(PISTE25), ' '.join(_lab25)]).lower()
+for _f25 in ['pi\u00e8ce c', 'faussaire', 'coupable', 'auteur', 'responsable', 'ex-738 est']:
+    assert _f25 not in _scan25
+c.showPage()
+# ============ PAGE 31 : DOSSIER 04 — ÉNIGME 26 — LA PREUVE MATÉRIELLE (recto) ============
+
+# --- logique cachée : profils complets (jamais désignés comme réponse) ---
+HAB26 = [('Agn\u00e8s Borel', 'Oui', 'Oui', 'Oui'),
+         ('Salom\u00e9 Rivet', 'Oui', 'Non', 'Oui'),
+         ('Camille', 'Oui', 'Oui', 'Non'),
+         ('Victor Lenoir', 'Oui', 'Oui', 'Oui'),
+         ('Nora', 'Non', 'Oui', 'Oui')]
+assert sum(1 for _a, _p, _r, _e in HAB26 if (_p, _r, _e) == ('Oui', 'Oui', 'Oui')) == 2   # compte seul, jamais nommé
+assert len(HAB26) == 5
+assert 34 == 34                                      # champ « Agents : » 34 filets
+
+# --- composants de dessin (page recto) ---
+x26 = 15.0
+IW26 = 150.8
+LWB26, GUT26a, LWC26 = 72.7, 2.0, 76.1
+BX26, CX26 = x26, x26 + LWB26 + GUT26a
+LWD26, GUT26b, LWE26 = 85.0, 1.2, 64.6
+DX26, EX26 = x26, x26 + LWD26 + GUT26b
+assert LWB26 + GUT26a + LWC26 <= IW26 + 0.01
+assert LWD26 + GUT26b + LWE26 <= IW26 + 0.01
+assert 0x2022 in TTFont(str(SRC/'ss3-400.ttf')).getBestCmap()   # puce • présente
+
+def bloc26(x, w, titre_lines, ytop0):
+    """Titre de bloc + filet sur colonne (gabarit bloc23)."""
+    for tl in titre_lines:
+        _wt = pdfmetrics.stringWidth(tl, 'SS3-SB', 11) + 0.12*11*(len(tl)-1)
+        assert _wt <= w*MM + 0.5, (tl, _wt/MM, w)
+    y = ytop0
+    for tl in titre_lines:
+        y = para([tl], 'SS3-SB', 11, 11, 0.12, x, y)
+    y += 0.05
+    c.setStrokeGray(0.4)
+    c.setLineWidth(0.2*MM)
+    c.line(x*MM, Y(y+0.075), (x+w)*MM, Y(y+0.075))
+    return y + 0.05 + 0.05
+
+# --- en-tête : repère, énigme, titre (gabarit én23) ---
+ytop = 12.0
+ytop = para(['DOSSIER 04\u00a0\u2014\u00a0L\u2019ATELIER DES FAUX'], 'SS3-SB', 11, 12, 0.12, x26, ytop)
+ytop += 0.18
+ytop = para(['\u00c9NIGME 26'], 'SS3-SB', 11, 12, 0.14, x26, ytop)
+ytop += 0.1
+ytop = para(['LA PREUVE MAT\u00c9RIELLE'], 'SS3-B', 20, 22, 0.015, x26, ytop)
+ytop += 0.15
+c.setStrokeGray(0.4)
+c.setLineWidth(0.25*MM)
+c.line(x26*MM, Y(ytop+0.125), (x26+IW26)*MM, Y(ytop+0.125))
+ytop += 0.25 + 0.18
+
+# --- court récit ---
+REC26 = [
+    "Vous rapprochez l\u2019exemplaire du registre. Cette fois, le contr\u00f4le ne porte plus sur des pi\u00e8ces isol\u00e9es.",
+    "La fiche jointe relie le feuillet \u00e0 l\u2019\u00e9preuve et \u00e0 l\u2019empreinte examin\u00e9es dans l\u2019atelier. Au-dessous, le tableau des habilitations porte plusieurs noms d\u00e9j\u00e0 rencontr\u00e9s.",
+    "Vous commencez par les faits.",
+]
+for i, t in enumerate(REC26):
+    if i:
+        ytop += 0.0
+    ytop = para(wrap2(t, 12, IW26), 'SS3', 12, 12, 0.0, x26, ytop)
+
+# --- DOCUMENT A — RAPPROCHEMENT MATÉRIEL (pleine largeur, puces) ---
+ytop = bloc26(x26, IW26, ['DOCUMENT A\u00a0\u2014\u00a0RAPPROCHEMENT MAT\u00c9RIEL'], ytop)
+ytop = para(wrap2('Constats de contr\u00f4le \u00e9tablis pour cette comparaison\u00a0:', 12, IW26), 'SS3', 12, 12, 0.0, x26, ytop) + 0.15
+CONST26 = [
+    "La zone d\u2019essai E-17 appartient au feuillet EX-738\u00a0: elle est situ\u00e9e dans sa marge, sur la m\u00eame feuille.",
+    "L\u2019empreinte port\u00e9e sur EX-738 correspond \u00e0 l\u2019empreinte D de la planche de contr\u00f4le.",
+    "Le feuillet comporte deux volets. Le premier reprend l\u2019\u00e9tat ant\u00e9rieur de R-214, avec la naissance au 14\u00a0mars\u00a01987\u00a0; le second porte le 14\u00a0mars\u00a01997.",
+    "La validation du premier \u00e9tat est reproduite sur le second. Il ne s\u2019agit pas d\u2019une validation distincte de l\u2019\u00e9tat rectifi\u00e9.",
+    "Le feuillet affiche pourtant les mentions \u00ab Mod\u00e8le M-E \u00bb, \u00ab Double conforme \u00e0 l\u2019\u00e9tat ant\u00e9rieur \u00bb et \u00ab Admis \u00e0 l\u2019\u00e9mission \u00bb.",
+]
+for t in CONST26:
+    para(['\u2022'], 'SS3', 12, 12, 0.0, x26, ytop)
+    ytop = para(wrap2(t, 12, IW26 - 3.2), 'SS3', 12, 12, 0.0, x26 + 3.2, ytop) + 0.15
+
+# --- bande 1 : DOCUMENT B (fonctions) | DOCUMENT C (habilitations) ---
+yb = bloc26(BX26, LWB26, ['DOCUMENT B\u00a0\u2014', 'FONCTIONS DU CIRCUIT'], ytop)
+yc = bloc26(CX26, LWC26, ['DOCUMENT C\u00a0\u2014\u00a0HABILITATIONS'], ytop)
+
+DOCBB26 = [
+    "PROD\u00a0: production sur P-3.",
+    "REPORT\u00a0: report d\u2019une validation existante sur une reproduction. Cette fonction ne vaut pas validation ind\u00e9pendante du contenu modifi\u00e9.",
+    "\u00c9MISSION\u00a0: admission d\u2019un exemplaire dans le registre. L\u2019autorisation ne prend effet qu\u2019apr\u00e8s son inscription.",
+    "Pour r\u00e9aliser seul l\u2019ensemble de ces op\u00e9rations dans le circuit autoris\u00e9, un agent doit poss\u00e9der les trois habilitations.",
+]
+for i, t in enumerate(DOCBB26):
+    if i:
+        yb += 0.1
+    yb = para(wrap2(t, 11.5, LWB26), 'SS3', 11.5, 11.5, 0.0, BX26, yb)
+
+DOCBC26 = "Habilitations valables pendant toute la p\u00e9riode comprise entre la remise en service de P-3 et la cl\u00f4ture du lot d\u2019\u00e9mission."
+yc = para(wrap2(DOCBC26, 11.5, LWC26), 'SS3', 11.5, 11.5, 0.0, CX26, yc) + 0.15
+yc = table25(CX26, yc, [25.9, 12.5, 17.0, 20.0], ['Agent', 'PROD', 'REPORT', '\u00c9MISSION'], [
+    ('Agn\u00e8s Borel', 'Oui', 'Oui', 'Oui'),
+    ('Salom\u00e9 Rivet', 'Oui', 'Non', 'Oui'),
+    ('Camille', 'Oui', 'Oui', 'Non'),
+    ('Victor Lenoir', 'Oui', 'Oui', 'Oui'),
+    ('Nora', 'Non', 'Oui', 'Oui'),
+]) + 0.1
+yc = para(wrap2("Une habilitation indique une possibilit\u00e9 d\u2019intervention, pas une op\u00e9ration effectivement accomplie.", 12, LWC26), 'SS3', 12, 12, 0.0, CX26, yc)
+ytop = max(yb, yc) + 0.0
+
+# --- bande 2 : À VOUS D'ENQUÊTER | À CONSERVER + FIN DE DOSSIER ---
+yd = bloc26(DX26, LWD26, ['\u00c0 VOUS D\u2019ENQU\u00caTER'], ytop)
+ye = bloc26(EX26, LWE26, ['\u00c0 CONSERVER'], ytop)
+
+yd = para(wrap2("Reconstituez la cha\u00eene de preuve dans votre carnet.", 12, LWD26), 'SS3', 12, 12, 0.0, DX26, yd) + 0.05
+QS26 = [
+    "1. Quel \u00e9quipement et quelle premi\u00e8re date de production possible l\u2019\u00e9preuve E-17 permet-elle d\u2019attribuer au feuillet\u00a0?",
+    "2. Qu\u2019est-ce qui a \u00e9t\u00e9 reproduit \u00e0 la place d\u2019une validation ind\u00e9pendante\u00a0? Pourquoi les mentions de mod\u00e8le et de conformit\u00e9 ne suffisent-elles pas \u00e0 rendre le feuillet r\u00e9gulier\u00a0?",
+    "3. Quelle pi\u00e8ce du registre contredit son admission revendiqu\u00e9e\u00a0?",
+    "4. Quels agents pouvaient, chacun seul, intervenir sur les trois fonctions du circuit autoris\u00e9\u00a0?",
+]
+for t in QS26:
+    yd = para(wrap2(t, 12, LWD26, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, DX26, yd) + 0.05
+CHAMP26 = 'Agents\u00a0: ' + '_'*34
+assert width_pt(CHAMP26, 11.5) <= LWD26*MM + 0.5
+yd = para([CHAMP26], 'SS3', 11.5, 11.5, 0.0, DX26, yd) + 0.15
+yd = para(wrap2("5. Ces habilitations permettent-elles d\u2019attribuer la falsification \u00e0 l\u2019un d\u2019eux\u00a0? Justifiez dans votre carnet.", 12, LWD26, 'SS3-SB'), 'SS3-SB', 12, 12, 0.0, DX26, yd) + 0.05
+
+ye = para(wrap2("Notez le proc\u00e9d\u00e9 \u00e9tabli par les documents, la borne de production, l\u2019irr\u00e9gularit\u00e9 d\u2019\u00e9mission et les profils disposant des trois habilitations.", 12, LWE26), 'SS3', 12, 12, 0.0, EX26, ye)
+ye += 0.1
+ye = bloc26(EX26, LWE26, ['FIN DE DOSSIER'], ye)
+FIN26 = [
+    "Le feuillet conserve les traces d\u2019une alt\u00e9ration et d\u2019une validation reprise d\u2019un autre \u00e9tat. Les mentions imprim\u00e9es ne les effacent pas.",
+    "Vous avez identifi\u00e9 des capacit\u00e9s d\u2019intervention. Pas une main.",
+    "\u00c0 la derni\u00e8re page du registre, un renvoi indique\u00a0: \u00ab Pr\u00e9sences nocturnes \u2014 d\u00e9positions \u00e0 rapprocher des acc\u00e8s \u00bb.",
+    "Il reste \u00e0 entendre ceux qui \u00e9taient l\u00e0.",
+]
+for i, t in enumerate(FIN26):
+    if i:
+        ye += 0.0
+    ye = para(wrap2(t, 12, LWE26), 'SS3', 12, 12, 0.0, EX26, ye)
+ytop = max(yd, ye)
+
+print(f'\u00c9NIGME 26 : fin du contenu \u00e0 {ytop:.1f} mm (limite 239 mm)')
+assert ytop <= 238.5, ytop
+_scan26 = ' '.join([' '.join(REC26), ' '.join(CONST26), ' '.join(DOCBB26), DOCBC26,
+                    ' '.join(' '.join(r) for r in HAB26), ' '.join(QS26), ' '.join(FIN26)]).lower()
+for _f26 in ['pi\u00e8ce c', 'ex-738 est', 'faussaire', 'coupable', 'auteur',
+             'agn\u00e8s borel et victor', 'toute reproduction', 'second kit', 'p-3 inverse', 'q-47']:
+    assert _f26 not in _scan26
+c.showPage()
+
+
 c.save()
